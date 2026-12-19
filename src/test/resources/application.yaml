@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:carpmap2test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  sql:
+    init:
+      mode: never
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+carpmap2:
+  remember.me.key: test-key
+  database-initialization: false
+  scheduling: false
+mailjet:
+  api-key: test
+  secret-key: test
+  from-email: test@example.com
+  from-name: CarpMap2

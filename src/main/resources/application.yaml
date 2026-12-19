@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: carpmap2
+  profiles:
+    default: dev
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        name: CARPMAP2SESSION
+carpmap2:
+  database-initialization: false
+  scheduling: false

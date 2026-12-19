@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <title>Mail - Carpmap.bg</title>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="keywords" content="website">
+</head>
+<body>
+<th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block>
+<main>
+    <section class="section table-users">
+        <div class="container contactMail">
+            <div class="row justify-content-center">
+                <div class="col-md-6 text-center mb-5">
+                    <h2 class="heading-section">Поща</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <h4 class="text-center mb-4"
+                        th:text="'Получените запитвания: ' + *{countAllMail}"></h4>
+                    <h4 class="text-center mb-4"
+                        th:text="'Нови запитвания: ' + *{countNewMail}"></h4>
+
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead class="thead-primary">
+                            <tr>
+                                <th>ID</th>
+                                <th>Име</th>
+                                <th>Емайл</th>
+                                <th>Тема</th>
+                                <th>Съобщение</th>
+                                <th>Детаили</th>
+                                <th>Изтриване</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each=" mail : ${allContact.getContent()}"
+                                th:object="${mail}">
+                                <th scope="row" class="scope"
+                                    th:text="*{isRead} ? *{id} : 'new'"></th>
+                                <td th:text="*{name}">1 Year</td>
+                                <td th:text="*{email}">$70000000.00</td>
+                                <td th:text="*{subject}">$5.00</td>
+                                <td th:text="*{message}">Role</td>
+                                <td><a href="#" class="btn btn-primary"
+                                       th:href="@{/mail/details/{id}(id = *{id})}">Details</a></td>
+                                <td>
+                                    <form sec:authorize="hasRole('ADMIN')"
+                                          th:method="DELETE"
+                                          th:action="@{/contact/delete/{id}(id = *{id})}">
+
+                                        <button class="btn btn btn-danger"
+                                                type="submit">Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <nav aria-label="Page navigation" class="d-flex justify-content-center">
+        <ul th:fragment="ALL" class="pagination text-center">
+            <li th:class="${!allContact.hasPrevious()} ? 'page-item disabled' : 'page-item'">
+                <a class="page-link" th:if="${allContact.hasPrevious()}"
+                   th:href="@{/mail(page=${allContact.previousPageable().pageNumber})}">Previous</a>
+            </li>
+
+            <li th:each="i : ${#numbers.sequence(0, allContact.totalPages - 1)}"
+                th:class="${i == allContact.number} ? 'page-item active' : 'page-item'">
+                <a class="page-link" th:href="@{/mail(page=${i})}" th:text="${i + 1}"></a>
+            </li>
+
+            <li th:class="${!allContact.hasNext()} ? 'page-item disabled' : 'page-item'">
+                <a class="page-link" th:if="${allContact.hasNext()}"
+                   th:href="@{/mail(page=${allContact.nextPageable().pageNumber})}">Next</a>
+            </li>
+        </ul>
+    </nav>
+    <br>
+
+</main><!-- End #main -->
+<th:block th:replace="~{fragments/footer}"></th:block>
+<th:block th:replace="~{fragments/js}"></th:block>
+<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+</body>
+</html>

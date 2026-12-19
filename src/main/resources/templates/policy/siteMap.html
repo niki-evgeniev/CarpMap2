@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <title>Карта на сайта - Carpmap.bg</title>
+    <meta name="description" content="Карта на сайта Carpmap.bg - основни страници, водоеми, риби, риболов, информация и правни страници.">
+    <style>
+        .policy-wrapper {
+            text-align: left;
+        }
+
+        .policy-wrapper h2 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .policy-wrapper h3 {
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .policy-wrapper p,
+        .policy-wrapper li {
+            line-height: 1.7;
+        }
+
+        .responsive-text {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .site-map-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .site-map-list li {
+            margin-bottom: 0.6rem;
+        }
+
+        .site-map-list a {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block>
+<main>
+    <div class="container-fluid py-5"
+         style="background: linear-gradient(rgba(19, 53, 123, 0.3), rgba(19, 53, 153, 0.3)); object-fit: cover;">
+        <div class="container py-5">
+            <div class="row justify-content-center donate">
+                <div class="col-lg-10 policy-wrapper text-dark responsive-text">
+
+                    <h1 class="display-4 text-center mb-4">Карта на сайта</h1>
+
+                    <p>
+                        Тази страница съдържа основните публични секции в <strong>Carpmap.bg</strong>.
+                        Тя е предназначена за потребители и помага за по-лесна навигация в сайта.
+                    </p>
+
+                    <p>
+                        Това не е техническият <strong>sitemap.xml</strong> файл за търсачки. XML картата за търсачки
+                        се поддържа отделно и е достъпна на адрес <strong>https://carpmap.bg/sitemap.xml</strong>.
+                    </p>
+
+                    <h2>Основни страници</h2>
+
+                    <ul class="site-map-list">
+                        <li><a th:href="@{/}">Начало</a></li>
+                        <li><a th:href="@{/about}">За нас</a></li>
+                        <li><a th:href="@{/contact}">Контакти</a></li>
+                        <li><a th:href="@{/blog}">Блог</a></li>
+                        <li><a th:href="@{/search}">Търсене</a></li>
+                    </ul>
+
+                    <h2>Водоеми</h2>
+
+                    <ul class="site-map-list">
+                        <li><a th:href="@{/reservoirs/reservoirsByType/reservoirs}">Всички водоеми</a></li>
+                        <li><a th:href="@{/reservoirs/reservoirsByType/private_reservoir}">Частни водоеми</a></li>
+                        <li><a th:href="@{/reservoirs/reservoirsByType/free_reservoir}">Свободни водоеми</a></li>
+                        <li><a th:href="@{/reservoirs/reservoirsByType/countVisitors}">Най-посещавани водоеми</a></li>
+                    </ul>
+
+                    <h2>Риби и риболов</h2>
+
+                    <ul class="site-map-list">
+                        <li><a th:href="@{/fish-list-type/fishing-type}">Видове риби</a></li>
+                        <li><a th:href="@{/fishing/zabrana-za-ribolov-2026}">Забрана за риболов 2026</a></li>
+                        <li><a th:href="@{/fishing/noshten-ribolov-2026}">Нощен риболов 2026</a></li>
+                    </ul>
+
+                    <h2>Информация</h2>
+
+                    <ul class="site-map-list">
+                        <li><a th:href="@{/info}">Състояние на язовирите</a></li>
+                        <li><a th:href="@{/announced}">Съобщения</a></li>
+<!--                        <li><a th:href="@{/donate}">Подкрепи Carpmap.bg</a></li>-->
+                    </ul>
+
+                    <h2>Потребителски страници</h2>
+
+                    <h2>Правна информация</h2>
+
+                    <ul class="site-map-list">
+                        <li><a th:href="@{/privacy-policy}">Политика за поверителност</a></li>
+                        <li><a th:href="@{/cookiePolicy}">Политика за бисквитки</a></li>
+                        <li><a th:href="@{/terms-and-conditions}">Правила и условия</a></li>
+                        <li><a th:href="@{/site-map}">Карта на сайта</a></li>
+                    </ul>
+
+                    <h2>Административни страници</h2>
+
+                    <p>
+                        Административните страници не са включени в тази карта на сайта, защото са предназначени само
+                        за потребители с необходимите права за достъп.
+                    </p>
+
+                    <div class="text-center mt-5">
+                        <a class="btn btn-primary rounded-pill py-3 px-5" th:href="@{/}">Към началната страница</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{fragments/footer}"></th:block>
+<th:block th:replace="~{fragments/js}"></th:block>
+<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+</body>
+</html>

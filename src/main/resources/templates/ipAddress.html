@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <title>Carpmap.bg</title>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="keywords" content="website">
+</head>
+<body>
+<th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block>
+<main>
+
+    <section class="section table-users">
+        <div class="tab-class text-center">
+            <ul class="nav nav-pills d-inline-flex justify-content-center mb-1">
+                <li class="nav-item px-1 my-3">
+                    <div class="col-sm-12 text-end">
+                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                           th:href="@{/admin/ip/{type}(type = all)}">
+                            <span style="width: 150px;">All</span>
+                        </a>
+                        <br>
+                    </div>
+                </li>
+                <li class="nav-item px-1 my-3">
+                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                       th:href="@{/admin/ip/{type}(type = findByUser)}">
+                        <span style="width: 150px;">Only Used by User</span>
+                    </a>
+                    <br>
+                </li>
+                <li class="nav-item px-1 my-3">
+                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                       th:href="@{/admin/ip/{type}(type = lastDay)}">
+                        <span style="width: 150px;">Last 24h IPs</span>
+                    </a>
+                    <br>
+                </li>
+                <li class="nav-item px-1 my-3">
+                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                       th:href="@{/admin/ip/{type}(type = thirtyDaysAgo)}">
+                        <span style="width: 150px;">Last 30 days IPs</span>
+                    </a>
+                    <br>
+                </li>
+                <li class="nav-item px-1 my-3">
+                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                       th:href="@{/admin/ip/{type}(type = newForToday)}">
+                        <span style="width: 150px;">New For Today</span>
+                    </a>
+                    <br>
+                </li>
+                <li class="nav-item px-1 my-3">
+                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                       th:href="@{/admin/ip/{type}(type = banned)}">
+                        <span style="width: 150px;">Is Banned</span>
+                    </a>
+                    <br>
+                </li>
+            </ul>
+        </div>
+        <div class="container-fluid  position-relative">
+            <div class="container info-server">
+                <form th:method="GET"
+                      th:action="@{/admin/search-ip}"
+                      th:object="${searchIpDTO}">
+                    <div class="searchIp position-relative rounded-pill w-100 mx-auto p-1">
+                        <input th:field="*{address}"
+                               class="form-control border-0 rounded-pill w-100 py-3 ps-4 pe-5"
+                               name="reservoir"
+                               id="reservoir"
+                               type="text"
+                               placeholder="Enter IP"/>
+                        <button type="submit"
+                                class="btn btn-primary rounded-pill py-2 px-4 position-absolute me-2"
+                                style="top: 50%; right: 6px; transform: translateY(-50%)">Търси
+                        </button>
+                    </div>
+                    <div class="text-primary text-center"
+                         th:if="${#fields.hasErrors('address')}"
+                         th:errors="*{address}">Please, enter your name!
+                    </div>
+                    <br>
+                </form>
+            </div>
+        </div>
+        <div class="container contactMail">
+            <div class="row justify-content-center">
+                <div class="col-md-6 text-center mb-5">
+                    <h2 class="heading-section">IPs -
+                        <span th:switch="${type}">
+                            <span th:case="'all'">All address</span>
+                            <span th:case="'findByUser'">Only used by logged users</span>
+                            <span th:case="'lastDay'">All address for 24h </span>
+                            <span th:case="'thirtyDaysAgo'">All address for last 30 days</span>
+                            <span th:case="'newForToday'">New address for today</span>
+                            <span th:case="'banned'">All banned address</span>
+                            <span th:case="*">Unknown</span>
+                        </span>
+                    </h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <h4 class="text-center mb-4">List</h4>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead class="thead-primary">
+                            <tr>
+                                <th>ID</th>
+                                <th>IP</th>
+                                <th>Fist Add</th>
+                                <th>Last Seen</th>
+                                <th>Count Visit</th>
+                                <th>Is banned</th>
+                                <th>User</th>
+                                <th>BAN</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each=" ip : ${allIps.getContent()}"
+                                th:object="${ip}">
+                                <th scope="row" class="scope"
+                                    th:text="*{id}"></th>
+                                <td th:text="*{address}">1 Year</td>
+                                <!--          GET INFO FROM DTO AllIpDTO -->
+                                <td th:text="*{#temporals.format(timeToAdd, 'yyyy-MM-dd HH:mm')}"></td>
+                                <!--          GET INFO FROM DTO AllIpDTO -->
+                                <td th:text="*{#temporals.format(lastSeen, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                                <td th:text="*{countVisits}">$5.00</td>
+                                <td th:text="*{isBanned}">Role</td>
+                                <td th:text="*{userId} == null ? '-' : *{userId}">Role</td>
+                                <td>
+                                    <form th:if="!*{isBanned}"
+                                          sec:authorize="hasRole('ADMIN')"
+                                          th:method="POST"
+                                          th:action="@{/admin/ban-ip/{id}(id = *{id})}">
+                                        <button class="btn btn btn-danger"
+                                                type="submit">BAN IP
+                                        </button>
+                                    </form>
+                                    <form th:if="*{isBanned}"
+                                          sec:authorize="hasRole('ADMIN')"
+                                          th:method="POST"
+                                          th:action="@{/admin/unban-ip/{id}(id = *{id})}">
+                                        <button class="btn btn btn-primary"
+                                                type="submit">UNBAN
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <nav aria-label="Page navigation " class="d-flex justify-content-center">
+        <ul th:fragment="ALL" class="pagination text-center">
+
+            <!-- Previous Page Button -->
+            <li th:class="${allIps.hasPrevious()} ? 'page-item' : 'page-item disabled'">
+                <a class="page-link" th:if="${allIps.hasPrevious()}"
+                   th:href="@{/admin/ip/{type}(type=${type},page=${allIps.previousPageable().pageNumber})}"><-</a>
+            </li>
+
+            <!-- First Page -->
+            <li th:class="${allIps.number == 0} ? 'page-item active' : 'page-item'">
+                <a class="page-link" th:href="@{/admin/ip/{type}(type=${type},page=0)}" th:text="1"></a>
+            </li>
+
+            <!-- Dots before the current page if needed -->
+            <li th:if="${allIps.number > 2}">
+                <span class="page-link">...</span>
+            </li>
+
+            <!-- Pages around the current page -->
+            <li th:each="i : ${#numbers.sequence(allIps.number - 1, allIps.number + 1)}"
+                th:if="${i > 0 && i < allIps.totalPages - 1}"
+                th:class="${i == allIps.number} ? 'page-item active' : 'page-item'">
+                <a class="page-link" th:href="@{/admin/ip/{type}(type=${type},page=${i})}" th:text="${i + 1}"></a>
+            </li>
+
+            <!-- Dots after the current page if needed -->
+            <li th:if="${allIps.number < allIps.totalPages - 3}">
+                <span class="page-link">...</span>
+            </li>
+
+            <!-- Last Page -->
+            <li th:if="${allIps.totalPages > 1}"
+                th:class="${allIps.totalPages - 1 == allIps.number} ? 'page-item active' : 'page-item'">
+                <a class="page-link" th:href="@{/admin/ip/{type}(type=${type},page=${allIps.totalPages - 1})}"
+                   th:text="${allIps.totalPages}"></a>
+            </li>
+
+            <!-- Next Page Button -->
+            <li th:class="${allIps.hasNext()} ? 'page-item' : 'page-item disabled'">
+                <a class="page-link" th:if="${allIps.hasNext()}"
+                   th:href="@{/admin/ip/{type}(type=${type},page=${allIps.nextPageable().pageNumber})}">-></a>
+            </li>
+        </ul>
+    </nav>
+    <br>
+</main><!-- End #main -->
+<th:block th:replace="~{fragments/footer}"></th:block>
+<th:block th:replace="~{fragments/js}"></th:block>
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+</body>
+</html>

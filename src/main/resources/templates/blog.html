@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Блог - Carpmap.bg</title>
+    <meta name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://carpmap.bg/blog"/>
+    <meta name="keywords" content="website">
+    <meta name="title" content="Нашия Блог">
+    <meta name="description" content="Нашия Блог. Тук ще намерите нашите излети на язовири от Carpoholics">
+    <meta name="author" content="Nikolay">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Нашия Блог">
+    <meta property="og:description" content="Нашия Блог. Тук ще намерите нашите излети на язовири от Carpoholics">
+    <meta property="og:url" content="https://carpmap.bg/blog">
+    <meta property="og:type" content="website">
+    <meta property="og:image"
+          content="https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg">
+    <th:block th:replace="~{fragments/facebook}"></th:block>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Нашия Блог">
+    <meta name="twitter:description" content="Нашия Блог. Тук ще намерите нашите излети на язовири от Carpoholics">
+    <meta name="twitter:url" content="https://carpmap.bg/blog">
+    <meta name="twitter:image"
+          content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="bg_BG">
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <th:block th:replace="~{fragments/analytics}"></th:block>
+    <script type="application/ld+json" th:inline="javascript">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Blog",
+                    "@id": "https://carpmap.bg/blog#blog",
+                    "url": "https://carpmap.bg/blog",
+                    "name": "Блог - CarpMap.bg",
+                    "description": "Риболовни излети на Carpoholics Team с информация за монтажи, места, стръв и улов.",
+                    "inLanguage": "bg-BG",
+                    "isPartOf": {
+                        "@id": "https://carpmap.bg/#website"
+                    },
+                    "publisher": {
+                        "@id": "https://carpmap.bg/#organization"
+                    },
+                    "blogPost": [
+                        /*[# th:each="blog, stat : ${blogsDetails}"]*/
+                        {
+                            "@type": "BlogPosting",
+                            "@id": /*[[${'https://carpmap.bg/blog#post-' + blog.id}]]*/ "https://carpmap.bg/blog#post-example",
+                            "headline": /*[[${blog.titleBlog}]]*/ "Заглавие на публикацията",
+                            "description": /*[[${blog.description}]]*/ "Описание на публикацията",
+                            "image": /*[[${#strings.startsWith(blog.urlImage, 'http') ? blog.urlImage : 'https://carpmap.bg' + blog.urlImage}]]*/ "https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg",
+                            "url": /*[[${blog.urlVideo}]]*/ "https://carpmap.bg/blog",
+                            "datePublished": /*[[${blog.dateAdded}]]*/ "2026-01-01",
+                            "dateModified": /*[[${blog.dateModified != null ? blog.dateModified : blog.dateAdded}]]*/ "2026-01-01",
+                            "author": {
+                                "@type": "Person",
+                                "name": /*[[${blog.authorName}]]*/ "Carpoholics Team"
+                            },
+                            "publisher": {
+                                "@id": "https://carpmap.bg/#organization"
+                            },
+                            "isPartOf": {
+                                "@id": "https://carpmap.bg/blog#blog"
+                            }
+                        }/*[# th:unless="${stat.last}"]*/,/*[/]*/
+                        /*[/]*/
+                    ]
+                },
+                {
+                    "@type": "CollectionPage",
+                    "@id": "https://carpmap.bg/blog#webpage",
+                    "url": "https://carpmap.bg/blog",
+                    "name": "Блог - CarpMap.bg",
+                    "description": "Риболовни излети на Carpoholics Team с информация за монтажи, места, стръв и улов.",
+                    "inLanguage": "bg-BG",
+                    "isPartOf": {
+                        "@id": "https://carpmap.bg/#website"
+                    },
+                    "mainEntity": {
+                        "@id": "https://carpmap.bg/blog#blog"
+                    },
+                    "primaryImageOfPage": {
+                        "@id": "https://carpmap.bg/blog#primaryimage"
+                    },
+                    "breadcrumb": {
+                        "@id": "https://carpmap.bg/blog#breadcrumb"
+                    }
+                },
+                {
+                    "@type": "ImageObject",
+                    "@id": "https://carpmap.bg/blog#primaryimage",
+                    "url": "https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg",
+                    "contentUrl": "https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg",
+                    "caption": "Риболовният блог на Carpoholics Team"
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "@id": "https://carpmap.bg/blog#breadcrumb",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": "Начало",
+                            "item": "https://carpmap.bg/"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Блог",
+                            "item": "https://carpmap.bg/blog"
+                        }
+                    ]
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": "https://carpmap.bg/#website",
+                    "url": "https://carpmap.bg/",
+                    "name": "CarpMap.bg",
+                    "inLanguage": "bg-BG",
+                    "publisher": {
+                        "@id": "https://carpmap.bg/#organization"
+                    }
+                },
+                {
+                    "@type": "Organization",
+                    "@id": "https://carpmap.bg/#organization",
+                    "name": "CarpMap.bg",
+                    "alternateName": "Carpoholics Team",
+                    "url": "https://carpmap.bg/"
+                }
+            ]
+        }
+    </script>
+
+</head>
+<body>
+<th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block>
+<main>
+    <div class="container-fluid bg-breadcrumb">
+        <div class="container text-center py-5" style="max-width: 900px;">
+            <h1 class="text-white display-3 mb-4 blogH1Tag">Блог</h1>
+        </div>
+    </div>
+    <div class="container-fluid blog py-1">
+        <div class="container py-5">
+            <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                <h5 class="section-title px-3">Блог - Carpoholics</h5>
+                <h1 class="mb-4">Най-популярните ни излети</h1>
+                <p class="mb-0">Тук сме добавили най-добрите ни излети който сме правили. В клиповете ще видете
+                    монтажи, места и стръв с която сме ловили и нашите успехи
+                </p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div th:each="blog : ${blogsDetails}"
+                     th:object="${blog}"
+                     class="col-lg-4 col-md-6">
+                    <div class="blog-item">
+                        <div class="blog-img">
+                            <div class="blog-img-inner">
+                                <img class="img-fluid w-100 rounded-top"
+                                     th:src="*{urlImage}"
+                                     th:alt="*{titleBlog}">
+                                <div class="blog-icon">
+                                    <a th:href="*{urlVideo}" class="my-auto">
+                                        <i class="fas fa-link fa-2x text-white"></i></a>
+                                </div>
+                            </div>
+                            <div class="blog-info d-flex align-items-center border border-start-0 border-end-0">
+                                <small th:text="*{dateAdded}"
+                                       class="flex-fill text-center border-end py-2"><i
+                                        class="fa fa-calendar-alt text-primary me-2"></i>28 Jan 2050</small>
+                                <a href="#" class="btn-hover flex-fill text-center text-white border-end py-2"><i
+                                        class="fa fa-thumbs-up text-primary me-2"></i>6</a>
+                                <a href="#" class="btn-hover flex-fill text-center text-white py-2"><i
+                                        class="fa fa-comments text-primary me-2"></i>1</a>
+                            </div>
+                        </div>
+                        <div class="blog-content border border-top-0 rounded-bottom p-4">
+                            <p th:text="'Публикувано от : ' + *{authorName}"
+                               class="mb-3 text-end"></p>
+                            <h1 th:text="*{titleBlog}"
+                               th:href="*{urlVideo}"
+                               class="h4 text-center"></h1>
+                            <p th:text="*{description}"
+                               class="my-3 text-start"></p>
+                            <br>
+                            <div class="text-center">
+                                <a th:href="*{urlVideo}"
+                                   target="_blank"
+                                   class="btn btn-primary rounded-pill py-2 px-4">Виж Видео</a>
+                            </div>
+                            <form sec:authorize="hasRole('ADMIN')"
+                                  th:method="DELETE"
+                                  th:action="@{/reservoirs/delete/{id}(id = *{id})}"
+                                  class="deleteReservoir text-end"
+                                  onsubmit="return confirmDeletion()">
+                                <input type="submit" value="DELETE"
+                                       class="btn btn-danger rounded-pill py-2 px-4 ms-lg-2"/>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <th:block th:replace="~{fragments/subscribe}"></th:block>
+    </div>
+</main>
+<footer>
+    <th:block th:replace="~{fragments/footer}"></th:block>
+</footer>
+<th:block th:replace="~{fragments/js}"></th:block>
+<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+</body>
+
+</html>

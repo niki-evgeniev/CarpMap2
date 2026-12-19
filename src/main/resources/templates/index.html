@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title> Язовирите в България - Carpmap.bg </title>
+    <meta name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://carpmap.bg/"/>
+    <meta name="keywords" content="website">
+    <meta name="description" content="Всички язовири и водоеми в България">
+    <meta name="author" content="Nikolay">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Открийте най-добрите места на язовирите и водоемите в България - Carpmap.bg">
+    <meta property="og:description"
+          content="Информация за всички язовири и водоеми в България, видове риба в водоемите, локация, местоположение и снимки">
+    <meta property="og:url" content="https://carpmap.bg/">
+    <meta property="og:type" content="website">
+    <meta property="og:locate" content="bg_BG">
+    <meta property="og:image"
+          content="https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg">
+    <th:block th:replace="~{fragments/facebook}"></th:block>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Язовирите в България - Carpmap.bg">
+    <meta name="twitter:description"
+          content="Информация за всички язовири и водоеми в България, видове риба в водоемите, локация, местоположение и снимки">
+    <meta name="twitter:url" content="https://carpmap.bg/">
+    <meta name="twitter:image"
+          content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
+    <meta property="og:site_name" content="Carpmap.bg">
+    <meta property="og:locale" content="bg_BG">
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <th:block th:replace="~{fragments/analytics}"></th:block>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": "https://carpmap.bg/#website",
+                    "url": "https://carpmap.bg/",
+                    "name": "Carpmap.bg",
+                    "description": "Информация за язовири, водоеми и видове риби в България.",
+                    "inLanguage": "bg-BG"
+                },
+                {
+                    "@type": "WebPage",
+                    "@id": "https://carpmap.bg/#webpage",
+                    "url": "https://carpmap.bg/",
+                    "name": "Язовирите в България - Carpmap.bg",
+                    "description": "Информация за всички язовири и водоеми в България, видовете риба, местоположението и снимките им.",
+                    "inLanguage": "bg-BG",
+                    "isPartOf": {
+                        "@id": "https://carpmap.bg/#website"
+                    },
+                    "primaryImageOfPage": {
+                        "@id": "https://carpmap.bg/#primaryimage"
+                    }
+                },
+                {
+                    "@type": "ImageObject",
+                    "@id": "https://carpmap.bg/#primaryimage",
+                    "url": "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
+                    "contentUrl": "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
+                    "caption": "Язовирите и водоемите в България"
+                }
+            ]
+        }
+    </script>
+</head>
+<th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block>
+<body>
+<main>
+    <!--            <th:block th:replace="~{fragments/carousel}"></th:block>-->
+    <th:block th:replace="~{fragments/video}"></th:block>
+    <div class="container-fluid search-bar position-relative" style="top: -50%; transform: translateY(-50%);">
+        <div class="container info-server">
+            <form th:method="GET"
+                  th:action="@{/search}"
+                  th:object="${searchDTO}">
+                <div class="position-relative rounded-pill w-100 mx-auto p-4"
+                     style="background: rgba(19, 53, 123, 0.8)">
+                    <input th:field="*{reservoir}"
+                           class="form-control border-0 rounded-pill w-100 py-3 ps-4 pe-5"
+                           name="reservoir"
+                           id="reservoir"
+                           type="text"
+                           placeholder="пр: Йовковци"/>
+                    <button type="submit" class="btn btn-primary rounded-pill py-2 px-4 position-absolute me-2"
+                            style="top: 50%; right: 26px; transform: translateY(-50%)">Търси
+                    </button>
+                </div>
+                <div class="text-primary text-center"
+                     th:if="${#fields.hasErrors('reservoir')}"
+                     th:errors="*{reservoir}">Please, enter your name!
+                </div>
+                <br>
+                <p th:if="${bad_credentials}" class="errors alert alert-danger text-center">
+                    <b> Не е намерен водоем или вид рибва ... </b>
+                </p>
+            </form>
+        </div>
+    </div>
+    <!--    MESSAGE     -->
+    <th:block th:if="${false}">
+        <th:block th:replace="~{fragments/indexMessage}"></th:block>
+    </th:block>
+    <!--    MESSAGE END -->
+    <br>
+    <br>
+
+    <th:block th:replace="~{fragments/gallery}"></th:block>
+    <div class="container">
+        <th:block th:replace="~{fragments/advertisement}"></th:block>
+    </div>
+    <div class="container-fluid packages">
+        <div class="container package">
+            <div class="mx-auto text-center mb-5" style="max-width: 900px;">
+                <h5 class="section-title px-3">Блогове</h5>
+                <h1 class="mb-0">Част от нашите блогове</h1>
+            </div>
+            <div class="packages-carousel owl-carousel">
+                <div class="packages-item" th:each="blog : ${blogPackages}">
+                    <div class="packages-img">
+                        <img th:src="*{blog.getUrlImage()}"
+                             class="img-fluid w-100 rounded-top" alt="Image">
+                    </div>
+                    <div class="packages-content bg-light">
+                        <div class="p-2 pb-0">
+                            <br>
+                            <a th:href="@{/blog}">
+                                <h5 class="mb-0 text-center"
+                                    th:text="*{blog.getTitleBlog()}"
+                                >The New California</h5>
+                                <br>
+                            </a>
+                        </div>
+                        <div class="row bg-primary rounded-bottom mx-0">
+                            <div class="col-12 text-center px-0">
+                                <a th:href="@{/blog}"
+                                   class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                                >Виж в нашия Блог</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <th:block th:replace="~{fragments/subscribe}"></th:block>
+    </div>
+</main>
+<footer>
+    <th:block th:replace="~{fragments/footer}"></th:block>
+</footer>
+<th:block th:replace="~{fragments/js}"></th:block>
+<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i
+        class="fa fa-arrow-up"></i></a>
+</body>
+</html>
+

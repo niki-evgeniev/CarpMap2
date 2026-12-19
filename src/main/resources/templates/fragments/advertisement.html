@@ -1,0 +1,110 @@
+
+<div th:fragment="autosilentBanner"
+    class="autosilent-banner-wrapper">
+    <div class="autosilent-disclosure">Реклама</div>
+    <a href="https://autosilent.bg/"
+       class="autosilent-banner-link"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Посети AutoSilent.bg – звукоизолация за автомобили, бусове и камиони">
+
+        <picture>
+            <img th:src="@{/images/autosilent.png}"
+                 src="/images/autosilent.png"
+                 class="autosilent-banner-image"
+                 alt="AutoSilent.bg – звукоизолация за автомобили, бусове и камиони"
+                 loading="lazy"
+                 width="2172"
+                 height="724">
+        </picture>
+    </a>
+</div>
+
+    <style>
+        /* AutoSilent.bg advertising banner */
+
+    .autosilent-banner-wrapper {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 800px;
+        margin: 1.5rem auto;
+        padding: 0 12px;
+    }
+
+    .autosilent-disclosure {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: 100%;
+        min-height: 1rem;
+        margin-bottom: 5px;
+        color: #777;
+        font-size: 0.72rem;
+        line-height: 1;
+        text-align: right;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .autosilent-banner-link {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 12px;
+        background-color: #080808;
+        text-decoration: none;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+        transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+    }
+
+    .autosilent-banner-link:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .autosilent-banner-link:focus-visible {
+        outline: 3px solid #ff7300;
+        outline-offset: 4px;
+    }
+
+    .autosilent-banner-image {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* Tablets */
+    @media (max-width: 991.98px) {
+        .autosilent-banner-wrapper {
+            max-width: 900px;
+            margin: 1.25rem auto;
+            padding: 0 10px;
+        }
+
+        .autosilent-banner-link {
+            border-radius: 10px;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 575.98px) {
+        .autosilent-banner-wrapper {
+            margin: 1rem auto;
+            padding: 0 8px;
+        }
+
+        .autosilent-disclosure {
+            min-height: 0.875rem;
+            font-size: 0.65rem;
+        }
+
+        .autosilent-banner-link {
+            border-radius: 8px;
+        }
+    }
+</style>

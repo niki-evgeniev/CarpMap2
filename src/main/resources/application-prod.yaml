@@ -1,0 +1,56 @@
+spring:
+  datasource:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://localhost:3306/carpmap?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Europe/Sofia"
+    username: ${CARPMAP2_DB_USERNAME:}
+    password: ${CARPMAP2_DB_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 25MB
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+  sql:
+    init:
+      mode: never
+  thymeleaf:
+    check-template: false
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 30d
+          cache-public: true
+carpmap2:
+  remember.me.key: ${CARPMAP2_REMEMBER_ME_KEY:local-carpmap2-development-key}
+logging:
+  level:
+    #    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: INFO
+    org.springframework.security: INFO
+#    org.apache.coyote.http11.Http11Processor: DEBUG
+#    org.apache.tomcat.util.net: DEBUG
+server:
+  tomcat:
+    max-http-form-post-size: 25MB
+    max-swallow-size: 25MB
+    max-part-count: 500
+mailjet:
+  api-key: ${CARPMAP2_MAILJET_API_KEY:}
+  secret-key: ${CARPMAP2_MAILJET_SECRET_KEY:}
+  from-email: info@carpmap.bg
+  from-name: CarpMap2
+
+
+
+

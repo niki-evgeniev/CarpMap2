@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title th:text="'Язовир ' + ${details.name} + ' - Carpmap.bg'">Детайли - Carpmap.bg</title>
+    <meta name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" th:href="@{https://carpmap.bg/reservoirs/{id}(id = *{details.urlName})}"/>
+    <meta name="keywords" content="website"
+          th:content="'язовир, информация за язовир, обем, графика на състоянието на водата, наличен обем ,места за риболов в българия, водоеми, '
+          +  ${details.name}">
+    <meta name="title" th:content="'Язовир ' + ${details.name}">
+    <meta name="description"
+          th:content="'Язовир ' + ${details.name} + ' – актуален обем вода, карта, риболовни условия, видове риби и снимки. Полезна информация за вашия следващ риболов.'">
+    <meta name="author" content="Nikolay">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" th:content="'Язовир ' + ${details.name}">
+    <meta property="og:description" th:content="'Информация за язовир ' + ${details.name}">
+    <meta property="og:url" th:content="@{https://carpmap.bg/reservoirs/{id}(id = *{details.urlName})}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" th:content="'https://carpmap.bg' + ${details.urlImage}">
+    <th:block th:replace="~{fragments/facebook}"></th:block>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" th:content="'Язовир ' + ${details.name}">
+    <meta name="twitter:description" th:content="'Информация за язовир ' + ${details.name}">
+    <meta name="twitter:url" th:content="@{https://carpmap.bg/reservoirs/{id}(id = *{details.urlName})}">
+    <meta name="twitter:image"
+          th:content="'https://carpmap.bg' + ${details.urlImage}">
+
+    <meta property="og:site_name" content="Carpmap.bg">
+    <meta property="og:locale" content="bg_BG">
+
+
+    <link href="/css/style3.css" rel="stylesheet">
+
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <th:block th:replace="~{fragments/analytics}"></th:block>
+    <script type="application/ld+json" th:inline="javascript">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Reservoir",
+                    "@id": /*[[${'https://carpmap.bg/reservoirs/' + details.urlName + '#reservoir'}]]*/ "https://carpmap.bg/reservoirs/example#reservoir",
+                    "name": /*[[${'Язовир ' + details.name}]]*/ "Язовир",
+                    "url": /*[[${'https://carpmap.bg/reservoirs/' + details.urlName}]]*/ "https://carpmap.bg/reservoirs/example",
+                    "image": /*[[${'https://carpmap.bg' + details.urlImage}]]*/ "https://carpmap.bg/images/example.jpg",
+                    "description": /*[[${'Язовир ' + details.name + ' – актуален обем вода, карта, риболовни условия, видове риби и снимки.'}]]*/ "Информация за язовира.",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": /*[[${details.city}]]*/ "България",
+                        "addressCountry": /*[[${details.country}]]*/ "България"
+                    },
+                    "elevation": /*[[${details.elevationMeters}]]*/ 0,
+                    "additionalProperty": [
+                        {
+                            "@type": "PropertyValue",
+                            "name": "Видове риба",
+                            "value": /*[[${details.fishNames}]]*/ ""
+                        },
+                        {
+                            "@type": "PropertyValue",
+                            "name": "Тип водоем",
+                            "value": /*[[${details.reservoirType.name()}]]*/ "СВОБОДЕН"
+                        }
+                    ]
+                },
+                {
+                    "@type": "WebPage",
+                    "@id": /*[[${'https://carpmap.bg/reservoirs/' + details.urlName + '#webpage'}]]*/ "https://carpmap.bg/reservoirs/example#webpage",
+                    "url": /*[[${'https://carpmap.bg/reservoirs/' + details.urlName}]]*/ "https://carpmap.bg/reservoirs/example",
+                    "name": /*[[${'Язовир ' + details.name + ' - Carpmap.bg'}]]*/ "Язовир - Carpmap.bg",
+                    "description": /*[[${'Язовир ' + details.name + ' – актуален обем вода, карта, риболовни условия, видове риби и снимки. Полезна информация за вашия следващ риболов.'}]]*/ "Информация за язовира.",
+                    "inLanguage": "bg-BG",
+                    "isPartOf": {
+                        "@type": "WebSite",
+                        "@id": "https://carpmap.bg/#website",
+                        "url": "https://carpmap.bg/",
+                        "name": "Carpmap.bg",
+                        "inLanguage": "bg-BG"
+                    },
+                    "mainEntity": {
+                        "@id": /*[[${'https://carpmap.bg/reservoirs/' + details.urlName + '#reservoir'}]]*/ "https://carpmap.bg/reservoirs/example#reservoir"
+                    },
+                    "breadcrumb": {
+                        "@id": /*[[${'https://carpmap.bg/reservoirs/' + details.urlName + '#breadcrumb'}]]*/ "https://carpmap.bg/reservoirs/example#breadcrumb"
+                    }
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "@id": /*[[${'https://carpmap.bg/reservoirs/' + details.urlName + '#breadcrumb'}]]*/ "https://carpmap.bg/reservoirs/example#breadcrumb",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": "Начало",
+                            "item": "https://carpmap.bg/"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Язовири",
+                            "item": "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 3,
+                            "name": /*[[${'Язовир ' + details.name}]]*/ "Язовир",
+                            "item": /*[[${'https://carpmap.bg/reservoirs/' + details.urlName}]]*/ "https://carpmap.bg/reservoirs/example"
+                        }
+                    ]
+                }
+            ]
+        }
+    </script>
+</head>
+<body>
+<th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block>
+<th:block th:replace="~{fragments/spinner}"></th:block>
+<header class="cd__intro">
+    <h1 class="text-center"
+        th:text="'Язовир ' + *{details.name}">Язовир</h1>
+    <h6 th:text="*{details.city}"
+        class="text-center">Град</h6>
+    <div class="cd__action text-center">
+        <a th:href="@{/reservoirs/reservoirsByType/{type}(type = reservoirs)}"
+           title="Back to download and tutorial page"
+           class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5">BACK</a>
+    </div>
+</header>
+<!--$%adsense%$-->
+<main class="cd__main">
+    <div class="container my-3">
+        <div class="row" th:object="${details}">
+            <div class="col-md-7">
+                <div class="main-img">
+                    <img class="img-fluid img-detail"
+                         th:src="*{urlImage}"
+                         data-toggle="modal"
+                         data-target="#exampleModal"
+                         th:alt="'Язовир ' + *{name}">
+                    <div class="modal fade"
+                         id="exampleModal"
+                         tabindex="-1"
+                         role="dialog"
+                         aria-labelledby="exampleModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog"
+                             role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3 class="modal-title w-100 text-center"
+                                        id="exampleModalLabel"
+                                        th:text="*{name}">
+                                    </h3>
+                                </div>
+                                <!--Modal body with image-->
+                                <div class="modal-body">
+                                    <img th:src="*{urlImage}"
+                                         th:alt="'Язовир : ' + *{name}"/>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn"
+                                            data-dismiss="modal">
+                                        Close
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="main-description px-2">
+                    <div class="category text-bold text-start"
+                         th:text="'Намира се в : ' + *{country}">
+                    </div>
+                    <div class="category text-bold text-start"
+                         th:text="'Близо до  : ' + *{city}">
+                    </div>
+                    <br>
+                    <div class="category text-bold text-start"
+                         th:text="'Тип : ' + *{reservoirType}">
+                    </div>
+                    <div th:if="*{elevationMeters} != null"
+                         class="category text-bold text-start">
+                        Надморска Височина :
+                        <span style="text-decoration: underline;"
+                              th:text="*{elevationMeters} + ' м.'"></span>
+                    </div>
+                    <div class="category text-bold text-start"
+                         th:text="'Разгледан : ' + *{countVisitors} + ' пъти'">
+
+                    </div>
+                    <div class="product-title text-bold my-3 text-start"
+                         sec:authorize="hasRole('ADMIN') or hasRole('MODERATOR')"
+                         th:text="'ID: ' + *{id}">
+                    </div>
+                    <div class="product-title text-bold my-3 text-start"
+                         th:text="'Добавен на : ' + *{#temporals.format(createDate, 'dd.MM.yyyy')}">
+                    </div>
+                    <div class="product-details my-4">
+                        <p class="details-title text-color mb-1 text-start">Видове риба</p>
+                        <p
+                                class="description text-start">
+                            <span th:text="*{fishNames}"></span>
+                        </p>
+                    </div>
+                    <th:block th:if="${info != null}">
+                        <div class="product-title text-bold my-3 text-start"
+                             th:text="'Общ обем : ' + ${info.totalVolume} + ' млн.м³'">
+                        </div>
+                        <div class="product-title text-bold my-3 text-start"
+                             th:text="'Наличен обем : ' + ${info.allAvailableVolume} + ' млн.м³'">
+                        </div>
+                        <div class="product-title text-bold my-3 text-start"
+                             th:text="'Наличен полезен обем : ' + ${info.availableVolume} + ' млн.м³'">
+                        </div>
+                        <div class="product-title text-bold my-3 text-start"
+                             th:text="'Санитарен обем : ' + ${info.minimumFlowVolume} + ' млн.м³'">
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container my-3" th:object="${details}">
+        <div th:if="${info != null}"
+             th:object="${info}">
+            <th:block th:replace="~{fragments/scale}"></th:block>
+        </div>
+        <div th:if="${info != null}"
+             class="product-title text-bold my-3 text-start"
+             th:text="'Информацията за обем на водата е от : ' + ${#temporals.format(info.addedDate, 'dd.MM.yyyy')}">
+        </div>
+        <div class="container">
+            <th:block th:replace="~{fragments/advertisement}"></th:block>
+        </div>
+        <section id="water-level-diagram" th:fragment="waterLevelDiagram"
+                 th:if="${diagramMonths != 3 or (diagramInfo != null and !diagramInfo.isEmpty())}"
+                 aria-label="Диаграма на нивото на водата">
+            <div class="product-title text-bold my-3 text-start"
+                 th:text="${diagramMonths == 3}
+                     ? 'Тримесечна диаграма на нивото на водата. Данните се събират в началото на първия работен ден от всяка седмица в 20:00ч.'
+                     : |Диаграма на нивото на водата за ${diagramMonths} месеца.|">
+            </div>
+            <div class="flow-row diagram-periods mb-3" role="group" aria-label="Период на диаграмата">
+                <a class="chip inflow diagram-period"
+                   th:each="period : ${diagramPeriods}"
+                   th:href="@{/reservoirs/{name}(name=${diagramUrlName},months=${period})} + '#water-level-diagram'"
+                   th:attr="aria-current=${period == diagramMonths ? 'true' : null}">
+                    <span th:text="|${period} месеца|"></span>
+                </a>
+            </div>
+            <th:block th:if="${diagramInfo != null and !diagramInfo.isEmpty()}">
+                <th:block th:replace="~{fragments/diagram}"></th:block>
+            </th:block>
+            <p th:if="${diagramInfo == null or diagramInfo.isEmpty()}">Няма данни за избрания период.</p>
+        </section>
+        <script th:src="@{/js/reservoir-diagram.js}" defer></script>
+
+
+        <script>
+            document.querySelectorAll(".scale").forEach(el => {
+                el.style.maxWidth = "100%";
+                el.style.width = "100%";
+                el.style.textAlign = "center";
+            });
+
+            document.querySelectorAll(".bar-container").forEach(el => {
+                el.style.height = "30px";
+            });
+        </script>
+        <div th:if="${info != null}"
+             class="product-title text-bold my-3 text-start"
+             th:text="'Източник: МОСВ'">
+        </div>
+        <div class="row">
+            <div class="product-details my-4 col-md-12">
+                <h2 class="details-title text-color mb-1" th:text="'Информация за яз. ' + *{name}"></h2>
+                <p style="white-space: pre-line"
+                   class="description"
+                   th:utext="*{description}"></p>
+            </div>
+        </div>
+        <div class="row"
+             th:object="${details}"
+             th:unless="*{phone} == null or *{phone.isEmpty()}">
+            <div class="product-details my-4 col-md-12">
+                <h4 class="details-title text-color mb-1" th:text="'Телефон за връзка '"></h4>
+                <b><a th:href="'tel:' + *{phone}">
+                    <i class="fas fa-phone me-2"></i>
+                    <span th:text="*{phone}"></span>
+                </a></b>
+            </div>
+        </div>
+        <div class="row"
+             th:object="${details}"
+             th:unless="*{facebookGroup} == null or *{facebookGroup.isEmpty()}">
+            <div class="product-details my-4 col-md-12">
+                <h2 class="details-title text-color mb-1" th:text="'Страница в Facebook '"></h2>
+                <b><a th:href="*{facebookGroup}" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook me-2"></i>
+                    <span th:text="*{name}"></span>
+                </a></b>
+            </div>
+        </div>
+        <div th:unless="*{iFrameMap} == null or *{iFrameMap.isEmpty()}"
+             class="col-12">
+            <div class="rounded">
+                <h2 class="details-title text-color mb-1">Карта</h2>
+                <br>
+                <iframe class="rounded w-100"
+                        th:src="*{iFrameMap}"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <br>
+        </div>
+        <div th:if="*{iFrameMap} == null or *{iFrameMap.isEmpty()}"
+             class="col-12">
+            <div class="rounded">
+                <h2 class="details-title text-color mb-1">Карта</h2>
+                <br>
+                <h2 class="details-title text-color mb-1">Нямаме информация за местоположението на язовира.</h2>
+            </div>
+            <br>
+        </div>
+
+    </div>
+    <!-- Gallery Start -->
+    <div th:if="${pictures != null and !pictures.isEmpty()}"
+         class="container-fluid gallery py-5 my-3">
+        <div class="mx-auto text-center mb-5"
+             style="max-width: 900px;">
+            <h2 class="mb-4">Галерия</h2>
+            <h2 class="details-title text-color mb-1"
+                th:text="'Галерия от най-популярните снимки на язовир ' + ${details.name}"></h2>
+        </div>
+        <div class="tab-class text-center">
+            <div class="tab-content">
+                <div id="GalleryTab-1" class="tab-pane fade show p-0 active">
+                    <div class="row g-2">
+                        <div class="col-sm-6 col-md-6 col-lg-4 col-xl-3"
+                             th:each="pic, iterStat  : ${pictures}">
+                            <div class="gallery-item h-100">
+                                <img th:src="${pic.getImageURL()}"
+                                     class="img-fluid w-100 h-100 rounded"
+                                     th:alt="'Галерия : ' + *{details.name} + ' ' +  ${iterStat.index}">
+                                <div class="gallery-plus-icon">
+                                    <a th:href="${pic.getImageURL()}"
+                                       data-lightbox="gallery-2"
+                                       class="my-auto">
+                                        <i class="fas fa-search fa-2x text-white"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-title my-3 text-start text-end"
+                     th:text="'Снимки от различни източници.'">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:if="${#lists.isEmpty(pictures)}"
+         class="container-fluid gallery py-5 my-3">
+        <div class="mx-auto text-center mb-5"
+             style="max-width: 900px;">
+            <h2 class="details-title text-color mb-1 text-start">Галерия</h2>
+            <br>
+            <h2 class="details-title text-color mb-1 text-start">Няма добавени снимки</h2>
+        </div>
+    </div>
+    <div class="col-sm-12 text-center"
+         sec:authorize="hasRole('ADMIN') or hasRole('MODERATOR')"
+         th:object="${details}">
+        <p class="details-title text-color mb-1">Admin Panel</p>
+        <br>
+        <a class="btn btn-warning rounded-pill py-2 px-4 ms-lg-2 "
+           data-abc="true"
+           th:href="@{/reservoirs/reservoirsEdit/{id}(id = *{id})}">EDIT</a>
+        <br>
+        <br>
+        <a class="btn btn-warning rounded-pill py-2 px-4 ms-lg-2 "
+           data-abc="true"
+           th:href="@{/reservoirs/gallery/{id}(id  = *{id})}">EDIT GALLERY</a>
+        <br>
+        <form sec:authorize="hasRole('ADMIN')"
+              th:method="DELETE"
+              th:action="@{/reservoirs/delete/{id}(id = *{id})}"
+              class="deleteReservoir text-end px-5 py-4"
+              onsubmit="return confirmDeletion()">
+            <input type="submit" value="DELETE" class="btn btn-danger rounded-pill py-2 px-4 ms-lg-2"/>
+        </form>
+    </div>
+
+</main>
+<footer>
+    <th:block th:replace="~{fragments/footer}"></th:block>
+</footer>
+<div>
+    <th:block th:replace="~{fragments/js}"></th:block>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+            integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+            crossorigin="anonymous">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+            integrity=
+                    "sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+            crossorigin="anonymous">
+    </script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+            integrity=
+                    "sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+            crossorigin="anonymous">
+    </script>
+    <script>
+        function confirmDeletion() {
+            return confirm("Are you sure you want to delete this item?");
+        }
+    </script>
+</div>
+<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top">
+    <i class="fa fa-arrow-up"></i></a>
+</body>
+</html>

@@ -1,0 +1,18 @@
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: *
+Disallow: /admin/
+Disallow: /login/
+Disallow: /register/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /user/
+Disallow: /secret-page.html
+
+Sitemap: https://carpmap.bg/sitemap.xml

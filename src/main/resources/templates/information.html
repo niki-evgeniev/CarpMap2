@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Състояние и нива на водата в язовирите - Carpmap.bg</title>
+    <meta name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link href="/css/style3.css" rel="stylesheet">
+    <link rel="canonical" href="https://carpmap.bg/info"/>
+    <meta name="keywords" content="язовири, информация за язовири,  водоеми,
+        състоянието на язовирите, наличен обем вода, състояние нивата на вода на язовирите, ниво на водата на язовирите, налична вода в язовирите">
+    <meta name="title" content="Състояние на язовирите в България - ниво на водата, полезен обем, наличен обем и други">
+    <meta name="description"
+          content="Актуален списък на язовирите с информация за ниво на водата, наличен и максимален обем, санитарен обем и снимка. Разгледайте детайлни данни за всеки водоем.">
+    <meta name="author" content="Nikolay">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Състояние и нива на водата в язовирите в България - Carpmap.bg">
+    <meta property="og:description"
+          content="Актуален списък на язовирите с информация за ниво на водата, наличен и максимален обем, санитарен обем и снимка. Разгледайте детайлни данни за всеки водоем.">
+    <meta property="og:url" content="https://carpmap.bg/info">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:image"
+          content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
+    <th:block th:replace="~{fragments/facebook}"></th:block>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Състояние и нива на водата в язовирите в България - Carpmap.bg">
+    <meta name="twitter:description"
+          content="Състояние на язовирите в България - ниво на водата, полезен обем, наличен обем и други">
+    <meta name="twitter:url" content="https://carpmap.bg/info">
+    <meta name="twitter:image"
+          content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
+
+
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <th:block th:replace="~{fragments/analytics}"></th:block>
+    <script type="application/ld+json" th:inline="javascript">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "CollectionPage",
+                    "@id": "https://carpmap.bg/info#webpage",
+                    "url": "https://carpmap.bg/info",
+                    "name": "Състояние и нива на водата в язовирите - CarpMap.bg",
+                    "description": "Актуален списък на язовирите с данни за наличен, максимален и санитарен обем на водата.",
+                    "inLanguage": "bg-BG",
+                    "isPartOf": { "@id": "https://carpmap.bg/#website" },
+                    "mainEntity": { "@id": "https://carpmap.bg/info#dataset" },
+                    "primaryImageOfPage": { "@id": "https://carpmap.bg/info#primaryimage" },
+                    "breadcrumb": { "@id": "https://carpmap.bg/info#breadcrumb" }
+                },
+                {
+                    "@type": "Dataset",
+                    "@id": "https://carpmap.bg/info#dataset",
+                    "name": "Състояние и нива на водата в язовирите в България",
+                    "description": "Данни за максимален, наличен и санитарен обем на язовирите в България.",
+                    "url": "https://carpmap.bg/info",
+                    "inLanguage": "bg-BG",
+                    "spatialCoverage": {
+                        "@type": "Country",
+                        "name": "България"
+                    },
+                    "creator": {
+                        "@type": "Organization",
+                        "name": "Министерство на околната среда и водите"
+                    },
+                    "publisher": { "@id": "https://carpmap.bg/#organization" },
+                    "variableMeasured": ["Максимален обем", "Наличен полезен обем", "Санитарен обем", "Процент на запълване", "Приток", "Разход"],
+                    "hasPart": [
+                        /*[# th:each="reservoir, stat : ${infoReservoirsDetails.content}"]*/
+                        {
+                            "@type": "Dataset",
+                            "@id": /*[[${'https://carpmap.bg/info#reservoir-' + reservoir.uuid}]]*/ "https://carpmap.bg/info#reservoir-example",
+                            "name": /*[[${'Ниво и обем на язовир ' + reservoir.name}]]*/ "Ниво и обем на язовир",
+                            "description": /*[[${'Актуални данни за нивото и обема на язовир ' + reservoir.name + ', включително максимален обем, наличен полезен обем, санитарен обем, процент на запълване, приток и разход.'}]]*/ "Актуални данни за нивото и обема на язовира.",
+                            "dateModified": /*[[${reservoir.addedDate}]]*/ "2026-01-01",
+                            "image": /*[[${#strings.startsWith(reservoir.mainUrlImage, 'http') ? reservoir.mainUrlImage : 'https://carpmap.bg' + reservoir.mainUrlImage}]]*/ "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
+                            "variableMeasured": [
+                                { "@type": "PropertyValue", "name": "Максимален обем", "value": /*[[${reservoir.totalVolume}]]*/ 0, "unitText": "млн. м³" },
+                                { "@type": "PropertyValue", "name": "Наличен полезен обем", "value": /*[[${reservoir.availableVolume}]]*/ 0, "unitText": "млн. м³" },
+                                { "@type": "PropertyValue", "name": "Санитарен обем", "value": /*[[${reservoir.minimumFlowVolume}]]*/ 0, "unitText": "млн. м³" },
+                                { "@type": "PropertyValue", "name": "Запълване", "value": /*[[${reservoir.fillPercentage}]]*/ 0, "unitText": "%" },
+                                { "@type": "PropertyValue", "name": "Приток", "value": /*[[${reservoir.inflow_m3s}]]*/ 0, "unitText": "м³/сек" },
+                                { "@type": "PropertyValue", "name": "Разход", "value": /*[[${reservoir.outflow_m3s}]]*/ 0, "unitText": "м³/сек" }
+                            ]
+                        }/*[# th:unless="${stat.last}"]*/,/*[/]*/
+                        /*[/]*/
+                    ]
+                },
+                {
+                    "@type": "ImageObject",
+                    "@id": "https://carpmap.bg/info#primaryimage",
+                    "url": "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
+                    "contentUrl": "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
+                    "caption": "Състояние и нива на водата в язовирите в България"
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "@id": "https://carpmap.bg/info#breadcrumb",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://carpmap.bg/" },
+                        { "@type": "ListItem", "position": 2, "name": "Нива на язовирите", "item": "https://carpmap.bg/info" }
+                    ]
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": "https://carpmap.bg/#website",
+                    "url": "https://carpmap.bg/",
+                    "name": "CarpMap.bg",
+                    "inLanguage": "bg-BG",
+                    "publisher": { "@id": "https://carpmap.bg/#organization" }
+                },
+                {
+                    "@type": "Organization",
+                    "@id": "https://carpmap.bg/#organization",
+                    "name": "CarpMap.bg",
+                    "url": "https://carpmap.bg/"
+                }
+            ]
+        }
+    </script>
+</head>
+<body>
+<th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block>
+<th:block th:replace="~{fragments/spinner}"></th:block>
+<div class="container-fluid bg-breadcrumb reservoirPicCover">
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h1 class="text-white display-3 mb-4 reservoirH1Tag">Състоянието на язовирите в България</h1>
+        <h1 class="text-center text-white reservoirH2Tag">Carpmap.bg --> API</h1>
+        <br>
+        <h5 class="text-center text-white reservoirH2Tag">Информацията е актуализирана от : <b>МОСВ</b></h5>
+    </div>
+</div>
+<div th:if="${infoReservoirsDetails.isEmpty()}">
+    <br>
+    <br>
+    <br>
+    <h1 class="text-center text-bold">The API is currently unavailable. Please try again later.</h1>
+</div>
+<nav th:unless="${infoReservoirsDetails.isEmpty()}"
+     aria-label="Page navigation "
+     class="d-flex justify-content-center mt-4">
+    <ul th:fragment="ALL" class="pagination text-center">
+
+        <li th:class="${infoReservoirsDetails.hasPrevious()} ? 'page-item' : 'page-item disabled'">
+            <a class="page-link" th:if="${infoReservoirsDetails.hasPrevious()}"
+               th:href="@{/info(page=${infoReservoirsDetails.previousPageable().pageNumber})}"><-</a>
+        </li>
+
+        <li th:class="${infoReservoirsDetails.number == 0} ? 'page-item active' : 'page-item'">
+            <a class="page-link" th:href="@{/info(page=0)}" th:text="1"></a>
+        </li>
+
+        <li th:if="${infoReservoirsDetails.number > 2}">
+            <span class="page-link">...</span>
+        </li>
+
+        <li th:each="i : ${#numbers.sequence(infoReservoirsDetails.number - 1, infoReservoirsDetails.number + 1)}"
+            th:if="${i > 0 && i < infoReservoirsDetails.totalPages - 1}"
+            th:class="${i == infoReservoirsDetails.number} ? 'page-item active' : 'page-item'">
+            <a class="page-link" th:href="@{/info(page=${i})}" th:text="${i + 1}"></a>
+        </li>
+
+        <li th:if="${infoReservoirsDetails.number < infoReservoirsDetails.totalPages - 3}">
+            <span class="page-link">...</span>
+        </li>
+
+        <li th:if="${infoReservoirsDetails.totalPages > 1}"
+            th:class="${infoReservoirsDetails.totalPages - 1 == infoReservoirsDetails.number} ? 'page-item active' : 'page-item'">
+            <a class="page-link" th:href="@{/info(page=${infoReservoirsDetails.totalPages - 1})}"
+               th:text="${infoReservoirsDetails.totalPages}"></a>
+        </li>
+
+        <li th:class="${infoReservoirsDetails.hasNext()} ? 'page-item' : 'page-item disabled'">
+            <a class="page-link" th:if="${infoReservoirsDetails.hasNext()}"
+               th:href="@{/info(page=${infoReservoirsDetails.nextPageable().pageNumber})}">-></a>
+        </li>
+    </ul>
+</nav>
+<div th:if="${!infoReservoirsDetails.isEmpty()}"
+     class="container-fluid  position-relative mb-2 ">
+    <div class="container">
+        <form th:method="GET"
+              th:action="@{/searchReservoir}"
+              th:object="${searchDTO}">
+            <div class="searchIp position-relative rounded-pill w-100 mx-auto p-1">
+                <input th:field="*{reservoir}"
+                       class="form-control border-0 rounded-pill w-100 py-3 ps-4 pe-5"
+                       name="reservoir"
+                       id="reservoir"
+                       type="text"
+                       placeholder="Намери Язовир"/>
+                <button type="submit"
+                        class="btn btn-primary rounded-pill py-2 px-4 position-absolute me-2 "
+                        style="top: 50%; right: 6px; transform: translateY(-50%)">Търси
+                </button>
+            </div>
+            <div class="text-primary text-center"
+                 th:if="${#fields.hasErrors('reservoir')}"
+                 th:errors="*{reservoir}">Please, enter your name!
+            </div>
+            <br>
+        </form>
+    </div>
+</div>
+<div class="container my-5">
+    <th:block th:each="reservoir, reservoirStat : ${infoReservoirsDetails.getContent()}">
+    <div class="row mb-3 reservoir-card"
+         style="border-bottom: 2px solid #e1e5eb"
+         th:object="${reservoir}">
+        <div class="col-md-6">
+            <div class="main-description px-2">
+                <h1 class="category text-bold text-center"
+                    style="font-size: 22px"
+                    th:text="'Язовир : ' + *{name}">
+                </h1>
+            </div>
+            <div class="main-img">
+                <img class="img-fluid img-detail"
+                     th:src="*{mainUrlImage}"
+                     data-toggle="modal"
+                     data-target="#exampleModal"
+                     th:alt="'Язовир : ' + *{name}"
+                     style="max-width: 636px; max-height: 338px;">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="main-description px-2">
+                <th:block th:replace="~{fragments/scale}"></th:block>
+
+                <div class="product-title text-bold my-3 text-start"
+                     th:text="'Максимален обем : ' + *{totalVolume + ' млн.м³'}">
+                </div>
+                <div class="product-title text-bold my-3 text-start"
+                     th:text="'Наличен полезен обем :  ' + *{availableVolume + ' млн.м³'}">
+                </div>
+                <div class="product-title text-bold my-3 text-start"
+                     th:text="'Санитарен обем : ' + *{minimumFlowVolume + ' млн.м³'}">
+                </div>
+                <div class="product-title text-bold my-3 text-start"
+                     th:text="'Информацията е от : '+ *{#temporals.format(addedDate, 'dd.MM.yyyy')}">
+                </div>
+                <br>
+                <div th:if="*{urlName != null}"
+                     class="explore-open-close-part">
+                    <div class="row">
+                        <div class="col-sm-12 text-start">
+                            <a class="btn btn-primary rounded-pill py-2 px-4 ms-lg-2"
+                               data-abc="true"
+                               th:href="@{/reservoirs/{urlName}(urlName = *{urlName})}">Информация</a>
+                        </div>
+                    </div>
+                </div>
+                <br>
+            </div>
+        </div>
+    </div>
+    <th:block th:if="${reservoirStat.count == 4 || reservoirStat.count == 8}">
+        <th:block th:replace="~{fragments/advertisement}"></th:block>
+    </th:block>
+    </th:block>
+</div>
+<nav th:unless="${infoReservoirsDetails.isEmpty()}"
+     aria-label="Page navigation "
+     class="d-flex justify-content-center mt-4">
+    <ul th:fragment="ALL" class="pagination text-center">
+
+        <li th:class="${infoReservoirsDetails.hasPrevious()} ? 'page-item' : 'page-item disabled'">
+            <a class="page-link" th:if="${infoReservoirsDetails.hasPrevious()}"
+               th:href="@{/info(page=${infoReservoirsDetails.previousPageable().pageNumber})}"><-</a>
+        </li>
+
+        <li th:class="${infoReservoirsDetails.number == 0} ? 'page-item active' : 'page-item'">
+            <a class="page-link" th:href="@{/info(page=0)}" th:text="1"></a>
+        </li>
+
+        <li th:if="${infoReservoirsDetails.number > 2}">
+            <span class="page-link">...</span>
+        </li>
+
+        <li th:each="i : ${#numbers.sequence(infoReservoirsDetails.number - 1, infoReservoirsDetails.number + 1)}"
+            th:if="${i > 0 && i < infoReservoirsDetails.totalPages - 1}"
+            th:class="${i == infoReservoirsDetails.number} ? 'page-item active' : 'page-item'">
+            <a class="page-link" th:href="@{/info(page=${i})}" th:text="${i + 1}"></a>
+        </li>
+
+        <li th:if="${infoReservoirsDetails.number < infoReservoirsDetails.totalPages - 3}">
+            <span class="page-link">...</span>
+        </li>
+
+        <li th:if="${infoReservoirsDetails.totalPages > 1}"
+            th:class="${infoReservoirsDetails.totalPages - 1 == infoReservoirsDetails.number} ? 'page-item active' : 'page-item'">
+            <a class="page-link" th:href="@{/info(page=${infoReservoirsDetails.totalPages - 1})}"
+               th:text="${infoReservoirsDetails.totalPages}"></a>
+        </li>
+
+        <li th:class="${infoReservoirsDetails.hasNext()} ? 'page-item' : 'page-item disabled'">
+            <a class="page-link" th:if="${infoReservoirsDetails.hasNext()}"
+               th:href="@{/info(page=${infoReservoirsDetails.nextPageable().pageNumber})}">-></a>
+        </li>
+    </ul>
+</nav>
+<footer>
+    <th:block th:replace="~{fragments/footer}"></th:block>
+</footer>
+<div>
+    <th:block th:replace="~{fragments/js}"></th:block>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+            integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+            crossorigin="anonymous">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+            integrity=
+                    "sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+            crossorigin="anonymous">
+    </script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+            integrity=
+                    "sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+            crossorigin="anonymous">
+    </script>
+</div>
+<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i
+        class="fa fa-arrow-up"></i></a>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <title>Edit Gallery - Carpmap.bg</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+</head>
+
+<body>
+<th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block>
+
+<div class="addRes">
+    <section class="my-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <form th:action="@{/reservoirs/gallery/upload-pictures/{id}(id = ${idRes})}"
+                          th:method="POST"
+                          enctype="multipart/form-data">
+                        <p
+                                th:text="'Максималния брой на снимките е 12. Качени до сега ' + *{numberPictures} +
+                            '. Oстават ' +  *{remain}"></p>
+
+                        <div th:if="${remain > 0}"
+                             class="mb-3">
+                            <label for="pictures" class="form-label">
+                                Избери до 4 снимки
+                            </label>
+
+                            <input type="file"
+                                   id="pictures"
+                                   name="pictures"
+                                   class="form-control"
+                                   accept="image/*"
+                                   multiple>
+                        </div>
+                        <p th:if="${fileNotFound}" class="errors alert alert-danger">
+                            File not selected
+                        </p>
+                        <div id="previewContainer" class="row g-3 mt-3"></div>
+                        <div th:if="${remain > 0}"
+                             class="text-center">
+                            <button type="submit" class="btn btn-primary mt-4">
+                                Качи снимките
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="card-title text-center mb-4">
+                                Галерия
+                            </h2>
+                            <div class="text-center mb-4">
+                                <p class="mb-1">
+                                    Качени снимки:
+                                    <strong th:text="${numberPictures}"></strong>
+                                </p>
+                                <p class="mb-0">
+                                    Оставащи снимки:
+                                    <strong th:text="${remain}"></strong>
+                                </p>
+                            </div>
+                            <div th:if="${#lists.isEmpty(reservoirEditGalleryDTO)}"
+                                 class="alert alert-warning text-center">
+                                Няма качени снимки.
+                            </div>
+                            <div class="row g-4"
+                                 th:if="${!#lists.isEmpty(reservoirEditGalleryDTO)}">
+
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3"
+                                     th:each="image : ${reservoirEditGalleryDTO}">
+                                    <div class="card h-100 shadow-sm">
+                                        <a th:href="${image.imageDiskUrl}"
+                                           target="_blank"
+                                           rel="noopener"
+                                           class="gallery-img-link d-block overflow-hidden">
+
+                                            <img th:src="${image.imageDiskUrl}"
+                                                 class="card-img-top"
+                                                 style="height: 180px; object-fit: cover; cursor: pointer;"
+                                                 alt="Gallery image">
+
+                                        </a>
+                                        <div class="card-body text-center">
+                                            <p class="small text-muted mb-2">
+                                                ID:
+                                                <span th:text="${image.idPic}"></span>
+                                            </p>
+                                            <form sec:authorize="hasRole('ADMIN')"
+                                                    th:method="DELETE"
+                                                  th:action="@{/reservoirs/gallery/delete/{id}(id=${image.idPic})}">
+                                                <input type="hidden"
+                                                       name="idRes"
+                                                       th:value="${idRes}">
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm w-100"
+                                                        onclick="return confirm('Сигурен ли си, че искаш да изтриеш тази снимка?')">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <th:block th:replace="~{fragments/footer}"></th:block>
+</footer>
+
+<th:block th:replace="~{fragments/js}"></th:block>
+<script>
+    const input = document.getElementById('pictures');
+    const previewContainer = document.getElementById('previewContainer');
+
+    input.addEventListener('change', function () {
+        previewContainer.innerHTML = '';
+
+        const files = Array.from(this.files);
+
+        if (files.length > 4) {
+            alert('Можеш да качиш максимум 4 снимки.');
+            this.value = '';
+            return;
+        }
+
+        files.forEach(file => {
+            if (!file.type.startsWith('image/')) {
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                const col = document.createElement('div');
+                col.className = 'col-6 col-md-3';
+
+                col.innerHTML = `
+                    <div class="upload-preview-card">
+                        <img src="${e.target.result}" class="upload-preview-img" alt="Preview">
+                    </div>
+                `;
+
+                previewContainer.appendChild(col);
+            };
+
+            reader.readAsDataURL(file);
+        });
+    });
+</script>
+<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i
+        class="fa fa-arrow-up"></i></a>
+
+</body>
+</html>
