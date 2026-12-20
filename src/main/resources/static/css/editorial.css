@@ -33,10 +33,6 @@
 .ep-social { display:flex; gap:8px; justify-content:center; margin-top:5px; }
 .rd-main a.ep-social-link, .ep-social a { background:#e8f1fa; border-radius:50%; width:36px; height:36px; display:grid; place-items:center; }
 .ep-social a:hover { background:#d5e5f7; }
-.ep-subscribe { border-radius:12px; overflow:hidden; border:1px solid var(--rd-border); }
-.ep-subscribe .subscribe { min-height:280px; }
-.ep-subscribe .subscribe h2, .ep-subscribe .subscribe-title, .rd-main .ep-subscribe a { color:#fff !important; }
-.ep-subscribe .subscribe .btn { border-radius:7px !important; }
 .ep-blog-photo { position:relative; aspect-ratio:16/9; }
 .ep-play { display:grid; place-items:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:54px; height:54px; border-radius:50%; background:rgba(19,53,123,.88); color:#fff; font-size:1.05rem; }
 .ep-blog-meta { display:flex; flex-wrap:wrap; gap:8px 13px; color:var(--rd-muted); font-size:.81rem; }

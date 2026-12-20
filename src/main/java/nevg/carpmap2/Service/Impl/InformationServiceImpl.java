@@ -11,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
@@ -59,10 +60,21 @@ public class InformationServiceImpl implements InformationService {
                     infoReservoir.setMainUrlImage("images/reservoirImageNotFound.jpg");
                 }
             }
-            informationReservoir.sort(Comparator.comparing(ReservoirInfoDTO::getTotalVolume).reversed());
+            Sort.Order fillOrder = pageable.getSort().getOrderFor("fillPercentage");
+            Comparator<ReservoirInfoDTO> comparator = Comparator.comparingDouble(ReservoirInfoDTO::getTotalVolume).reversed();
+            if (fillOrder != null) {
+                comparator = Comparator.comparingDouble(ReservoirInfoDTO::getFillPercentage);
+                if (fillOrder.isDescending()) {
+                    comparator = comparator.reversed();
+                }
+            }
+            informationReservoir.sort(comparator.thenComparing(ReservoirInfoDTO::getName));
         }
 
-        int start = (int) pageable.getOffset();
+        if (pageable.isUnpaged()) {
+            return new PageImpl<>(informationReservoir);
+        }
+        int start = (int) Math.min(pageable.getOffset(), informationReservoir.size());
         int end = Math.min((start + pageable.getPageSize()), informationReservoir.size());
         List<ReservoirInfoDTO> subList = informationReservoir.subList(start, end);
 

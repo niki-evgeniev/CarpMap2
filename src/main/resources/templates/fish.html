@@ -106,6 +106,7 @@
     <link th:href="@{/css/fish.css}" rel="stylesheet">
 </head>
 <body class="rd-page">
+<th:block th:replace="~{fragments/spinner}"></th:block>
 <div class="rd-site-header">
     <th:block th:replace="~{fragments/topbar}"></th:block>
     <th:block th:replace="~{fragments/navbar}"></th:block>
@@ -143,7 +144,10 @@
             </a>
             <div class="rl-card-body">
                 <h2><a th:href="@{/fish-list-type/{urlName}(urlName=*{urlName})}" th:text="*{name}"></a></h2>
-                <span class="fish-latin" th:if="*{latinName != null}" th:text="*{latinName}"></span>
+                <div class="rl-card-meta">
+                    <span class="fish-latin" th:if="*{latinName != null}" th:text="*{latinName}"></span>
+                    <span class="rd-muted fish-views" title="Брой посещения"><i class="far fa-eye" aria-hidden="true"></i> <span th:text="*{countVisitors}"></span></span>
+                </div>
                 <p class="rl-description" th:text="*{description}"></p>
                 <a class="rl-button rl-details" th:href="@{/fish-list-type/{urlName}(urlName=*{urlName})}">Информация <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>

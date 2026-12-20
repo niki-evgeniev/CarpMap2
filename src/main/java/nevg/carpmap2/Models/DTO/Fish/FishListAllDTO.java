@@ -16,6 +16,8 @@ public class FishListAllDTO {
 
     private LocalDateTime addedOnDate;
 
+    private long countVisitors;
+
     public FishListAllDTO() {
     }
 
@@ -65,5 +67,13 @@ public class FishListAllDTO {
 
     public void setAddedOnDate(LocalDateTime addedOnDate) {
         this.addedOnDate = addedOnDate;
+    }
+
+    public long getCountVisitors() {
+        return countVisitors;
+    }
+
+    public void setCountVisitors(long countVisitors) {
+        this.countVisitors = countVisitors;
     }
 }

@@ -1,0 +1,51 @@
+/* Shared admin page layout, based on the reservoir cards and palette. */
+.cm-admin-page { background: #f3f7fa; }
+.cm-admin-page .cm-nav-shell { min-height: 66px; height: auto; }
+.cm-admin-page .cm-navbar:not(.sticky-top) { position: relative; inset: auto; background: #70a9ff; border-bottom-color: #5d94e0; }
+.cm-admin-page .cm-navbar .cm-brand { color: #13357b; text-shadow: none; }
+.cm-admin-page .cm-navbar .cm-nav-links > .nav-link:not(.active), .cm-admin-page .cm-navbar .cm-admin > .nav-link:not(.active) { color: #102b56; text-shadow: none; }
+.cm-admin-page .cm-navbar .nav-link:hover { color: #13357b; background: #c9e0ff; }
+.admin-page-background { background: #f3f7fa; min-height: 65vh; }
+.admin-page-main { padding-top: 28px; }
+.admin-heading h1 i { color: var(--rd-blue); margin-right: 5px; }
+.admin-form { width: 100%; max-width: 900px; margin: 0 auto; }
+.admin-form .row { min-width: 0; }
+.admin-form .form-control, .admin-form .form-select, .admin-search-row .form-control { border: 1px solid var(--rd-border); border-radius: 7px; color: var(--rd-ink); min-height: 44px; }
+.admin-form .col-form-label { font-weight: 600; color: var(--rd-muted); overflow-wrap: anywhere; }
+.admin-form-body { padding: clamp(5px, 2vw, 22px); }
+.admin-form .card-title { color: var(--rd-blue); font-weight: 600; margin: 24px 0 15px; }
+.admin-form .form-check-input:checked { background-color: var(--rd-blue); border-color: var(--rd-blue); }
+.admin-server-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.admin-server-stat { padding: 0; overflow: hidden; }
+.admin-server-stat h4 { background: #13357b; color: white; padding: 15px 18px; margin: 0 !important; font-size: 1rem; }
+.admin-server-stat:nth-child(2) h4, .admin-server-stat:nth-child(5) h4 { background: #008b91; }
+.admin-server-metric { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 13px 18px; border-bottom: 1px solid var(--rd-border); color: var(--rd-muted); }
+.admin-server-metric:last-child { border-bottom: 0; }
+.admin-server-metric strong { min-width: 0; overflow-wrap: anywhere; color: var(--rd-blue); }
+.admin-version { margin: 8px 0; color: var(--rd-muted); }
+.admin-online { display: inline-flex; align-items: center; gap: 7px; border-radius: 6px; background: #dcefe1; color: #175b31; padding: 6px 12px; font-weight: 600; }
+.admin-online i { font-size: .6rem; }
+.admin-ip-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-ip-filters .rl-button { font-size: .88rem; padding: 9px 13px; }
+.admin-ip-filters br { display: none; }
+.admin-ip-search { margin: 18px 0; }
+.admin-search-row { display: flex; gap: 10px; align-items: center; }
+.admin-search-row .form-control { flex: 1; min-width: 0; }
+.admin-ip-results { min-width: 0; }
+.admin-table-wrap { border: 1px solid var(--rd-border); border-radius: 8px; }
+.admin-table { min-width: 820px !important; margin: 0; color: var(--rd-ink); }
+.admin-table thead th { background: #13357b; color: #fff; padding: 12px; white-space: nowrap; }
+.admin-table tbody td, .admin-table tbody th { padding: 10px 12px; border-bottom: 1px solid var(--rd-border); white-space: nowrap; }
+.admin-table tbody td, .admin-table tbody th.scope { background: #fff; }
+.admin-table tbody tr:nth-child(even) td, .admin-table tbody tr:nth-child(even) th.scope { background: #f0f5f9; }
+.admin-table tbody tr:hover td, .admin-table tbody tr:hover th.scope { background: #e4eff8; }
+.admin-table .btn { border-radius: 6px; font-size: .8rem; }
+@media (max-width: 900px) { .admin-server-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+    .cm-admin-page .cm-nav-shell { min-height: 0; }
+    .admin-server-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .admin-form-body { padding: 0; }
+    .admin-ip-filters .rl-button { font-size: .8rem; padding: 8px 10px; white-space: normal; }
+    .admin-ip-filters { gap: 6px; }
+    .admin-table tbody td, .admin-table tbody th { padding: 8px; font-size: .82rem; }
+}

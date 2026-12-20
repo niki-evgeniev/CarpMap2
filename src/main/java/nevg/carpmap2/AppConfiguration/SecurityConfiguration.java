@@ -192,6 +192,8 @@ public class SecurityConfiguration {
                         "/admin/ip/thirtyDaysAgo",
                         "/admin/ip/newForToday",
                         "/admin/profiles",
+                        "/admin/settings/message",
+                        "/admin/settings/links",
                         "/admin/details/byId/{id}"
                 ).hasAnyRole(RoleType.MODERATOR.name())
 

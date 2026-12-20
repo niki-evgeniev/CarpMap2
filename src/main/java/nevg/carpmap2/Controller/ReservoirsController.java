@@ -187,6 +187,7 @@ public class ReservoirsController {
         }
 
         modelAndView.addObject("details", reservoirsDetailsDTO);
+        modelAndView.addObject("currentUrl", request.getRequestURI());
         modelAndView.addObject("pictures", pictureService.getAllReservoirPictureByName(name));
         modelAndView.addObject("info", informationService.getInfoReservoir(name));
         return modelAndView;

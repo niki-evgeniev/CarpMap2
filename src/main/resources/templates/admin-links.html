@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Линкове | CarpMap</title>
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/admin-links.css}" rel="stylesheet">
+<link th:href="@{/css/admin-pages.css}" rel="stylesheet">
+</head>
+<body class="rd-page cm-admin-page">
+<div class="rd-site-header"><th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block></div>
+<main class="admin-page-background admin-links-page"><div class="rd-main rl-main admin-links-main">
+    <header class="links-heading"><nav class="rd-breadcrumb" aria-label="Навигация"><a th:href="@{/}"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">Начало</span></a><span>/</span><span>Admin Panel</span><span>/</span><span aria-current="page">Линкове</span></nav><h1><i class="fas fa-chart-bar" aria-hidden="true"></i> Линкове</h1>
+    <p class="rl-intro">Отваряния на публичните страници с история по дни.</p></header><section class="rd-card links-controls">
+    <nav class="rl-filters links-periods mb-3" aria-label="Период">
+        <a th:each="key : ${ {'today','yesterday','dayBefore','week','month'} }" 
+           th:classappend="${period == key} ? 'rl-selected' : ''"
+           th:href="@{/admin/settings/links(period=${key},sort=${sort})}"
+           th:text="${key == 'today' ? 'Днес' : key == 'yesterday' ? 'Вчера' : key == 'dayBefore' ? 'Онзи ден' : key == 'week' ? 'Последните 7 дни' : 'Последните 30 дни'}"></a>
+    </nav>
+    <form method="get" th:action="@{/admin/settings/links}" class="row g-2 align-items-end">
+        <input type="hidden" name="period" value="custom">
+        <input type="hidden" name="sort" th:value="${sort}">
+        <div class="col-12 col-sm-4"><label for="from" class="form-label">От дата</label><input id="from" name="from" type="date" class="form-control" required th:value="${from}" th:max="${today}"></div>
+        <div class="col-12 col-sm-4"><label for="to" class="form-label">До дата включително</label><input id="to" name="to" type="date" class="form-control" required th:value="${to}" th:max="${today}"></div>
+        <div class="col-12 col-sm-auto"><button type="submit" class="rl-button">Покажи периода</button></div>
+    </form></section>
+    <div class="links-stats">
+        <div class="rd-card links-stat"><div><span><i class="fas fa-eye" aria-hidden="true"></i> Отваряния за периода</span><strong class="fs-3" th:text="${periodViews}"></strong></div></div>
+        <div class="rd-card links-stat"><div><span><i class="fas fa-chart-line" aria-hidden="true"></i> Общо отваряния</span><strong class="fs-3" th:text="${totalViews}"></strong></div></div>
+        <div class="rd-card links-stat"><div><span><i class="fas fa-link" aria-hidden="true"></i> Линкове</span><strong class="fs-3" th:text="${rows.size()}"></strong></div></div>
+    </div>
+    <section class="rd-card links-results"><form method="get" th:action="@{/admin/settings/links}" class="row g-2 align-items-end mb-3">
+        <input type="hidden" name="period" th:value="${period}"><input type="hidden" name="from" th:value="${from}"><input type="hidden" name="to" th:value="${to}">
+        <div class="col-12 col-sm-5"><label for="sort" class="form-label">Подреди по</label><select id="sort" name="sort" class="form-select">
+            <option value="period" th:selected="${sort == 'period'}">Най-гледани за периода</option>
+            <option value="total" th:selected="${sort == 'total'}">Най-гледани общо</option>
+            <option value="path" th:selected="${sort == 'path'}">Адрес на линка</option>
+        </select></div><div class="col-auto"><button type="submit" class="rl-button">Подреди</button></div>
+    </form>
+    <div class="table-responsive links-table-wrap"><table class="table align-middle links-table">
+        <thead><tr><th>Линк</th><th class="text-end">Отваряния за периода</th><th class="text-end">Общо отваряния</th></tr></thead>
+        <tbody><tr th:each="row : ${rows}"><td style="min-width:180px;overflow-wrap:anywhere"><a th:href="${row.path()}" th:text="${row.path()}" target="_blank" rel="noopener"></a></td><td class="text-end" th:text="${row.periodViews()}"></td><td class="text-end" th:text="${row.totalViews()}"></td></tr></tbody>
+        <tfoot><tr><th>Общо</th><th class="text-end" th:text="${periodViews}"></th><th class="text-end" th:text="${totalViews}"></th></tr></tfoot>
+    </table></div></section>
+    <p class="rd-muted links-note">Отчитането започва след активирането. Повторните отваряния се броят. Посещенията на администратори и модератори са изключени. Датите са по българско време.</p>
+</div></main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
+<th:block th:replace="~{fragments/js}"></th:block>
+</body>
+</html>

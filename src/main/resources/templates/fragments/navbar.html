@@ -1,83 +1,54 @@
-<div class="container-fluid position-relative p-0"
-     xmlns:th="http://www.thymeleaf.org"
-     xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-    <nav th:classappend="${navbar == 'navbar'}
-                             ? ''
-                             : 'navUsers'"
-         class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
-        <a href="/" class="navbar-brand p-0">
-            <div class="h1 navbar-title m-0 fw-bold">
-                <i class="fa fa-fish me-3"></i>Carpmap.bg</div>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="fa fa-bars"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <div class="navbar-nav ms-auto py-0">
-                <a th:href="@{/}"
-                   th:classappend="${currentUrl  == '/'} ? 'active'"
-                   class="nav-item nav-link">Начало</a>
-                <a th:href="@{/fishing/zabrana-za-ribolov-2026}"
-                   th:classappend="${currentUrl != null and currentUrl.startsWith('/fishing/zabrana-za-ribolov-2026')} ? ' active'"
-                   class="nav-item nav-link">Забрана 2026</a>
-                <a th:if="${false}"
-                   th:href="@{/announced}"
-                   th:classappend="${currentUrl != null and currentUrl.startsWith('/announced')}  ? 'active'"
-                   class="nav-item nav-link disabled"
-                   style="background-color: #777f85">Обяви</a>
-                <a th:href="@{/fish-list-type/fishing-type}"
-                   th:classappend="${currentUrl != null and currentUrl.startsWith('/fish-list-type')} ? 'active'"
-                   class="nav-item nav-link">Видове Риби</a>
-                <a th:href="@{/reservoirs/reservoirsByType/{type}(type = reservoirs)}"
-                   th:classappend="${currentUrl != null and currentUrl.startsWith('/reservoirs/reservoirsByType')} ? 'active'"
-                   class="nav-item nav-link">Язовири</a>
-                <a th:href="@{/info}"
-                   th:classappend="${currentUrl != null and currentUrl.startsWith('/info')} ? 'active'"
-                   class="nav-item nav-link">Ниво и обем</a>
-                <a th:href="@{/blog}"
-                   th:classappend="${currentUrl != null and currentUrl.startsWith('/blog')} ? 'active'"
-                   class="nav-item nav-link">Блог</a>
-                <a th:href="@{/about}"
-                   th:classappend="${currentUrl != null and currentUrl.startsWith('/about')} ? 'active'"
-                   class="nav-item nav-link">За нас</a>
-                <div sec:authorize="isAuthenticated() and hasRole('MODERATOR')"
-                     class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Admin Panel</a>
-                    <div class="dropdown-menu m-0">
-                        <a sec:authorize="isAuthenticated() and hasRole('MODERATOR')"
-                           th:href="@{/reservoirs/add/reservoirAdd}"
-                           class="dropdown-item">Add Reservoir</a>
-                        <a sec:authorize="isAuthenticated() and hasRole('MODERATOR')"
-                           th:href="@{/fish-list-type/add/adding-fish}"
-                           class="dropdown-item">Add fish</a>
-                        <a href="tour.html"
-                           sec:authorize="isAuthenticated() and hasRole('MODERATOR')"
-                           class="dropdown-item">Add blog</a>
-                        <a sec:authorize="isAuthenticated() and hasRole('ADMIN')"
-                           th:href="@{/admin/profiles}" class="dropdown-item">Manage users</a>
-                        <a sec:authorize="isAuthenticated() and hasRole('MODERATOR')"
-                           th:href="@{/admin/ip/{type}(type = all)}"
-                           class="dropdown-item">Info IP</a>
-                        <a sec:authorize="isAuthenticated() and hasRole('MODERATOR')"
-                           th:href="@{/admin/server-info}"
-                           class="dropdown-item">Server info</a>
-                    </div>
-                </div>
-                <a sec:authorize="!isAuthenticated()"
-                   th:href="@{/contact}"
-                   th:classappend="${currentUrl != null and currentUrl.startsWith('/contact')} ? ' active'"
-                   class="nav-item nav-link">Контакт</a>
-            </div>
-            <a sec:authorize="isAuthenticated()"
-               href=""
-               class="btn btn-primary rounded-pill py-2 px-4 ms-lg-4">
-                <form class=" button-logout"
-                      th:method="POST"
-                      th:action="@{/users/logout}">
-                    <input type="submit" class="btn" value="Logout"></input>
-                </form>
+<div class="cm-nav-shell" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <nav class="navbar navbar-expand-xl cm-navbar" aria-label="Основна навигация">
+        <div class="cm-nav-inner">
+            <a th:href="@{/}" class="cm-brand" aria-label="Carpmap.bg – Начало">
+                <i class="fas fa-fish" aria-hidden="true"></i><span>Carpmap.bg</span>
             </a>
+            <div class="cm-mobile-actions">
+                <button class="navbar-toggler cm-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+                        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Основно меню">
+                    <i class="fas fa-bars cm-menu-open" aria-hidden="true"></i>
+                    <i class="fas fa-times cm-menu-close" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse cm-nav-collapse" id="navbarCollapse">
+                <div class="navbar-nav cm-nav-links">
+                    <a th:href="@{/}" th:classappend="${currentUrl == '/'} ? 'active'" th:attr="aria-current=${currentUrl == '/' ? 'page' : null}" class="nav-item nav-link"><i class="fas fa-home cm-nav-icon" aria-hidden="true"></i><span>Начало</span></a>
+                    <a th:href="@{/fishing/zabrana-za-ribolov-2026}" th:classappend="${currentUrl != null and currentUrl.startsWith('/fishing/zabrana-za-ribolov-2026')} ? 'active'" class="nav-item nav-link cm-regulation"><i class="fas fa-ban cm-nav-icon" aria-hidden="true"></i><span>Забрана 2026</span></a>
+                    <a th:href="@{/fish-list-type/fishing-type}" th:classappend="${currentUrl != null and currentUrl.startsWith('/fish-list-type')} ? 'active'" class="nav-item nav-link"><i class="fas fa-fish cm-nav-icon" aria-hidden="true"></i><span>Видове риби</span></a>
+                    <a th:href="@{/reservoirs/reservoirsByType/reservoirs}" th:classappend="${currentUrl != null and currentUrl.startsWith('/reservoirs/')} ? 'active'" class="nav-item nav-link"><i class="fas fa-water cm-nav-icon" aria-hidden="true"></i><span>Язовири</span></a>
+                    <a th:href="@{/info}" th:classappend="${currentUrl != null and currentUrl.startsWith('/info')} ? 'active'" class="nav-item nav-link"><i class="fas fa-chart-bar cm-nav-icon" aria-hidden="true"></i><span>Ниво и обем</span></a>
+                    <a th:href="@{/blog}" th:classappend="${currentUrl != null and currentUrl.startsWith('/blog')} ? 'active'" class="nav-item nav-link"><i class="far fa-newspaper cm-nav-icon" aria-hidden="true"></i><span>Блог</span></a>
+                    <a th:href="@{/about}" th:classappend="${currentUrl != null and currentUrl.startsWith('/about')} ? 'active'" class="nav-item nav-link"><i class="fas fa-info-circle cm-nav-icon" aria-hidden="true"></i><span>За нас</span></a>
+                    <div sec:authorize="isAuthenticated() and hasRole('MODERATOR')" class="nav-item dropdown cm-admin">
+                        <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-cog cm-nav-icon" aria-hidden="true"></i><span>Admin Panel</span></button>
+                        <div class="dropdown-menu dropdown-menu-end cm-admin-menu">
+                            <a th:href="@{/reservoirs/add/reservoirAdd}" class="dropdown-item">Add Reservoir</a>
+                            <a th:href="@{/fish-list-type/add/adding-fish}" class="dropdown-item">Add fish</a>
+                            <a href="tour.html" class="dropdown-item">Add blog</a>
+                            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/profiles}" class="dropdown-item">Manage users</a>
+                            <a th:href="@{/admin/ip/all}" class="dropdown-item">Info IP</a>
+                            <a th:href="@{/admin/server-info}" class="dropdown-item">Server info</a>
+                            <a th:href="@{/admin/settings/message}" class="dropdown-item">Съобщение</a>
+                            <a th:href="@{/admin/settings/links}" class="dropdown-item">Линкове</a>
+                        </div>
+                    </div>
+                    <a sec:authorize="!isAuthenticated()" th:href="@{/contact}" th:classappend="${currentUrl != null and currentUrl.startsWith('/contact')} ? 'active'" class="nav-item nav-link"><i class="far fa-envelope cm-nav-icon" aria-hidden="true"></i><span>Контакти</span></a>
+                </div>
+            </div>
         </div>
     </nav>
 </div>
 
+<th:block th:with="notice=${siteNotice}">
+<aside th:if="${notice != null and notice.visible()}"
+       xmlns:th="http://www.thymeleaf.org" class="cm-site-notice" role="note" aria-label="Съобщение от CarpMap.bg">
+    <div class="cm-site-notice-inner">
+        <i class="fas fa-info-circle cm-site-notice-icon" aria-hidden="true"></i>
+        <div class="cm-site-notice-copy">
+            <strong th:if="${!notice.title().isBlank()}" th:text="${notice.title()}"></strong>
+            <p th:if="${!notice.explanation().isBlank()}"><th:block th:each="part : ${notice.parts()}"><a th:if="${part.href() != null}" th:href="${part.href()}" th:text="${part.text()}"></a><span th:if="${part.href() == null}" th:text="${part.text()}"></span></th:block></p>
+        </div>
+    </div>
+</aside>
+</th:block>

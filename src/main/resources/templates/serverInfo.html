@@ -13,99 +13,74 @@
             overflow-wrap: break-word;
         }
     </style>
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/admin-pages.css}" rel="stylesheet">
 </head>
 
-<body>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<div class="container-fluid py-5"
-     style="background: linear-gradient(rgba(19, 53, 123, 0.3), rgba(19, 53, 153, 0.3)); object-fit: cover;">
-    <div class="container py-5 text-center">
-        <div class="row justify-content-center donate">
-            <div class="col-lg-12">
-                <i class="fas fa-server fa-2x text-primary"></i>
-                <h1 class="display-4">Carpmap.bg</h1>
-                <h1 class="mb-3">Информация за сървъра</h1>
-                <h3 class="mb-2" th:text="'Carpmap.bg: ' + ${versionApp} + 'v'"></h3>
-                <h3 class="mb-4">Състояние на сървъра : Online</h3>
-                <br>
-                <div class="row">
-                    <div class="col-md-4 py-4">
+<body class="rd-page cm-admin-page">
+<div class="rd-site-header"><th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block></div>
+<main class="admin-page-background"><div class="rd-main rl-main admin-page-main admin-server">
+                <header class="admin-heading">
+                
+                <h1><i class="fas fa-server" aria-hidden="true"></i> Информация за сървъра</h1>
+                <p class="admin-version" th:text="'Carpmap.bg: ' + ${versionApp} + 'v'"></p>
+                <span class="admin-online"><i class="fas fa-circle" aria-hidden="true"></i> Online</span></header>
+                
+                <div class="admin-server-grid">
+                    <div class="rd-card admin-server-stat">
                         <h4 class="mb-3 text-uppercase">INFO FOR VISITORS</h4>
-                        <h5>Total visitors</h5>
-                        <th:block th:text="${counter}"></th:block>
-                        <br>
-                        <h5>Last day (00:00h - 23:59h)</h5>
-                        <th:block th:text="${countLastDayVisitor}"></th:block>
-                        <br>
-                        <h5>New for today</h5>
-                        <th:block th:text="${newUserForToday}"></th:block>
+                        <div class="admin-server-metric"><span>Total visitors</span><strong th:text="${counter}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>Last day (00:00h - 23:59h)</span><strong th:text="${countLastDayVisitor}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>New for today</span><strong th:text="${newUserForToday}"></strong></div>
                     </div>
-                    <div class="col-md-4 py-4">
+                    <div class="rd-card admin-server-stat">
                         <h4 class="mb-3 text-uppercase">Memory</h4>
-                        <h5>Used Memory</h5>
-                        <th:block th:text="${usedMemory}"></th:block>
-                        <br>
-                        <h5>Free memory</h5>
-                        <th:block th:text="${freeMemory}"></th:block>
-                        <br>
-                        <h5>Total Memory</h5>
-                        <th:block th:text="${totalMemory}"></th:block>
+                        <div class="admin-server-metric"><span>Used Memory</span><strong th:text="${usedMemory}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>Free memory</span><strong th:text="${freeMemory}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>Total Memory</span><strong th:text="${totalMemory}"></strong></div>
                     </div>
-                    <div class="col-md-4 py-4">
+                    <div class="rd-card admin-server-stat">
                         <h4 class="mb-3 text-uppercase">CPU</h4>
-                        <h5>Uptime</h5>
-                        <th:block th:text="${uptime}"></th:block>
-                        <br>
-                        <h5>CPU</h5>
-                        <th:block th:text="${cpu}"></th:block>
-                        <br>
-                        <h5>CPU load</h5>
-                        <th:block th:text="${cpuLoad}"></th:block>
+                        <div class="admin-server-metric"><span>Uptime</span><strong th:text="${uptime}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>CPU</span><strong th:text="${cpu}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>CPU load</span><strong th:text="${cpuLoad}"></strong></div>
                     </div>
-                    <div class="col-md-4 py-4">
+                    <div class="rd-card admin-server-stat">
                         <h4 class="mb-3 text-uppercase">INFO FROM DataBase</h4>
-                        <h5>All Reservoir</h5>
-                        <th:block th:text="${allReservoir}"></th:block>
-                        <br>
-                        <h5>All Fish Type</h5>
-                        <th:block th:text="${allFishList}"></th:block>
-                        <br>
-                        <h5>All Users</h5>
-                        <th:block th:text="${allUsers}"></th:block>
-                        <br>
-                        <h5>Picture Cloudinary</h5>
-                        <th:block th:text="${allPictureCloudinary}"></th:block>
+                        <div class="admin-server-metric"><span>All Reservoir</span><strong th:text="${allReservoir}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>All Fish Type</span><strong th:text="${allFishList}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>All Users</span><strong th:text="${allUsers}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>Picture Cloudinary</span><strong th:text="${allPictureCloudinary}"></strong></div>
 
                     </div>
-                    <div class="col-md-4 py-4">
+                    <div class="rd-card admin-server-stat">
                         <h4 class="mb-3 text-uppercase">SSD INFO</h4>
-                        <h5>Usable Space</h5>
-                        <th:block th:text="${usableSpace}"></th:block>
-                        <br>
-                        <h5>Free Space</h5>
-                        <th:block th:text="${freeSpace}"></th:block>
-                        <br>
-                        <h5>totalDisk</h5>
-                        <th:block th:text="${totalDisk}"></th:block>
+                        <div class="admin-server-metric"><span>Usable Space</span><strong th:text="${usableSpace}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>Free Space</span><strong th:text="${freeSpace}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>totalDisk</span><strong th:text="${totalDisk}"></strong></div>
                     </div>
-                    <div class="col-md-4 py-4">
+                    <div class="rd-card admin-server-stat">
                         <h4 class="mb-3 text-uppercase">Network Info</h4>
-                        <h5>network Name</h5>
-                        <th:block th:text="${networkName}"></th:block>
-                        <br>
-                        <h5>bytes Sent </h5>
-                        <th:block th:text="${bytesSent}"></th:block>
-                        <br>
-                        <h5>bytes Received</h5>
-                        <th:block th:text="${bytesReceived}"></th:block>
+                        <div class="admin-server-metric"><span>network Name</span><strong th:text="${networkName}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>bytes Sent </span><strong th:text="${bytesSent}"></strong></div>
+                        
+                        <div class="admin-server-metric"><span>bytes Received</span><strong th:text="${bytesReceived}"></strong></div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<footer>
+                </div></div></main><footer>
     <th:block th:replace="~{fragments/footer}"></th:block>
 </footer>
 <th:block th:replace="~{fragments/js}"></th:block>

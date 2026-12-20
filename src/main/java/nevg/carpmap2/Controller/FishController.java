@@ -81,6 +81,7 @@ public class FishController {
         }
         ModelAndView modelAndView = new ModelAndView("fishDetails");
         modelAndView.addObject("fishDetailsDTO", fishDetailsDTO);
+        modelAndView.addObject("currentUrl", request.getRequestURI());
         return modelAndView;
     }
 

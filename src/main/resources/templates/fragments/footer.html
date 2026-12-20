@@ -1,36 +1,36 @@
 <th:block th:replace="~{fragments/banner}"></th:block>
-<div class="container-fluid footer py-1">
-    <div class="container py-4">
-        <div class="row g-5">
+<div class="container-fluid footer cm-footer">
+    <div class="container cm-footer-inner">
+        <div class="row cm-footer-grid">
             <div class="col-md-6 col-lg-6 col-xl-3">
                 <div class="footer-item d-flex flex-column">
-                    <h4 class="mb-4 text-white">Свържете се с: Carpmap.bg</h4>
-                    <a style="pointer-events: none" href=""><i class="fas fa-home me-2"></i> Горна Оряховица ,
+                    <h4 class="cm-footer-title text-white">Свържете се с Carpmap.bg</h4>
+                    <a style="pointer-events: none" href=""><i class="fas fa-map-marker-alt me-2"></i> Горна Оряховица,
                         България</a>
                     <a href="mailto:info@carpmap.bg"><i class="fas fa-envelope me-2"></i> info@carpmap.bg</a>
                     <a sec:authorize="isAuthenticated() and hasRole('MODERATOR')"
                        id="phone1" href="tel:+359899287088"><i class="fas fa-phone me-2"></i> +359 899 28 70 88</a>
                     <a sec:authorize="isAuthenticated() and hasRole('MODERATOR')"
                        id="phone2" href="tel:+359899524251"><i class="fas fa-phone me-2"></i> +359 899 52 42 51</a>
-                    <div class="d-flex align-items-center">
-                        <i class="fas fa-share fa-2x text-white me-2"></i>
-                        <a class="btn-square btn btn-primary rounded-circle mx-1"
+                    <div class="cm-footer-socials d-flex align-items-center">
+                        
+                        <a class="btn-square btn btn-primary rounded-circle"
                            target="_blank"
-                           href="https://www.facebook.com/Carpoholics"><i
+                           aria-label="Facebook" href="https://www.facebook.com/Carpoholics"><i
                                 class="fab fa-facebook-f"></i></a>
-                        <a class="btn-square btn btn-primary rounded-circle mx-1"
-                           href=""><i
+                        <a class="btn-square btn btn-primary rounded-circle"
+                           aria-label="Instagram" href=""><i
                                 class="fab fa-instagram"></i></a>
-                        <a class="btn-square btn btn-primary rounded-circle mx-1"
+                        <a class="btn-square btn btn-primary rounded-circle"
                            target="_blank"
-                           href="https://www.youtube.com/@carpoholics_bg"><i
+                           aria-label="YouTube" href="https://www.youtube.com/@carpoholics_bg"><i
                                 class="fab fa-youtube fw-normal"></i></a>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 col-lg-6 col-xl-3">
                 <div class="footer-item d-flex flex-column">
-                    <h4 class="mb-4 text-white">За сайта</h4>
+                    <h4 class="cm-footer-title text-white">За сайта</h4>
                     <a th:href="@{/about}"><i class="fas fa-angle-right me-2"></i> За нас</a>
                     <a th:href="@{/reservoirs/reservoirsByType/{type}(type = reservoirs)}">
                         <i class="fas fa-angle-right me-2"></i> Язовири</a>
@@ -46,7 +46,7 @@
             </div>
             <div class="col-md-6 col-lg-6 col-xl-3">
                 <div class="footer-item d-flex flex-column">
-                    <h4 class="mb-4 text-white">Партньори</h4>
+                    <h4 class="cm-footer-title text-white">Партньори</h4>
                     <a href="https://carsafeandsound.bg"><i class="fas fa-globe me-2"></i>CarSafeAndSound</a>
                     <a href="https://autosilent.bg"><i class="fas fa-globe me-2"></i>AutoSilent</a>
                     <a href="https://www.facebook.com/profile.php?id=61554981885036"><i
@@ -55,7 +55,7 @@
             </div>
             <div class="col-md-6 col-lg-6 col-xl-3">
                 <div class="footer-item d-flex flex-column">
-                    <h4 class="mb-4 text-white">Поддръжка</h4>
+                    <h4 class="cm-footer-title text-white">Поддръжка</h4>
                     <a th:href="@{/contact}"><i class="fas fa-angle-right me-2"></i> Контакти </a>
                     <a th:href="@{/privacy-policy}" href=""><i class="fas fa-angle-right me-2"></i> Политика за
                         поверителност </a>
@@ -105,15 +105,15 @@
     </div>
 </div>
 <!--<th:block th:replace="~{fragments/banner}"></th:block>-->
-<div class="container-fluid copyright text-body py-3">
+<div class="container-fluid copyright cm-footer-copyright text-body">
     <div class="container">
-        <div class="row g-6 align-items-center">
-            <div class="col-md-6 text-center text-md-end mb-md-0">
+        <div class="row cm-footer-credit align-items-center">
+            <div class="col-12 text-center">
                 <i class="fas fa-copyright me-2"></i><a class="text-white" href="#">Carpmap.bg 2024 - 2026</a>, All
                 right
                 reserved.
             </div>
-            <div class="col-md-6 text-center text-md-start">
+            <div class="col-12 text-center">
                 Created by:
                 <a class="text-white force-blank"
                    href="https://m.facebook.com/Psyhopath/"

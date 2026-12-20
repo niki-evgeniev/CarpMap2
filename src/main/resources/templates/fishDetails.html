@@ -8,7 +8,6 @@
     <title th:text="'Информация за рибата ' + ${fishDetailsDTO.name} + ' - Carpmap.bg'">Детайли- Carpmap.bg</title>
     <meta name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link href="/css/style3.css" rel="stylesheet">
     <link rel="canonical"
           th:href="@{https://carpmap.bg/fish-list-type/{urlName}(urlName = *{fishDetailsDTO.urlName})}"/>
     <meta name="keywords" content="website"
@@ -107,6 +106,7 @@
     <link th:href="@{/css/fish.css}" rel="stylesheet">
 </head>
 <body class="rd-page">
+<th:block th:replace="~{fragments/spinner}"></th:block>
 <div class="rd-site-header">
     <th:block th:replace="~{fragments/topbar}"></th:block>
     <th:block th:replace="~{fragments/navbar}"></th:block>
@@ -130,6 +130,7 @@
         <section class="rd-card fish-facts">
             <h2><i class="fas fa-fish" aria-hidden="true"></i> Информация за вида</h2>
             <dl class="fish-facts-list">
+                <div><dt><i class="far fa-eye" aria-hidden="true"></i> Разгледана</dt><dd class="fish-views" th:text="*{countVisitors + (countVisitors == 1 ? ' път' : ' пъти')}"></dd></div>
                 <div><dt>Наименование</dt><dd th:text="*{name}"></dd></div>
                 <div th:if="*{latinName != null}"><dt>Латинско име</dt><dd class="fish-latin" th:text="*{latinName}"></dd></div>
                 <div th:if="*{addedOnDate != null}"><dt>Добавен на</dt><dd><time th:text="*{#temporals.format(addedOnDate, 'dd.MM.yyyy')}"></time></dd></div>

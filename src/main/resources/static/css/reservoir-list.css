@@ -74,3 +74,63 @@
     .rl-cover-content .rl-intro { font-size:.88rem; line-height:1.45; }
     .rl-cover-content .rd-breadcrumb { font-size:.82rem; margin-bottom:9px; }
 }
+.home-subscribe { width:100%; overflow:hidden; }
+.home-subscribe .subscribe { min-height:clamp(340px,42vh,520px); display:grid; align-items:center; background-attachment:fixed; }
+.home-subscribe .subscribe h2, .home-subscribe .subscribe-title, .home-subscribe .subscribe a { color:#fff !important; }
+.home-subscribe .subscribe .btn { border-radius:7px !important; }
+@media (max-width:760px) {
+    .home-subscribe .subscribe { min-height:300px; }
+    .home-subscribe .subscribe > .container { padding:24px 12px !important; }
+    .home-subscribe .subscribe p { margin-bottom:22px !important; }
+}
+@media (max-width:360px) {
+    .home-subscribe .subscribe-title::before, .home-subscribe .subscribe-title::after { display:none; }
+}
+/* Mobile parallax uses a moving background layer, including browsers that ignore fixed backgrounds. */
+@media (max-width:850px), (pointer:coarse) {
+    .rl-page-cover, .home-subscribe .subscribe {
+        position:relative;
+        isolation:isolate;
+        overflow:hidden;
+        background-attachment:scroll;
+    }
+    .home-subscribe .subscribe { --rl-cover-image:url("../images/subscribe-img.jpg"); }
+    .rl-page-cover.rl-parallax-ready, .home-subscribe .subscribe.rl-parallax-ready { background-image:none; background-color:#193958; }
+    .rl-parallax-ready::before {
+        content:"";
+        position:absolute;
+        inset:-32px 0 auto;
+        height:calc(var(--rl-parallax-height,100vh) + 64px);
+        z-index:-1;
+        background:var(--rl-cover-image) center / cover no-repeat;
+        transform:translateY(var(--rl-parallax-offset,0px));
+        will-change:transform;
+        pointer-events:none;
+    }
+    .rl-page-cover.rl-parallax-ready::after {
+        content:"";
+        position:absolute;
+        inset:0;
+        z-index:-1;
+        background:linear-gradient(0deg,rgba(8,29,59,.75),rgba(8,29,59,.22) 70%);
+        pointer-events:none;
+    }
+    .home-subscribe .subscribe.rl-parallax-ready::before {
+        background:linear-gradient(rgba(19,53,123,.6),rgba(19,53,123,.6)),
+            var(--rl-cover-image) center / cover no-repeat;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .rl-page-cover, .home-subscribe .subscribe { background-attachment:scroll; }
+    .rl-parallax-ready::before { transform:none; }
+}
+.rl-info-sorts { flex-basis:100%; }
+.rl-info-sorts a { text-align:center; }
+.rl-info-body .rd-water-warning .crit { color:#8b0000; font-size:1.05rem; vertical-align:middle; }
+@media (max-width:480px) {
+    .rl-info-sorts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+    .rl-info-sorts a { padding:9px 5px; font-size:.8rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .rl-info-body .rd-water-warning .crit { animation:none; }
+}

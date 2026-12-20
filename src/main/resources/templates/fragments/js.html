@@ -1,7 +1,11 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="/lib/easing/easing.min.js"></script>
-<script src="/lib/waypoints/waypoints.min.js"></script>
-<script src="/lib/owlcarousel/owl.carousel.min.js"></script>
 <script src="/lib/lightbox/js/lightbox.min.js"></script>
 <script src="/js/main.js"></script>
+
+<script th:src="@{/js/page-parallax.js}" defer></script>
+<template id="navigation-spinner-template">
+    <th:block th:replace="~{fragments/spinner}"></th:block>
+</template>
+<script th:src="@{/js/navigation-spinner.js}" defer></script>

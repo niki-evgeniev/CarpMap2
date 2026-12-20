@@ -14,6 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.*;
@@ -116,14 +117,14 @@ public class FishListServiceImpl implements FishListService {
     }
 
     @Override
+    @Transactional
     public FishDetailsDTO getFishListDetails(String urlName) {
-        Optional<FishList> getFishListDetails = fishListRepository.findByUrlName(urlName);
-        if (getFishListDetails.isPresent()) {
-            FishDetailsDTO fishListDetails = modelMapper.map(getFishListDetails, FishDetailsDTO.class);
-            return fishListDetails;
+        if (fishListRepository.incrementCountVisitors(urlName) == 0) {
+            return null;
         }
-        System.out.println("Method name: getFishListDetails");
-        return null;
+        return fishListRepository.findByUrlName(urlName)
+                .map(fish -> modelMapper.map(fish, FishDetailsDTO.class))
+                .orElse(null);
     }
 
     @Override

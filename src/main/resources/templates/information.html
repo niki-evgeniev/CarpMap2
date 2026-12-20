@@ -7,7 +7,6 @@
     <title>Състояние и нива на водата в язовирите - Carpmap.bg</title>
     <meta name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <link href="/css/style3.css" rel="stylesheet">
     <link rel="canonical" href="https://carpmap.bg/info"/>
     <meta name="keywords" content="язовири, информация за язовири,  водоеми,
         състоянието на язовирите, наличен обем вода, състояние нивата на вода на язовирите, ниво на водата на язовирите, налична вода в язовирите">
@@ -126,6 +125,7 @@
     </script>
 </head>
 <body class="rd-page">
+<th:block th:replace="~{fragments/spinner}"></th:block>
 <div class="rd-site-header">
     <th:block th:replace="~{fragments/topbar}"></th:block>
     <th:block th:replace="~{fragments/navbar}"></th:block>
@@ -152,7 +152,13 @@
     <p class="rl-error" th:if="${#fields.hasErrors('reservoir')}" th:errors="*{reservoir}"></p>
 </form><p class="rd-card rl-empty" th:if="${infoReservoirsDetails.isEmpty()}">В момента няма налични данни. Опитайте отново по-късно.</p>
 <div class="rl-filter-row" th:unless="${infoReservoirsDetails.isEmpty()}">
-    <div><h2>Водни нива</h2><span class="rd-muted">По максимален обем ↓</span></div><span class="rd-muted" th:text="${infoReservoirsDetails.totalElements + ' язовира'}"></span>
+    <h2>Водни нива</h2>
+    <span class="rd-muted" th:text="${infoReservoirsDetails.totalElements + ' язовира'}"></span>
+    <nav class="rl-filters rl-info-sorts" aria-label="Подредба на язовирите">
+        <a th:href="@{/info(sort='totalVolume,desc')}" th:classappend="${infoSort == 'totalVolume,desc' ? 'rl-selected' : ''}" th:attr="aria-current=${infoSort == 'totalVolume,desc' ? 'page' : null}">Максимален обем</a>
+        <a th:href="@{/info(sort='fillPercentage,desc')}" th:classappend="${infoSort == 'fillPercentage,desc' ? 'rl-selected' : ''}" th:attr="aria-current=${infoSort == 'fillPercentage,desc' ? 'page' : null}">Най-пълни</a>
+        <a th:href="@{/info(sort='fillPercentage,asc')}" th:classappend="${infoSort == 'fillPercentage,asc' ? 'rl-selected' : ''}" th:attr="aria-current=${infoSort == 'fillPercentage,asc' ? 'page' : null}">Най-празни</a>
+    </nav>
 </div>
 <section class="rl-info-grid" aria-label="Състояние на водоемите">
     <th:block th:each="reservoir, stat : ${infoReservoirsDetails.content}">
@@ -170,13 +176,13 @@
                     <div class="rd-meter-heading"><span>Общ обем</span><strong th:text="*{fillPercentage + '%'}"></strong></div>
                     <progress max="100" th:value="*{fillPercentage}" aria-label="Общ обем"></progress>
                     <small th:text="*{'Максимален обем ' + totalVolume + ' млн. м³'}"></small>
-                    <span class="rd-water-warning" th:if="*{fillPercentage < 50}"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> <span th:text="*{fillPercentage < 25 ? 'Критично ниско ниво' : 'Ниско ниво'}"></span></span>
+                    <span class="rd-water-warning" th:if="*{fillPercentage < 50}"><i class="fas fa-skull crit" th:if="*{fillPercentage < 25}" aria-hidden="true"></i><i class="fas fa-exclamation-triangle" th:if="*{fillPercentage >= 25}" aria-hidden="true"></i> <span th:text="*{fillPercentage < 25 ? 'Критично ниско ниво' : 'Ниско ниво'}"></span></span>
                 </div>
                 <div class="rd-water-meter rd-useful" th:classappend="*{volumePercentage < 35 ? 'rd-critical' : (volumePercentage < 50 ? 'rd-low' : '')}">
                     <div class="rd-meter-heading"><span>Полезен обем</span><strong th:text="*{volumePercentage + '%'}"></strong></div>
                     <progress max="100" th:value="*{volumePercentage}" aria-label="Полезен обем"></progress>
                     <small th:text="*{availableVolume + ' млн. м³'}"></small>
-                    <span class="rd-water-warning" th:if="*{volumePercentage < 50}"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> <span th:text="*{volumePercentage < 25 ? 'Критично ниско ниво' : 'Ниско ниво'}"></span></span>
+                    <span class="rd-water-warning" th:if="*{volumePercentage < 50}"><i class="fas fa-skull crit" th:if="*{volumePercentage < 25}" aria-hidden="true"></i><i class="fas fa-exclamation-triangle" th:if="*{volumePercentage >= 25}" aria-hidden="true"></i> <span th:text="*{volumePercentage < 25 ? 'Критично ниско ниво' : 'Ниско ниво'}"></span></span>
                 </div>
                 <div class="rl-info-metrics">
                     <div><i class="fas fa-arrow-down" aria-hidden="true"></i><span>Приток<strong th:text="*{inflow_m3s + ' м³/сек'}"></strong></span></div>
@@ -196,11 +202,11 @@
 
         <li th:class="${infoReservoirsDetails.hasPrevious()} ? 'page-item' : 'page-item disabled'">
             <a class="page-link" th:if="${infoReservoirsDetails.hasPrevious()}"
-               th:href="@{/info(page=${infoReservoirsDetails.previousPageable().pageNumber})}">←</a>
+               th:href="@{/info(page=${infoReservoirsDetails.previousPageable().pageNumber},sort=${infoSort})}">←</a>
         </li>
 
         <li th:class="${infoReservoirsDetails.number == 0} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/info(page=0)}" th:text="1"></a>
+            <a class="page-link" th:href="@{/info(page=0,sort=${infoSort})}" th:text="1"></a>
         </li>
 
         <li th:if="${infoReservoirsDetails.number > 2}">
@@ -210,7 +216,7 @@
         <li th:each="i : ${#numbers.sequence(infoReservoirsDetails.number - 1, infoReservoirsDetails.number + 1)}"
             th:if="${i > 0 && i < infoReservoirsDetails.totalPages - 1}"
             th:class="${i == infoReservoirsDetails.number} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/info(page=${i})}" th:text="${i + 1}"></a>
+            <a class="page-link" th:href="@{/info(page=${i},sort=${infoSort})}" th:text="${i + 1}"></a>
         </li>
 
         <li th:if="${infoReservoirsDetails.number < infoReservoirsDetails.totalPages - 3}">
@@ -219,13 +225,13 @@
 
         <li th:if="${infoReservoirsDetails.totalPages > 1}"
             th:class="${infoReservoirsDetails.totalPages - 1 == infoReservoirsDetails.number} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/info(page=${infoReservoirsDetails.totalPages - 1})}"
+            <a class="page-link" th:href="@{/info(page=${infoReservoirsDetails.totalPages - 1},sort=${infoSort})}"
                th:text="${infoReservoirsDetails.totalPages}"></a>
         </li>
 
         <li th:class="${infoReservoirsDetails.hasNext()} ? 'page-item' : 'page-item disabled'">
             <a class="page-link" th:if="${infoReservoirsDetails.hasNext()}"
-               th:href="@{/info(page=${infoReservoirsDetails.nextPageable().pageNumber})}">→</a>
+               th:href="@{/info(page=${infoReservoirsDetails.nextPageable().pageNumber},sort=${infoSort})}">→</a>
         </li>
     </ul>
 </nav>

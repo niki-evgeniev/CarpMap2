@@ -1,0 +1,1 @@
+ALTER TABLE fish_list ADD COLUMN count_visitors BIGINT NOT NULL DEFAULT 0;

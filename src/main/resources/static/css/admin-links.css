@@ -1,0 +1,31 @@
+.admin-links-page { min-height: 65vh; }
+.admin-links-main { padding-top: 28px; }
+.links-heading h1 i { color: var(--rd-blue); }
+.links-controls .form-control, .links-results .form-select { border: 1px solid var(--rd-border); border-radius: 7px; color: var(--rd-ink); min-height: 44px; }
+.links-controls .form-label, .links-results .form-label { color: var(--rd-muted); font-weight: 600; }
+.links-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.links-stat { background: linear-gradient(135deg, #13357b, #244b8a); border-color: #13357b; color: #fff; }
+.links-stat span { display: block; color: #e6effc; font-size: .95rem; }
+.links-stat span i { margin-right: 5px; }
+.links-stat strong { display: block; color: #fff; margin-top: 8px; line-height: 1.15; }
+.links-stat:nth-child(2) { background: linear-gradient(135deg, #007d83, #00919a); border-color: #007d83; }
+.links-table-wrap { border: 1px solid var(--rd-border); border-radius: 8px; }
+.links-table { margin-bottom: 0; color: var(--rd-ink); }
+.links-table thead th { background: #13357b; color: #fff; font-weight: 600; border: 0; vertical-align: middle; }
+.links-table th, .links-table td { padding: 12px 14px; border-color: var(--rd-border); }
+.links-table tbody tr:nth-child(even) td { background: #f0f5f9; }
+.links-table tbody tr:hover td { background: #e4eff8; }
+.links-table tbody td:nth-child(2) { color: var(--rd-blue); font-weight: 700; }
+.links-table tfoot th { background: #e0ebf5; color: var(--rd-blue); }
+.links-note { margin: 0; }
+@media (max-width: 650px) {
+    .links-stats { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .links-stat { padding: 12px 15px; }
+    .links-stat > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .links-stat strong { margin-top: 0; }
+    .links-periods { gap: 6px; }
+    .links-table th, .links-table td { padding: 9px 8px; font-size: .85rem; }
+    .links-table td:first-child { min-width: 155px !important; }
+    .links-controls .rl-button { width: 100%; }
+}
+.links-table { min-width: 480px !important; }

@@ -39,6 +39,10 @@ public class InfoReservoirController {
             System.out.println("API WORKING");
         }
         modelAndView.addObject("infoReservoirsDetails", infoReservoirsDetails);
+        Sort.Order fillOrder = pageable.getSort().getOrderFor("fillPercentage");
+        String infoSort = fillOrder == null ? "totalVolume,desc" :
+                (fillOrder.isAscending() ? "fillPercentage,asc" : "fillPercentage,desc");
+        modelAndView.addObject("infoSort", infoSort);
         modelAndView.addObject("currentUrl", requestURI);
         String navbarTransparent = "navbar";
         modelAndView.addObject("navbar", navbarTransparent);

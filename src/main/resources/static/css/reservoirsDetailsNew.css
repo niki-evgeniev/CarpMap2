@@ -1,11 +1,4 @@
 /* Styles dedicated to the new reservoir details template. */
-/* Keep the shared navbar and footer palette; only reserve space for the navbar. */
-.rd-page .rd-site-header .navbar,
-.rd-page .rd-site-header .navbar.sticky-top {
-    position: relative;
-    background-color: #70a9ff;
-}
-.rd-page .rd-site-header > .bg-primary { display: block !important; }
 .rd-main {
     --rd-navy: var(--bs-primary, #13357b);
     --rd-ink: #17283e;
@@ -159,13 +152,7 @@
     .rd-flow { grid-template-columns: minmax(0, 1fr); }
     .rd-gallery-grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 991.98px) {
-    .rd-page .rd-site-header > .bg-primary { padding: 0 16px !important; }
-    .rd-page .rd-site-header > .bg-primary > .row { flex-wrap: wrap; justify-content: space-between; }
-    .rd-page .rd-site-header > .bg-primary > .row > div { width: auto; max-width: 100%; margin: 0 !important; }
-    .rd-page .rd-site-header .navbar-brand { min-width: 0; margin-right: 8px; }
-    .rd-page .rd-site-header .navbar-title { font-size: clamp(1.25rem, 5vw, 2rem); }
-}
+
 
 .rd-chart .chart-wrap .lc-svg .val,
 .rd-chart .chart-wrap .lc-svg .xlabel { text-anchor: middle; }

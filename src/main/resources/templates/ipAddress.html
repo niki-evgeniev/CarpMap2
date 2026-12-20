@@ -8,76 +8,79 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta name="keywords" content="website">
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/admin-pages.css}" rel="stylesheet">
 </head>
-<body>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<main>
+<body class="rd-page cm-admin-page">
+<div class="rd-site-header"><th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block></div>
+<main class="admin-page-background"><div class="rd-main rl-main admin-page-main admin-ip"><header class="admin-heading"><h1><i class="fas fa-network-wired" aria-hidden="true"></i> IP адреси</h1></header>
 
-    <section class="section table-users">
+    <section class="rd-card admin-ip-card">
         <div class="tab-class text-center">
-            <ul class="nav nav-pills d-inline-flex justify-content-center mb-1">
-                <li class="nav-item px-1 my-3">
+            <ul class="nav admin-ip-filters">
+                <li class="nav-item">
                     <div class="col-sm-12 text-end">
-                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                        <a class="rl-button"
                            th:href="@{/admin/ip/{type}(type = all)}">
-                            <span style="width: 150px;">All</span>
+                            <span>All</span>
                         </a>
                         <br>
                     </div>
                 </li>
-                <li class="nav-item px-1 my-3">
-                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                <li class="nav-item">
+                    <a class="rl-button"
                        th:href="@{/admin/ip/{type}(type = findByUser)}">
-                        <span style="width: 150px;">Only Used by User</span>
+                        <span>Only Used by User</span>
                     </a>
                     <br>
                 </li>
-                <li class="nav-item px-1 my-3">
-                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                <li class="nav-item">
+                    <a class="rl-button"
                        th:href="@{/admin/ip/{type}(type = lastDay)}">
-                        <span style="width: 150px;">Last 24h IPs</span>
+                        <span>Last 24h IPs</span>
                     </a>
                     <br>
                 </li>
-                <li class="nav-item px-1 my-3">
-                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                <li class="nav-item">
+                    <a class="rl-button"
                        th:href="@{/admin/ip/{type}(type = thirtyDaysAgo)}">
-                        <span style="width: 150px;">Last 30 days IPs</span>
+                        <span>Last 30 days IPs</span>
                     </a>
                     <br>
                 </li>
-                <li class="nav-item px-1 my-3">
-                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                <li class="nav-item">
+                    <a class="rl-button"
                        th:href="@{/admin/ip/{type}(type = newForToday)}">
-                        <span style="width: 150px;">New For Today</span>
+                        <span>New For Today</span>
                     </a>
                     <br>
                 </li>
-                <li class="nav-item px-1 my-3">
-                    <a class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
+                <li class="nav-item">
+                    <a class="rl-button"
                        th:href="@{/admin/ip/{type}(type = banned)}">
-                        <span style="width: 150px;">Is Banned</span>
+                        <span>Is Banned</span>
                     </a>
                     <br>
                 </li>
             </ul>
         </div>
-        <div class="container-fluid  position-relative">
-            <div class="container info-server">
+        <div class="admin-ip-search">
+            <div class="admin-search-inner">
                 <form th:method="GET"
                       th:action="@{/admin/search-ip}"
                       th:object="${searchIpDTO}">
-                    <div class="searchIp position-relative rounded-pill w-100 mx-auto p-1">
+                    <div class="admin-search-row">
                         <input th:field="*{address}"
-                               class="form-control border-0 rounded-pill w-100 py-3 ps-4 pe-5"
+                               class="form-control"
                                name="reservoir"
                                id="reservoir"
                                type="text"
                                placeholder="Enter IP"/>
                         <button type="submit"
-                                class="btn btn-primary rounded-pill py-2 px-4 position-absolute me-2"
-                                style="top: 50%; right: 6px; transform: translateY(-50%)">Търси
+                                class="rl-button"
+                                >Търси
                         </button>
                     </div>
                     <div class="text-primary text-center"
@@ -88,9 +91,9 @@
                 </form>
             </div>
         </div>
-        <div class="container contactMail">
+        <div class="admin-ip-results">
             <div class="row justify-content-center">
-                <div class="col-md-6 text-center mb-5">
+                <div class="col-12 mb-3">
                     <h2 class="heading-section">IPs -
                         <span th:switch="${type}">
                             <span th:case="'all'">All address</span>
@@ -106,9 +109,9 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <h4 class="text-center mb-4">List</h4>
-                    <div class="table-wrap">
-                        <table class="table">
+                    
+                    <div class="table-responsive admin-table-wrap">
+                        <table class="table admin-table">
                             <thead class="thead-primary">
                             <tr>
                                 <th>ID</th>
@@ -160,7 +163,7 @@
             </div>
         </div>
     </section>
-    <nav aria-label="Page navigation " class="d-flex justify-content-center">
+    <nav aria-label="Page navigation " class="rl-pagination">
         <ul th:fragment="ALL" class="pagination text-center">
 
             <!-- Previous Page Button -->
@@ -206,7 +209,7 @@
         </ul>
     </nav>
     <br>
-</main><!-- End #main -->
+</div></main>
 <th:block th:replace="~{fragments/footer}"></th:block>
 <th:block th:replace="~{fragments/js}"></th:block>
 <!-- Back to Top -->

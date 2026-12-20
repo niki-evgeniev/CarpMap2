@@ -156,12 +156,17 @@ class FishListServiceImplTest {
 
     @Test
     void getFishListDetails_ShouldReturnDetails_WhenExists() {
+        when(fishListRepository.incrementCountVisitors("carp")).thenReturn(1);
         when(fishListRepository.findByUrlName("carp")).thenReturn(Optional.of(fish));
-        when(modelMapper.map(any(), eq(FishDetailsDTO.class))).thenReturn(new FishDetailsDTO());
+        FishDetailsDTO details = new FishDetailsDTO();
+        details.setCountVisitors(1);
+        when(modelMapper.map(fish, FishDetailsDTO.class)).thenReturn(details);
 
         FishDetailsDTO result = fishListService.getFishListDetails("carp");
 
         assertNotNull(result);
+        assertEquals(1L, result.getCountVisitors());
+        verify(fishListRepository).incrementCountVisitors("carp");
     }
 
     @Test
@@ -278,7 +283,7 @@ class FishListServiceImplTest {
     @Test
     void getFishListDetails_ShouldReturnNull_WhenFishNotFound() {
         // Arrange
-        when(fishListRepository.findByUrlName("non-existent")).thenReturn(Optional.empty());
+        when(fishListRepository.incrementCountVisitors("non-existent")).thenReturn(0);
 
         // Act
         FishDetailsDTO result = fishListService.getFishListDetails("non-existent");

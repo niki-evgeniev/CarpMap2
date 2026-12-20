@@ -29,6 +29,9 @@ public class FishList extends BaseEntity {
     @Column(name = "added_on_date", nullable = false)
     private LocalDateTime addedOnDate;
 
+    @Column(name = "count_visitors", nullable = false)
+    private long countVisitors;
+
     @ManyToOne
     private User user;
 
@@ -90,5 +93,13 @@ public class FishList extends BaseEntity {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public long getCountVisitors() {
+        return countVisitors;
+    }
+
+    public void setCountVisitors(long countVisitors) {
+        this.countVisitors = countVisitors;
     }
 }

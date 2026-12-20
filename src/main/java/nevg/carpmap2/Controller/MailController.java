@@ -32,7 +32,7 @@ public class MailController {
     }
 
     @GetMapping("/mail")
-    public ModelAndView mail(@PageableDefault(size = 9, sort = {"isRead", "id"}, direction = Sort.Direction.ASC)
+    public ModelAndView mail(@PageableDefault(size = 9, sort = {"addedDate", "id"}, direction = Sort.Direction.DESC)
                              Pageable pageable) {
 
         Page<MailDetailsDTO> allContactMail = mailService.getAllContactMail(pageable);

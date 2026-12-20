@@ -14,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 
@@ -89,6 +90,32 @@ class InformationServiceImplTest {
         verify(reservoirRepository, never()).findAllNameAndImageUrlFromDisk();
     }
 
+    @Test
+    void getAllInformation_ShouldSortByFillPercentageBeforePagination() {
+        ReservoirInfoDTO low = createReservoirInfo("Low", 300);
+        low.setFillPercentage(10);
+        ReservoirInfoDTO high = createReservoirInfo("High", 100);
+        high.setFillPercentage(90);
+        ReservoirInfoDTO medium = createReservoirInfo("Medium", 200);
+        medium.setFillPercentage(40);
+
+        when(responseSpec.bodyToFlux(ReservoirInfoDTO.class)).thenReturn(Flux.just(medium, low, high));
+        Reservoir reservoir = new Reservoir();
+        reservoir.setLoadFromDisk(false);
+        when(reservoirRepository.findFirstBy()).thenReturn(Optional.of(reservoir));
+        when(reservoirRepository.findAllNameAndImageUrl()).thenReturn(List.of());
+
+        Page<ReservoirInfoDTO> fullest = informationService.getAllInformation(
+                PageRequest.of(0, 2, Sort.by(Sort.Direction.DESC, "fillPercentage")));
+        Page<ReservoirInfoDTO> emptiest = informationService.getAllInformation(
+                PageRequest.of(0, 2, Sort.by(Sort.Direction.ASC, "fillPercentage")));
+        Page<ReservoirInfoDTO> nextPage = informationService.getAllInformation(
+                PageRequest.of(1, 2, Sort.by(Sort.Direction.ASC, "fillPercentage")));
+
+        assertEquals(List.of(high, medium), fullest.getContent());
+        assertEquals(List.of(low, medium), emptiest.getContent());
+        assertEquals(List.of(high), nextPage.getContent());
+    }
     @Test
     void getAllInformation_ShouldUseDiskImages_WhenReservoirIsLoadedFromDisk() {
         ReservoirInfoDTO reservoirInfo = createReservoirInfo("Disk Reservoir", 100);
