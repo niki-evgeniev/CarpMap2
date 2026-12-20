@@ -69,97 +69,139 @@
             ]
         }
     </script>
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/index.css}" rel="stylesheet">
 </head>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<body>
-<main>
-    <!--            <th:block th:replace="~{fragments/carousel}"></th:block>-->
-    <th:block th:replace="~{fragments/video}"></th:block>
-    <div class="container-fluid search-bar position-relative" style="top: -50%; transform: translateY(-50%);">
-        <div class="container info-server">
-            <form th:method="GET"
-                  th:action="@{/search}"
-                  th:object="${searchDTO}">
-                <div class="position-relative rounded-pill w-100 mx-auto p-4"
-                     style="background: rgba(19, 53, 123, 0.8)">
-                    <input th:field="*{reservoir}"
-                           class="form-control border-0 rounded-pill w-100 py-3 ps-4 pe-5"
-                           name="reservoir"
-                           id="reservoir"
-                           type="text"
-                           placeholder="пр: Йовковци"/>
-                    <button type="submit" class="btn btn-primary rounded-pill py-2 px-4 position-absolute me-2"
-                            style="top: 50%; right: 26px; transform: translateY(-50%)">Търси
-                    </button>
-                </div>
-                <div class="text-primary text-center"
-                     th:if="${#fields.hasErrors('reservoir')}"
-                     th:errors="*{reservoir}">Please, enter your name!
-                </div>
-                <br>
-                <p th:if="${bad_credentials}" class="errors alert alert-danger text-center">
-                    <b> Не е намерен водоем или вид рибва ... </b>
-                </p>
-            </form>
-        </div>
-    </div>
-    <!--    MESSAGE     -->
-    <th:block th:if="${false}">
-        <th:block th:replace="~{fragments/indexMessage}"></th:block>
-    </th:block>
-    <!--    MESSAGE END -->
-    <br>
-    <br>
+<body class="rd-page home-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
+</div>
+<main class="rd-main rl-main home-main">
+    <section class="home-hero" aria-label="Язовирите в България">
+        <div class="home-hero-media">
 
-    <th:block th:replace="~{fragments/gallery}"></th:block>
-    <div class="container">
-        <th:block th:replace="~{fragments/advertisement}"></th:block>
-    </div>
-    <div class="container-fluid packages">
-        <div class="container package">
-            <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                <h5 class="section-title px-3">Блогове</h5>
-                <h1 class="mb-0">Част от нашите блогове</h1>
-            </div>
-            <div class="packages-carousel owl-carousel">
-                <div class="packages-item" th:each="blog : ${blogPackages}">
-                    <div class="packages-img">
-                        <img th:src="*{blog.getUrlImage()}"
-                             class="img-fluid w-100 rounded-top" alt="Image">
-                    </div>
-                    <div class="packages-content bg-light">
-                        <div class="p-2 pb-0">
-                            <br>
-                            <a th:href="@{/blog}">
-                                <h5 class="mb-0 text-center"
-                                    th:text="*{blog.getTitleBlog()}"
-                                >The New California</h5>
-                                <br>
-                            </a>
-                        </div>
-                        <div class="row bg-primary rounded-bottom mx-0">
-                            <div class="col-12 text-center px-0">
-                                <a th:href="@{/blog}"
-                                   class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5"
-                                >Виж в нашия Блог</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <video th:if="${videoPath != null}" autoplay loop muted playsinline preload="auto" aria-label="Пейзаж от язовир">
+                <source th:src="${videoPath}" type="video/mp4">
+            </video>
+            <img class="home-hero-fallback" src="/images/gallery/dospat.jpg" alt="Язовир Доспат">
+        </div>
+        <div class="home-hero-content">
+            <div class="home-hero-copy">
+                <h1>Открийте язовирите<br>в България</h1>
+            <p>Намерете подходящото място за следващия си риболов. Разгледайте водоемите, видовете риби, картите и актуалните водни нива.</p>
             </div>
         </div>
-    </div>
-    <div>
+    </section>
+    <div class="home-content">
+        <section class="home-discovery" aria-label="Намерете водоем или риба">
+            <div class="rd-card home-search-panel">
+                <form class="rd-card rl-search home-search" method="get" th:action="@{/search}" th:object="${searchDTO}">
+                <label class="visually-hidden" for="reservoir">Търси водоем или вид риба</label>
+                <div class="rl-search-row">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input id="reservoir" th:field="*{reservoir}" type="search" placeholder="Например Йовковци">
+                    <button class="rl-button" type="submit">Търси</button>
+                </div>
+                <p class="rl-error" th:if="${#fields.hasErrors('reservoir')}" th:errors="*{reservoir}"></p>
+                <p class="rl-error" th:if="${bad_credentials}">Не е намерен водоем или вид риба.</p>
+            </form>
+                <div class="home-actions">
+                <a class="rl-button rl-details" th:href="@{/reservoirs/reservoirsByType/reservoirs}">Всички язовири <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                <a class="home-secondary" th:href="@{/info}"><i class="fas fa-chart-line" aria-hidden="true"></i> Водни нива</a>
+            </div>
+            </div>
+            <nav class="home-quick-grid" aria-label="Разгледайте CarpMap">
+        <a class="rd-card home-quick" th:href="@{/reservoirs/reservoirsByType/reservoirs}">
+            <span class="home-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+            <span><strong>Язовири</strong><small>Всички водоеми и техните локации</small></span><i class="fas fa-chevron-right home-chevron" aria-hidden="true"></i>
+        </a>
+        <a class="rd-card home-quick" th:href="@{/info}">
+            <span class="home-icon"><i class="fas fa-tint" aria-hidden="true"></i></span>
+            <span><strong>Водни нива</strong><small>Актуални обеми и водни показатели</small></span><i class="fas fa-chevron-right home-chevron" aria-hidden="true"></i>
+        </a>
+        <a class="rd-card home-quick" th:href="@{/fish-list-type/fishing-type}">
+            <span class="home-icon"><i class="fas fa-fish" aria-hidden="true"></i></span>
+            <span><strong>Видове риби</strong><small>Информация за рибите в България</small></span><i class="fas fa-chevron-right home-chevron" aria-hidden="true"></i>
+        </a>
+    </nav>
+        </section>
+    <section class="home-section" aria-labelledby="gallery-heading">
+        <div class="rd-card-heading home-section-heading">
+            <div><h2 id="gallery-heading">Част от държавните язовири в България</h2><p class="rl-intro">Разгледайте подбрани снимки и информация за водоемите.</p></div>
+            <a class="home-text-link" th:href="@{/reservoirs/reservoirsByType/reservoirs}">Всички язовири <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="home-gallery">            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/beglika}"><img src="/images/gallery/beglika.jpg" alt="Язовир Беглика" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/beglika.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Беглика"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/beglika}"><h3>Беглика</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/beli-iskar}"><img src="/images/gallery/beli-iskur.jpg" alt="Язовир Бели искър" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/beli-iskur.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Бели искър"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/beli-iskar}"><h3>Бели искър</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/belmeken}"><img src="/images/gallery/belmeken2.jpg" alt="Язовир Белмекен" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/belmeken2.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Белмекен"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/belmeken}"><h3>Белмекен</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/dospat}"><img src="/images/gallery/dospat.jpg" alt="Язовир Доспат" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/dospat.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Доспат"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/dospat}"><h3>Доспат</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/golyam-beglik}"><img src="/images/gallery/goliam-beglik.jpg" alt="Язовир Голям Беглик" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/goliam-beglik.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Голям Беглик"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/golyam-beglik}"><h3>Голям Беглик</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/yovkovtsi}"><img src="/images/gallery/iovkovci.jpg" alt="Язовир Йовковци" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/iovkovci.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Йовковци"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/yovkovtsi}"><h3>Йовковци</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/iskar}"><img src="/images/gallery/iskur.jpg" alt="Язовир Искър" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/iskur.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Искър"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/iskar}"><h3>Искър</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/zhrebchevo}"><img src="/images/gallery/jrebchevo.jpg" alt="Язовир Жребчево" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/jrebchevo.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Жребчево"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/zhrebchevo}"><h3>Жребчево</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/vacha}"><img src="/images/gallery/vucha.jpg" alt="Язовир Въча" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/vucha.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Въча"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/vacha}"><h3>Въча</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>            <article class="rd-card home-gallery-card">
+                <a class="home-gallery-photo" th:href="@{/reservoirs/ogosta}"><img src="/images/gallery/ogosta.jpg" alt="Язовир Огоста" loading="lazy"></a>
+                <a class="home-zoom" href="/images/gallery/ogosta.jpg" data-lightbox="home-gallery" aria-label="Увеличи снимката на Огоста"><i class="fas fa-search-plus" aria-hidden="true"></i></a>
+                <a class="home-gallery-title" th:href="@{/reservoirs/ogosta}"><h3>Огоста</h3><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </article>        </div>
+    </section>
+    <div class="rd-ad"><th:block th:replace="~{fragments/advertisement}"></th:block></div>
+    <section class="home-section" th:if="${blogPackages != null and !blogPackages.isEmpty()}" aria-labelledby="blog-heading">
+        <div class="rd-card-heading home-section-heading">
+            <h2 id="blog-heading">От нашия блог</h2>
+            <a class="home-text-link" th:href="@{/blog}">Всички публикации <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="home-blog-controls" aria-label="Навигация в блога">
+            <button type="button" class="home-blog-arrow" data-blog-direction="-1" aria-controls="home-blog-slider" aria-label="Предишни публикации"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="home-blog-arrow" data-blog-direction="1" aria-controls="home-blog-slider" aria-label="Следващи публикации"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        <div class="home-blog-slider" id="home-blog-slider" tabindex="0" aria-label="Публикации от блога">
+            <article class="rd-card rl-reservoir" th:each="blog : ${blogPackages}">
+                <a class="rl-photo" th:href="@{/blog}"><img th:src="${blog.urlImage}" th:alt="${blog.titleBlog}" loading="lazy"></a>
+                <div class="rl-card-body">
+                    <h2><a th:href="@{/blog}" th:text="${blog.titleBlog}"></a></h2>
+                    <a class="home-text-link" th:href="@{/blog}">Прочети в блога <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section class="home-subscribe" aria-label="Добави своя язовир">
         <th:block th:replace="~{fragments/subscribe}"></th:block>
+    </section>
     </div>
 </main>
-<footer>
-    <th:block th:replace="~{fragments/footer}"></th:block>
-</footer>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
 <th:block th:replace="~{fragments/js}"></th:block>
-<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i
-        class="fa fa-arrow-up"></i></a>
+<script th:src="@{/js/home-blog-slider.js}" defer></script>
+<a href="#" class="btn btn-primary btn-md-square back-to-top" aria-label="Нагоре"><i class="fa fa-arrow-up"></i></a>
 </body>
 </html>
-

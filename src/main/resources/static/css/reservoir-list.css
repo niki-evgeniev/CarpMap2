@@ -1,0 +1,76 @@
+/* Shared collection pages, extending the reservoir detail visual language. */
+.rl-main { gap: 20px; }
+.rl-intro { color: var(--rd-muted); margin: 9px 0 0; line-height: 1.6; }
+.rl-search { padding: 14px; }
+.rl-search-row { display: flex; align-items: center; gap: 12px; }
+.rl-search-row > i { color: var(--rd-muted); margin-left: 6px; }
+.rl-search-row input { flex: 1; min-width: 0; width: 100%; padding: 11px 6px; border: 0; background: transparent; color: var(--rd-ink); outline-offset: 3px; }
+.rl-button, .rd-main a.rl-button.rl-details { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 19px; border-radius: 7px; color: #fff !important; background: var(--rd-blue); border: 1px solid var(--rd-blue); font-weight: 600; white-space: nowrap; text-decoration: none; }
+.rl-button:hover, .rd-main a.rl-button:hover { background: #244b8a; color: #fff; }
+.rl-error { color: #a42828; margin: 9px 0 0; }
+.rl-filter-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.rl-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.rl-filters a { padding: 9px 15px; border: 1px solid var(--rd-border); border-radius: 7px; background: #fff; font-weight: 600; font-size: .9rem; }
+.rl-filters a.rl-selected { background: var(--rd-blue); color: #fff !important; border-color: var(--rd-blue); }
+.rl-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.rl-reservoir { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.rl-photo { display: block; overflow: hidden; aspect-ratio: 16/10; background: #e2ebf0; }
+.rl-photo img, .rl-info-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rl-photo img { transition: transform .25s ease; }
+.rl-photo:hover img { transform: scale(1.035); }
+.rl-card-body { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; padding: 18px; }
+.rl-card-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.rl-card-body h2 a { color: var(--rd-ink) !important; }
+.rl-card-body h2 a:hover { color: var(--rd-blue) !important; }
+.rl-description { color: var(--rd-muted); margin: 0; line-height: 1.6; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.rl-details { align-self: stretch; margin-top: auto; justify-content: space-between !important; }
+.rl-empty { text-align: center; color: var(--rd-muted); padding: 38px; margin: 0; }
+.rl-info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.rl-info-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.rl-info-photo { aspect-ratio: 16/8; position: relative; background: #e2ebf0; overflow: hidden; }
+.rl-photo-title { position:absolute; inset:auto 0 0; padding: 28px 18px 15px; background: linear-gradient(transparent,rgba(13,31,54,.85)); }
+.rl-photo-title h2 { color: white; }
+.rl-info-body { padding: 20px; flex: 1; }
+.rl-info-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; padding-top: 13px; border-top: 1px solid var(--rd-border); }
+.rl-info-metrics > div { min-width: 0; display: flex; gap: 8px; align-items: flex-start; color: var(--rd-muted); font-size: .83rem; }
+.rl-info-metrics i { color: var(--rd-blue); margin-top: 4px; }
+.rl-info-metrics strong { display: block; color: var(--rd-ink); overflow-wrap: anywhere; font-size: .9rem; }
+.rl-ad { grid-column: 1/-1; }
+.rl-pagination { display: flex; justify-content: center; }
+.rl-pagination .pagination { margin: 0; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.rl-pagination .page-link { border-radius: 6px; border: 1px solid var(--rd-border); padding: 9px 13px; color: var(--rd-blue); }
+.rl-pagination .active .page-link { color: white !important; background: var(--rd-blue); border-color: var(--rd-blue); }
+@media (max-width: 900px) { .rl-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 650px) { .rl-grid, .rl-info-grid { grid-template-columns: minmax(0,1fr); } .rl-info-body, .rl-card-body { padding: 15px; } .rl-search-row { gap: 6px; } .rl-search-row > i { display: none; } .rl-button { padding: 10px 13px; } }
+@media (max-width: 360px) { .rl-info-metrics { grid-template-columns: 1fr; } }
+/* Original CarpMap photographs for the updated collection and information pages. */
+.rl-cover-page { width:100%; min-width:0; background:#f3f7fa; }
+.rl-page-cover {
+    position:relative;
+    display:grid;
+    align-items:end;
+    min-height:clamp(260px,28vw,420px);
+    width:100%;
+    overflow:hidden;
+    background:
+        linear-gradient(0deg,rgba(8,29,59,.75),rgba(8,29,59,.22) 70%),
+        var(--rl-cover-image) center center / cover no-repeat;
+    background-color:#193958;
+    background-attachment: fixed;
+}
+.rl-cover-reservoir { --rl-cover-image:url("../images/cover/reservoirPicCover.jpg"); }
+.rl-cover-about { --rl-cover-image:url("../images/cover/aboutUs.jpg"); }
+.rl-cover-blog { --rl-cover-image:url("../images/breadcrumb-bg.jpg"); }
+.rl-cover-fish { --rl-cover-image:url("../images/cover/fishPicCover.jpg"); }
+.rl-cover-content { width:100%; max-width:1440px; margin:0 auto; padding:24px clamp(16px,3vw,48px) 30px; min-width:0; }
+.rl-cover-content .rd-breadcrumb { color:#f2f6fc; margin-bottom:13px; }
+.rl-cover-content .rd-breadcrumb a { color:#fff; }
+.rl-cover-content h1 { font-size:clamp(1.9rem,3.8vw,3.25rem); color:#fff; font-weight:600; line-height:1.15; margin:0; max-width:950px; text-shadow:0 2px 6px #0a213c77; overflow-wrap:anywhere; }
+.rl-cover-content .rl-intro { color:#fff; font-size:clamp(.95rem,1.3vw,1.13rem); line-height:1.5; margin:9px 0 0; max-width:750px; text-shadow:0 1px 5px #0a213caa; }
+@media (max-width:760px) {
+    .rl-page-cover { min-height:clamp(200px,55vw,300px); }
+    .rl-cover-content { padding:18px 16px 21px; }
+    .rl-cover-content h1 { font-size:clamp(1.55rem,6vw,2.2rem); }
+    .rl-cover-content .rl-intro { font-size:.88rem; line-height:1.45; }
+    .rl-cover-content .rd-breadcrumb { font-size:.82rem; margin-bottom:9px; }
+}

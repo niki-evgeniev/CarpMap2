@@ -36,6 +36,8 @@
 
     <th:block th:replace="~{fragments/head}"></th:block>
     <th:block th:replace="~{fragments/analytics}"></th:block>
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
     <script type="application/ld+json" th:inline="javascript">
         {
             "@context": "https://schema.org",
@@ -123,32 +125,78 @@
         }
     </script>
 </head>
-<body>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<th:block th:replace="~{fragments/spinner}"></th:block>
-<div class="container-fluid bg-breadcrumb reservoirPicCover">
-    <div class="container text-center py-5" style="max-width: 900px;">
-        <h1 class="text-white display-3 mb-4 reservoirH1Tag">Състоянието на язовирите в България</h1>
-        <h1 class="text-center text-white reservoirH2Tag">Carpmap.bg --> API</h1>
-        <br>
-        <h5 class="text-center text-white reservoirH2Tag">Информацията е актуализирана от : <b>МОСВ</b></h5>
+<body class="rd-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
+</div>
+<main class="rl-cover-page">
+    <header class="rl-page-cover rl-cover-reservoir">
+        <div class="rl-cover-content">
+            <nav class="rd-breadcrumb" aria-label="Навигация">
+        <a th:href="@{/}"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">Начало</span></a>
+        <span aria-hidden="true">/</span><span aria-current="page">Състояние на язовирите</span>
+    </nav>
+    <h1>Състоянието на язовирите в България</h1>
+    <p class="rl-intro">Актуални данни за водните обеми, притока и разхода. Източник МОСВ.</p>
+        </div>
+    </header>
+    <div class="rd-main rl-main">
+<form class="rd-card rl-search" method="get" th:action="@{/searchReservoir}" th:object="${searchDTO}">
+    <label class="visually-hidden" for="reservoir">Търси язовир</label>
+    <div class="rl-search-row">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input id="reservoir" th:field="*{reservoir}" type="search" placeholder="Търси язовир по име">
+        <button type="submit" class="rl-button">Търси</button>
     </div>
+    <p class="rl-error" th:if="${#fields.hasErrors('reservoir')}" th:errors="*{reservoir}"></p>
+</form><p class="rd-card rl-empty" th:if="${infoReservoirsDetails.isEmpty()}">В момента няма налични данни. Опитайте отново по-късно.</p>
+<div class="rl-filter-row" th:unless="${infoReservoirsDetails.isEmpty()}">
+    <div><h2>Водни нива</h2><span class="rd-muted">По максимален обем ↓</span></div><span class="rd-muted" th:text="${infoReservoirsDetails.totalElements + ' язовира'}"></span>
 </div>
-<div th:if="${infoReservoirsDetails.isEmpty()}">
-    <br>
-    <br>
-    <br>
-    <h1 class="text-center text-bold">The API is currently unavailable. Please try again later.</h1>
-</div>
+<section class="rl-info-grid" aria-label="Състояние на водоемите">
+    <th:block th:each="reservoir, stat : ${infoReservoirsDetails.content}">
+        <article class="rd-card rl-info-card" th:object="${reservoir}">
+            <div class="rl-info-photo">
+                <img th:src="*{mainUrlImage}" th:alt="'Язовир ' + *{name}" loading="lazy">
+                <div class="rl-photo-title"><h2 th:text="'Язовир ' + *{name}"></h2></div>
+            </div>
+            <div class="rd-water rl-info-body">
+                <div class="rd-card-heading">
+                    <h2><i class="fas fa-tint" aria-hidden="true"></i> Ниво на водата</h2>
+                    <time class="rd-muted" th:if="*{addedDate != null}" th:text="*{#temporals.format(addedDate, 'dd.MM.yyyy')}"></time>
+                </div>
+                <div class="rd-water-meter" th:classappend="*{fillPercentage < 35 ? 'rd-critical' : (fillPercentage < 50 ? 'rd-low' : '')}">
+                    <div class="rd-meter-heading"><span>Общ обем</span><strong th:text="*{fillPercentage + '%'}"></strong></div>
+                    <progress max="100" th:value="*{fillPercentage}" aria-label="Общ обем"></progress>
+                    <small th:text="*{'Максимален обем ' + totalVolume + ' млн. м³'}"></small>
+                    <span class="rd-water-warning" th:if="*{fillPercentage < 50}"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> <span th:text="*{fillPercentage < 25 ? 'Критично ниско ниво' : 'Ниско ниво'}"></span></span>
+                </div>
+                <div class="rd-water-meter rd-useful" th:classappend="*{volumePercentage < 35 ? 'rd-critical' : (volumePercentage < 50 ? 'rd-low' : '')}">
+                    <div class="rd-meter-heading"><span>Полезен обем</span><strong th:text="*{volumePercentage + '%'}"></strong></div>
+                    <progress max="100" th:value="*{volumePercentage}" aria-label="Полезен обем"></progress>
+                    <small th:text="*{availableVolume + ' млн. м³'}"></small>
+                    <span class="rd-water-warning" th:if="*{volumePercentage < 50}"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> <span th:text="*{volumePercentage < 25 ? 'Критично ниско ниво' : 'Ниско ниво'}"></span></span>
+                </div>
+                <div class="rl-info-metrics">
+                    <div><i class="fas fa-arrow-down" aria-hidden="true"></i><span>Приток<strong th:text="*{inflow_m3s + ' м³/сек'}"></strong></span></div>
+                    <div><i class="fas fa-arrow-up" aria-hidden="true"></i><span>Разход<strong th:text="*{outflow_m3s + ' м³/сек'}"></strong></span></div>
+                    <div><i class="fas fa-shield-alt" aria-hidden="true"></i><span>Санитарен обем<strong th:text="*{minimumFlowVolume + ' млн. м³'}"></strong></span></div>
+                </div>
+                <a class="rl-button rl-details" th:if="*{urlName != null}" th:href="@{/reservoirs/{urlName}(urlName=*{urlName})}">Информация <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </article>
+        <div class="rl-ad" th:if="${stat.count == 4 or stat.count == 8}"><th:block th:replace="~{fragments/advertisement}"></th:block></div>
+    </th:block>
+</section>
 <nav th:unless="${infoReservoirsDetails.isEmpty()}"
      aria-label="Page navigation "
-     class="d-flex justify-content-center mt-4">
+     class="rl-pagination">
     <ul th:fragment="ALL" class="pagination text-center">
 
         <li th:class="${infoReservoirsDetails.hasPrevious()} ? 'page-item' : 'page-item disabled'">
             <a class="page-link" th:if="${infoReservoirsDetails.hasPrevious()}"
-               th:href="@{/info(page=${infoReservoirsDetails.previousPageable().pageNumber})}"><-</a>
+               th:href="@{/info(page=${infoReservoirsDetails.previousPageable().pageNumber})}">←</a>
         </li>
 
         <li th:class="${infoReservoirsDetails.number == 0} ? 'page-item active' : 'page-item'">
@@ -177,154 +225,14 @@
 
         <li th:class="${infoReservoirsDetails.hasNext()} ? 'page-item' : 'page-item disabled'">
             <a class="page-link" th:if="${infoReservoirsDetails.hasNext()}"
-               th:href="@{/info(page=${infoReservoirsDetails.nextPageable().pageNumber})}">-></a>
+               th:href="@{/info(page=${infoReservoirsDetails.nextPageable().pageNumber})}">→</a>
         </li>
     </ul>
 </nav>
-<div th:if="${!infoReservoirsDetails.isEmpty()}"
-     class="container-fluid  position-relative mb-2 ">
-    <div class="container">
-        <form th:method="GET"
-              th:action="@{/searchReservoir}"
-              th:object="${searchDTO}">
-            <div class="searchIp position-relative rounded-pill w-100 mx-auto p-1">
-                <input th:field="*{reservoir}"
-                       class="form-control border-0 rounded-pill w-100 py-3 ps-4 pe-5"
-                       name="reservoir"
-                       id="reservoir"
-                       type="text"
-                       placeholder="Намери Язовир"/>
-                <button type="submit"
-                        class="btn btn-primary rounded-pill py-2 px-4 position-absolute me-2 "
-                        style="top: 50%; right: 6px; transform: translateY(-50%)">Търси
-                </button>
-            </div>
-            <div class="text-primary text-center"
-                 th:if="${#fields.hasErrors('reservoir')}"
-                 th:errors="*{reservoir}">Please, enter your name!
-            </div>
-            <br>
-        </form>
     </div>
-</div>
-<div class="container my-5">
-    <th:block th:each="reservoir, reservoirStat : ${infoReservoirsDetails.getContent()}">
-    <div class="row mb-3 reservoir-card"
-         style="border-bottom: 2px solid #e1e5eb"
-         th:object="${reservoir}">
-        <div class="col-md-6">
-            <div class="main-description px-2">
-                <h1 class="category text-bold text-center"
-                    style="font-size: 22px"
-                    th:text="'Язовир : ' + *{name}">
-                </h1>
-            </div>
-            <div class="main-img">
-                <img class="img-fluid img-detail"
-                     th:src="*{mainUrlImage}"
-                     data-toggle="modal"
-                     data-target="#exampleModal"
-                     th:alt="'Язовир : ' + *{name}"
-                     style="max-width: 636px; max-height: 338px;">
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="main-description px-2">
-                <th:block th:replace="~{fragments/scale}"></th:block>
-
-                <div class="product-title text-bold my-3 text-start"
-                     th:text="'Максимален обем : ' + *{totalVolume + ' млн.м³'}">
-                </div>
-                <div class="product-title text-bold my-3 text-start"
-                     th:text="'Наличен полезен обем :  ' + *{availableVolume + ' млн.м³'}">
-                </div>
-                <div class="product-title text-bold my-3 text-start"
-                     th:text="'Санитарен обем : ' + *{minimumFlowVolume + ' млн.м³'}">
-                </div>
-                <div class="product-title text-bold my-3 text-start"
-                     th:text="'Информацията е от : '+ *{#temporals.format(addedDate, 'dd.MM.yyyy')}">
-                </div>
-                <br>
-                <div th:if="*{urlName != null}"
-                     class="explore-open-close-part">
-                    <div class="row">
-                        <div class="col-sm-12 text-start">
-                            <a class="btn btn-primary rounded-pill py-2 px-4 ms-lg-2"
-                               data-abc="true"
-                               th:href="@{/reservoirs/{urlName}(urlName = *{urlName})}">Информация</a>
-                        </div>
-                    </div>
-                </div>
-                <br>
-            </div>
-        </div>
-    </div>
-    <th:block th:if="${reservoirStat.count == 4 || reservoirStat.count == 8}">
-        <th:block th:replace="~{fragments/advertisement}"></th:block>
-    </th:block>
-    </th:block>
-</div>
-<nav th:unless="${infoReservoirsDetails.isEmpty()}"
-     aria-label="Page navigation "
-     class="d-flex justify-content-center mt-4">
-    <ul th:fragment="ALL" class="pagination text-center">
-
-        <li th:class="${infoReservoirsDetails.hasPrevious()} ? 'page-item' : 'page-item disabled'">
-            <a class="page-link" th:if="${infoReservoirsDetails.hasPrevious()}"
-               th:href="@{/info(page=${infoReservoirsDetails.previousPageable().pageNumber})}"><-</a>
-        </li>
-
-        <li th:class="${infoReservoirsDetails.number == 0} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/info(page=0)}" th:text="1"></a>
-        </li>
-
-        <li th:if="${infoReservoirsDetails.number > 2}">
-            <span class="page-link">...</span>
-        </li>
-
-        <li th:each="i : ${#numbers.sequence(infoReservoirsDetails.number - 1, infoReservoirsDetails.number + 1)}"
-            th:if="${i > 0 && i < infoReservoirsDetails.totalPages - 1}"
-            th:class="${i == infoReservoirsDetails.number} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/info(page=${i})}" th:text="${i + 1}"></a>
-        </li>
-
-        <li th:if="${infoReservoirsDetails.number < infoReservoirsDetails.totalPages - 3}">
-            <span class="page-link">...</span>
-        </li>
-
-        <li th:if="${infoReservoirsDetails.totalPages > 1}"
-            th:class="${infoReservoirsDetails.totalPages - 1 == infoReservoirsDetails.number} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/info(page=${infoReservoirsDetails.totalPages - 1})}"
-               th:text="${infoReservoirsDetails.totalPages}"></a>
-        </li>
-
-        <li th:class="${infoReservoirsDetails.hasNext()} ? 'page-item' : 'page-item disabled'">
-            <a class="page-link" th:if="${infoReservoirsDetails.hasNext()}"
-               th:href="@{/info(page=${infoReservoirsDetails.nextPageable().pageNumber})}">-></a>
-        </li>
-    </ul>
-</nav>
-<footer>
-    <th:block th:replace="~{fragments/footer}"></th:block>
-</footer>
-<div>
-    <th:block th:replace="~{fragments/js}"></th:block>
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-            integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-            crossorigin="anonymous">
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
-            integrity=
-                    "sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
-            crossorigin="anonymous">
-    </script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
-            integrity=
-                    "sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
-            crossorigin="anonymous">
-    </script>
-</div>
-<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i
-        class="fa fa-arrow-up"></i></a>
+</main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
+<th:block th:replace="~{fragments/js}"></th:block>
+<a href="#" class="btn btn-primary btn-md-square back-to-top" aria-label="Нагоре"><i class="fa fa-arrow-up"></i></a>
 </body>
 </html>

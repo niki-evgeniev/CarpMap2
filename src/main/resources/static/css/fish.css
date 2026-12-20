@@ -1,0 +1,21 @@
+.fish-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.fish-card-photo { aspect-ratio:4/3; background:#fff; }
+.fish-card-photo img { object-fit:contain; padding:10px; }
+.fish-latin { font-style:italic; color:var(--rd-muted); font-size:.92rem; overflow-wrap:anywhere; }
+.fish-latin-heading { margin:8px 0 0; font-size:1.04rem; }
+.fish-card .rl-card-body { gap:8px; }
+.fish-card .rl-description { -webkit-line-clamp:3; }
+.fish-hero { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:stretch; }
+.fish-hero-photo { background:#fff; border:1px solid var(--rd-border); min-height:340px; }
+.fish-hero-photo img { object-fit:contain; padding:14px; }
+.fish-hero-photo .rd-photo-zoom { color:#fff; }
+.fish-facts { display:flex; flex-direction:column; gap:18px; }
+.fish-facts-list { margin:0; display:grid; gap:0; }
+.fish-facts-list > div { padding:13px 0; border-bottom:1px solid var(--rd-border); }
+.fish-facts-list > div:first-child { padding-top:0; }
+.fish-facts-list dt { color:var(--rd-muted); font-size:.85rem; font-weight:500; margin-bottom:5px; }
+.fish-facts-list dd { color:var(--rd-ink); margin:0; overflow-wrap:anywhere; font-size:1.08rem; font-weight:600; }
+.fish-admin { display:flex; justify-content:flex-end; }
+@media (max-width:1100px) { .fish-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:850px) { .fish-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .fish-hero { grid-template-columns:minmax(0,1fr); } .fish-hero-photo { min-height:0; aspect-ratio:4/3; } }
+@media (max-width:500px) { .fish-grid { grid-template-columns:minmax(0,1fr); } .fish-card-photo { aspect-ratio:16/9; } .fish-hero-photo img { padding:8px; } }

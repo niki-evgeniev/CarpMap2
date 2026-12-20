@@ -29,10 +29,11 @@
 
             <g th:each="p, iStat : ${diagramInfo}">
                 <!-- координати -->
-                <g th:with="
+                <g class="chart-point" th:with="
               x=${padL + iStat.index * step},
               yTotal=${padT + (100 - (p.totalVolume?:0))  * (height / 100.0)},
               yUseful=${padT + (100 - (p.usefulVolume?:0)) * (height / 100.0)}">
+                    <title th:text="|${labels[iStat.index]} · Общ обем ${#numbers.formatDecimal(p.totalVolume?:0,1,1)}% · Полезен обем ${#numbers.formatDecimal(p.usefulVolume?:0,1,1)}%|"></title>
                     <circle class="pt total" th:attr="cx=${x}, cy=${yTotal}, r=3"></circle>
                     <text class="val total" th:attr="x=${x}, y=${yTotal - 8}"
                           th:text="${#numbers.formatDecimal(p.totalVolume?:0,1,1) + '%'}"></text>
@@ -53,4 +54,5 @@
                   th:text="${lbl}"></text>
         </g>
     </svg>
+    <p class="chart-point-details" aria-live="polite"></p>
 </div>

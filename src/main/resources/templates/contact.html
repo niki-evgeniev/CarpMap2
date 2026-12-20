@@ -96,130 +96,81 @@
         }
     </script>
 
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/editorial.css}" rel="stylesheet">
 </head>
+<body class="rd-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
+</div>
+<main class="rl-cover-page">
+    <header class="rl-page-cover rl-cover-reservoir">
+        <div class="rl-cover-content">
+            <nav class="rd-breadcrumb" aria-label="Навигация">
+            <a th:href="@{/}"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">Начало</span></a>
+            <span aria-hidden="true">/</span><span aria-current="page">Контакти</span>
+        </nav>
+        <h1>Свържете се с Carpmap.bg</h1>
+        <p class="rl-intro">Изпратете ни въпрос, предложение или информация за вашия водоем.</p>
+        </div>
+    </header>
+    <div class="rd-main rl-main editorial-main">
 
-<body>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<div class="container-fluid bg-breadcrumb contactPicCover">
-    <div class="container text-center py-5" style="max-width: 900px;">
-        <h1 class="text-white display-3 mb-4 contactH1Tag">Контакти</h1>
-    </div>
-</div>
-<div class="container-fluid contact bg-light py-1">
-    <div class="container py-3">
-        <div class="mx-auto text-center py-5" style="max-width: 900px;">
-            <h5 class="section-title px-3">Контакти</h5>
-            <h1 class="mb-0">Свържете се с: Carpmap.bg</h1>
-        </div>
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-4">
-                <div class="bg-white rounded p-4">
-                    <div class="text-center mb-4">
-                        <i class="fa fa-map-marker-alt fa-3x text-primary"></i>
-                        <h4 class="text-primary">
-                            <Address></Address>
-                        </h4>
-                        <p class="mb-0">Горна Оряховица, <br> България </p>
+    <div class="ep-contact-grid">
+        <aside class="rd-card ep-contact-info">
+            <h2>Информация за контакт</h2>
+            <div class="ep-contact-item"><span class="ep-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                <div><h3>Местоположение</h3><p>Горна Оряховица, България</p></div>
+            </div>
+            <div class="ep-contact-item"><span class="ep-icon"><i class="fas fa-phone-alt" aria-hidden="true"></i></span>
+                <div><h3>Телефон</h3><a href="tel:+359899287088">+359 899 287 088</a><a href="tel:+359899524251">+359 899 524 251</a></div>
+            </div>
+            <div class="ep-contact-item"><span class="ep-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                <div><h3>Имейл</h3><a href="mailto:info@carpmap.bg">info@carpmap.bg</a></div>
+            </div>
+        </aside>
+        <section class="rd-card ep-message">
+            <h2>Изпратете ни съобщение</h2>
+            <p class="rl-intro">Опишете с какво можем да ви помогнем.</p>
+            <form class="ep-form" th:method="POST" th:action="@{/contact}" th:object="${contactDTO}">
+                <div class="ep-form-row">
+                    <div class="ep-field">
+                        <label for="name">Вашето име</label>
+                        <input id="name" th:field="*{name}" type="text" autocomplete="name" maxlength="50" placeholder="Име и фамилия" required>
+                        <p class="rl-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
                     </div>
-                    <div class="text-center mb-4">
-                        <i class="fa fa-phone-alt fa-3x text-primary mb-3"></i>
-                        <h4 class="text-primary">Телефон Carpmap.bg</h4>
-                        <p class="mb-0">+359 899 287 088</p>
-                        <p class="mb-0">+359 899 524 251</p>
-                    </div>
-                    <div class="text-center">
-                        <i class="fa fa-envelope-open fa-3x text-primary mb-3"></i>
-                        <h4 class="text-primary">Email</h4>
-                        <p class="mb-0">info@carpmap.bg</p>
+                    <div class="ep-field">
+                        <label for="email">Имейл</label>
+                        <input id="email" th:field="*{email}" type="email" autocomplete="email" maxlength="50" placeholder="Вашият имейл" required>
+                        <p class="rl-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
                     </div>
                 </div>
-            </div>
-            <div class="col-lg-8">
-                <h3 class="mb-2">Изпратете ни съобщение</h3>
-                <p class="mb-4">Изпрате ни събощение с пълна информация, за да можем да ви помогнем !</p>
-                <form th:method="POST"
-                      th:action="@{/contact}"
-                      th:object="${contactDTO}">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="form-floating">
-                                <input th:field="*{name}"
-                                       type="text"
-                                       class="form-control border-0"
-                                       id="name" placeholder="Your Name"
-                                       maxlength="50">
-                                <label for="name">Вашето име</label>
-                                <div class="text-danger"
-                                     th:if="${#fields.hasErrors('name')}"
-                                     th:errors="*{name}">Please, enter your name!
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-floating">
-                                <input th:field="*{email}"
-                                       type="email"
-                                       class="form-control border-0"
-                                       id="email"
-                                       placeholder="Your Email">
-                                <label for="email">Емайл</label>
-                                <div class="text-danger"
-                                     th:if="${#fields.hasErrors('email')}"
-                                     th:errors="*{email}">Please, enter your name!
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-floating">
-                                <input th:field="*{subject}"
-                                       type="text"
-                                       class="form-control border-0"
-                                       id="subject"
-                                       placeholder="Subject">
-                                <label for="subject">Тема</label>
-                                <div class="text-danger"
-                                     th:if="${#fields.hasErrors('subject')}"
-                                     th:errors="*{subject}">Please, enter your name!
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-floating">
-                                <textarea th:field="*{message}"
-                                          class="form-control border-0"
-                                          placeholder="Leave a message here"
-                                          id="message"
-                                          style="height: 160px"
-                                          maxlength="2500"></textarea>
-                                <label for="message">Съобщение</label>
-                                <div class="text-danger"
-                                     th:if="${#fields.hasErrors('message')}"
-                                     th:errors="*{message}">Please, enter your name!
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <button class="btn btn-primary w-100 py-3" type="submit">Send Message</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="col-12">
-                <div class="rounded">
-                    <iframe class="rounded w-100"
-                            style="height: 450px;"
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31796.64728304209!2d25.693556298630067!3d43.11752549887163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40aae7c31d8a36bb%3A0xfda82f47d32497d2!2sGorna%20Oryahovitsa%2C%20Bulgaria!5e0!3m2!1sen!2sbg!4v1694259649153!5m2!1sen!2sbg"
-                            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div class="ep-field">
+                    <label for="subject">Тема</label>
+                    <input id="subject" th:field="*{subject}" type="text" maxlength="200" placeholder="Относно" required>
+                    <p class="rl-error" th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}"></p>
                 </div>
-            </div>
-        </div>
+                <div class="ep-field">
+                    <label for="message">Съобщение</label>
+                    <textarea id="message" th:field="*{message}" maxlength="2000" rows="6" placeholder="Как можем да помогнем?" required></textarea>
+                    <p class="rl-error" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></p>
+                </div>
+                <button class="rl-button ep-submit" type="submit">Изпрати съобщение <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+            </form>
+        </section>
     </div>
-</div>
-<footer>
-    <th:block th:replace="~{fragments/footer}"></th:block>
-</footer>
+    <section class="rd-card ep-map">
+        <div class="rd-card-heading"><h2><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Къде сме</h2><span class="rd-muted">Горна Оряховица</span></div>
+        <iframe title="Карта на Горна Оряховица"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31796.64728304209!2d25.693556298630067!3d43.11752549887163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40aae7c31d8a36bb%3A0xfda82f47d32497d2!2sGorna%20Oryahovitsa%2C%20Bulgaria!5e0!3m2!1sen!2sbg!4v1694259649153!5m2!1sen!2sbg"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+    </div>
+</main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
 <th:block th:replace="~{fragments/js}"></th:block>
-<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+<a href="#" class="btn btn-primary btn-md-square back-to-top" aria-label="Нагоре"><i class="fa fa-arrow-up"></i></a>
 </body>
 </html>

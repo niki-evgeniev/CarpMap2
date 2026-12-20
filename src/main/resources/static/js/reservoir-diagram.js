@@ -32,6 +32,7 @@ document.addEventListener("click", async (event) => {
         }
         const restoreFocus = document.activeElement === link;
         diagram.replaceWith(replacement);
+        initializeResponsiveDiagram(replacement);
         history.replaceState(history.state, "", pageUrl);
         if (restoreFocus) {
             replacement.querySelector('[aria-current="true"]')?.focus({ preventScroll: true });
@@ -42,3 +43,34 @@ document.addEventListener("click", async (event) => {
         }
     }
 });
+
+function initializeResponsiveDiagram(section) {
+    const wrapper = section?.querySelector(".chart-wrap");
+    const svg = wrapper?.querySelector(".lc-svg");
+    const readout = wrapper?.querySelector(".chart-point-details");
+    if (!svg || !readout) return;
+
+    const points = [...svg.querySelectorAll(".chart-point")];
+    points.forEach(point => {
+        const label = point.querySelector("title")?.textContent;
+        if (!label) return;
+        point.setAttribute("tabindex", "0");
+        point.setAttribute("aria-label", label);
+        const show = () => { readout.textContent = label; };
+        point.addEventListener("focus", show);
+        point.addEventListener("pointerenter", show);
+    });
+
+    svg.addEventListener("pointerdown", event => {
+        if (points.length === 0) return;
+        const bounds = svg.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) * svg.viewBox.baseVal.width / bounds.width;
+        const nearest = points.reduce((best, point) => {
+            const distance = item => Math.abs(Number(item.querySelector(".pt.total").getAttribute("cx")) - x);
+            return distance(point) < distance(best) ? point : best;
+        });
+        readout.textContent = nearest.querySelector("title").textContent;
+    });
+}
+
+initializeResponsiveDiagram(document.getElementById("water-level-diagram"));

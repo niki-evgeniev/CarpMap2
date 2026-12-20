@@ -139,88 +139,56 @@
         }
     </script>
 
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/editorial.css}" rel="stylesheet">
 </head>
-<body>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<main>
-    <div class="container-fluid bg-breadcrumb">
-        <div class="container text-center py-5" style="max-width: 900px;">
-            <h1 class="text-white display-3 mb-4 blogH1Tag">Блог</h1>
+<body class="rd-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
+</div>
+<main class="rl-cover-page">
+    <header class="rl-page-cover rl-cover-blog">
+        <div class="rl-cover-content">
+            <nav class="rd-breadcrumb" aria-label="Навигация">
+            <a th:href="@{/}"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">Начало</span></a>
+            <span aria-hidden="true">/</span><span aria-current="page">Блог</span>
+        </nav>
+        <h1>Блог на Carpoholics</h1>
+        <p class="rl-intro">Най-популярните ни риболовни излети. Във видеата ще видите монтажите, местата и стръвта, с които сме ловили.</p>
         </div>
+    </header>
+    <div class="rd-main rl-main editorial-main">
+
+    <div class="rl-filter-row" th:if="${blogsDetails != null and !blogsDetails.isEmpty()}">
+        <h2>Нашите излети</h2><span class="rd-muted" th:text="${blogsDetails.size() + ' публикации'}"></span>
     </div>
-    <div class="container-fluid blog py-1">
-        <div class="container py-5">
-            <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                <h5 class="section-title px-3">Блог - Carpoholics</h5>
-                <h1 class="mb-4">Най-популярните ни излети</h1>
-                <p class="mb-0">Тук сме добавили най-добрите ни излети който сме правили. В клиповете ще видете
-                    монтажи, места и стръв с която сме ловили и нашите успехи
-                </p>
-            </div>
-            <div class="row g-4 justify-content-center">
-                <div th:each="blog : ${blogsDetails}"
-                     th:object="${blog}"
-                     class="col-lg-4 col-md-6">
-                    <div class="blog-item">
-                        <div class="blog-img">
-                            <div class="blog-img-inner">
-                                <img class="img-fluid w-100 rounded-top"
-                                     th:src="*{urlImage}"
-                                     th:alt="*{titleBlog}">
-                                <div class="blog-icon">
-                                    <a th:href="*{urlVideo}" class="my-auto">
-                                        <i class="fas fa-link fa-2x text-white"></i></a>
-                                </div>
-                            </div>
-                            <div class="blog-info d-flex align-items-center border border-start-0 border-end-0">
-                                <small th:text="*{dateAdded}"
-                                       class="flex-fill text-center border-end py-2"><i
-                                        class="fa fa-calendar-alt text-primary me-2"></i>28 Jan 2050</small>
-                                <a href="#" class="btn-hover flex-fill text-center text-white border-end py-2"><i
-                                        class="fa fa-thumbs-up text-primary me-2"></i>6</a>
-                                <a href="#" class="btn-hover flex-fill text-center text-white py-2"><i
-                                        class="fa fa-comments text-primary me-2"></i>1</a>
-                            </div>
-                        </div>
-                        <div class="blog-content border border-top-0 rounded-bottom p-4">
-                            <p th:text="'Публикувано от : ' + *{authorName}"
-                               class="mb-3 text-end"></p>
-                            <h1 th:text="*{titleBlog}"
-                               th:href="*{urlVideo}"
-                               class="h4 text-center"></h1>
-                            <p th:text="*{description}"
-                               class="my-3 text-start"></p>
-                            <br>
-                            <div class="text-center">
-                                <a th:href="*{urlVideo}"
-                                   target="_blank"
-                                   class="btn btn-primary rounded-pill py-2 px-4">Виж Видео</a>
-                            </div>
-                            <form sec:authorize="hasRole('ADMIN')"
-                                  th:method="DELETE"
-                                  th:action="@{/reservoirs/delete/{id}(id = *{id})}"
-                                  class="deleteReservoir text-end"
-                                  onsubmit="return confirmDeletion()">
-                                <input type="submit" value="DELETE"
-                                       class="btn btn-danger rounded-pill py-2 px-4 ms-lg-2"/>
-                            </form>
-                        </div>
-                    </div>
+    <p class="rd-card rl-empty" th:if="${blogsDetails == null or blogsDetails.isEmpty()}">Все още няма публикации.</p>
+    <section class="rl-grid ep-blog-grid" aria-label="Публикации от блога">
+        <article class="rd-card rl-reservoir ep-blog-card" th:each="blog : ${blogsDetails}" th:object="${blog}">
+            <a class="rl-photo ep-blog-photo" th:href="*{urlVideo}" target="_blank" rel="noopener noreferrer">
+                <img th:src="*{urlImage}" th:alt="*{titleBlog}" loading="lazy">
+                <span class="ep-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+            </a>
+            <div class="rl-card-body">
+                <div class="ep-blog-meta">
+                    <span><i class="far fa-calendar" aria-hidden="true"></i> <time th:text="*{dateAdded}"></time></span>
+                    <span><i class="far fa-user" aria-hidden="true"></i> <span th:text="*{authorName}"></span></span>
                 </div>
+                <h2><a th:href="*{urlVideo}" target="_blank" rel="noopener noreferrer" th:text="*{titleBlog}"></a></h2>
+                <p class="ep-blog-description" th:text="*{description}"></p>
+                <a class="rl-button rl-details" th:href="*{urlVideo}" target="_blank" rel="noopener noreferrer">Виж видеото <i class="fas fa-play" aria-hidden="true"></i></a>
             </div>
-        </div>
-    </div>
-    <div>
+        </article>
+    </section>
+    <section class="ep-subscribe" aria-label="Добави своя язовир">
         <th:block th:replace="~{fragments/subscribe}"></th:block>
+    </section>
     </div>
 </main>
-<footer>
-    <th:block th:replace="~{fragments/footer}"></th:block>
-</footer>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
 <th:block th:replace="~{fragments/js}"></th:block>
-<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
-
+<a href="#" class="btn btn-primary btn-md-square back-to-top" aria-label="Нагоре"><i class="fa fa-arrow-up"></i></a>
 </body>
-
 </html>

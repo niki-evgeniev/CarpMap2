@@ -1,0 +1,45 @@
+.editorial-main { gap:22px; }
+.ep-contact-grid { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0,1.5fr); gap:16px; }
+.ep-contact-info { align-self:start; display:grid; gap:0; }
+.ep-contact-info > h2 { margin-bottom:13px; }
+.ep-contact-item { display:flex; align-items:flex-start; gap:12px; padding:20px 0; border-top:1px solid var(--rd-border); }
+.ep-contact-item h3 { font-size:1rem; color:var(--rd-ink); margin:0 0 7px; }
+.ep-contact-item p, .ep-contact-item a { display:block; margin:0 0 3px; overflow-wrap:anywhere; line-height:1.55; }
+.ep-icon { flex:0 0 44px; height:44px; display:grid; place-items:center; background:#e7f2fa; color:var(--rd-blue); border-radius:50%; font-size:1.08rem; }
+.ep-form { display:grid; gap:16px; margin-top:20px; }
+.ep-form-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.ep-field { display:grid; gap:6px; min-width:0; }
+.ep-field label { color:var(--rd-ink); font-size:.92rem; font-weight:600; }
+.ep-field input, .ep-field textarea { width:100%; min-width:0; border:1px solid var(--rd-border); border-radius:7px; padding:12px 13px; outline-offset:3px; color:var(--rd-ink); background:#f9fbfd; }
+.ep-field textarea { min-height:160px; resize:vertical; }
+.ep-field input:focus, .ep-field textarea:focus { outline:2px solid #8bb5ef; border-color:var(--rd-blue); }
+.ep-submit { justify-self:end; }
+.ep-map iframe { display:block; width:100%; height:380px; border:0; border-radius:8px; margin-top:14px; }
+.ep-about-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); padding:0; overflow:hidden; }
+.ep-about-photo { min-height:340px; position:relative; background:#dce7ed; }
+.ep-about-photo img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
+.ep-about-copy { padding:clamp(20px,3vw,34px); display:grid; gap:13px; }
+.ep-about-copy p { margin:0; color:var(--rd-muted); line-height:1.7; }
+.ep-inline-link { display:inline-flex; gap:8px; align-items:center; font-weight:600; }
+.ep-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.ep-feature { display:flex; gap:12px; align-items:center; }
+.ep-feature h2 { font-size:1.07rem; }
+.ep-feature p { margin:5px 0 0; color:var(--rd-muted); font-size:.87rem; }
+.ep-section { display:grid; gap:14px; min-width:0; }
+.ep-team { padding:0; overflow:hidden; display:flex; flex-direction:column; }
+.ep-team > img { width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 25%; }
+.ep-team-copy { padding:20px; display:grid; gap:8px; text-align:center; }
+.ep-team-copy p { margin:0; color:var(--rd-muted); }
+.ep-social { display:flex; gap:8px; justify-content:center; margin-top:5px; }
+.rd-main a.ep-social-link, .ep-social a { background:#e8f1fa; border-radius:50%; width:36px; height:36px; display:grid; place-items:center; }
+.ep-social a:hover { background:#d5e5f7; }
+.ep-subscribe { border-radius:12px; overflow:hidden; border:1px solid var(--rd-border); }
+.ep-subscribe .subscribe { min-height:280px; }
+.ep-subscribe .subscribe h2, .ep-subscribe .subscribe-title, .rd-main .ep-subscribe a { color:#fff !important; }
+.ep-subscribe .subscribe .btn { border-radius:7px !important; }
+.ep-blog-photo { position:relative; aspect-ratio:16/9; }
+.ep-play { display:grid; place-items:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:54px; height:54px; border-radius:50%; background:rgba(19,53,123,.88); color:#fff; font-size:1.05rem; }
+.ep-blog-meta { display:flex; flex-wrap:wrap; gap:8px 13px; color:var(--rd-muted); font-size:.81rem; }
+.ep-blog-description { color:var(--rd-muted); line-height:1.65; overflow-wrap:anywhere; margin:0; white-space:pre-line; }
+@media (max-width:850px) { .ep-contact-grid,.ep-about-hero { grid-template-columns:minmax(0,1fr); } .ep-about-photo { min-height:0; aspect-ratio:16/9; } .ep-feature-grid { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:600px) { .ep-form-row { grid-template-columns:minmax(0,1fr); gap:16px; } .ep-submit { width:100%; } .ep-map iframe { height:290px; } .ep-team > img { aspect-ratio:16/11; } }

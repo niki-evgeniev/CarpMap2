@@ -8,6 +8,7 @@ import nevg.carpmap2.Service.IpAddressService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,7 +27,7 @@ public class InfoReservoirController {
     }
 
     @GetMapping("/info")
-    public ModelAndView getInfo(@PageableDefault(size = 10, sort = "name") Pageable pageable,
+    public ModelAndView getInfo(@PageableDefault(size = 10, sort = "totalVolume", direction = Sort.Direction.DESC) Pageable pageable,
                                 HttpServletRequest request) {
         String requestURI = request.getRequestURI();
         ipAddressService.checkIpAddressAndAddToDB(request.getRemoteAddr());

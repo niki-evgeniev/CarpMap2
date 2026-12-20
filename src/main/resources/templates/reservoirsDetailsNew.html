@@ -253,9 +253,11 @@
         <section id="reservoir-map" class="rd-card rd-map">
             <h2><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Карта</h2>
             <div th:if="${details.iFrameMap != null and !details.iFrameMap.isEmpty()}">
-                <div id="reservoir-leaflet-map" class="rd-map-frame" role="region" aria-label="Интерактивна карта на язовира"
-                     th:attr="data-map-url=${details.iFrameMap},data-map-name=${details.name}">
-                    <p class="rd-map-status" role="status">Зареждане на картата…</p>
+                <div class="rd-map-frame" id="reservoir-google-frame">
+                    <iframe th:src="${details.iFrameMap}"
+                            th:title="'Карта на язовир ' + ${details.name}"
+                            loading="lazy" allowfullscreen
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
                 <a id="reservoir-google-map" class="rd-google-map-link" th:href="${details.iFrameMap}"
                    target="_blank" rel="noopener noreferrer">

@@ -73,8 +73,8 @@
 .rd-periods .diagram-period { display: inline-block; font-size: .9rem; border: 1px solid var(--rd-border); border-radius: 6px; padding: 7px 12px; color: var(--rd-navy); background: #f4f8fc; }
 .rd-periods .diagram-period[aria-current="true"] { background: var(--rd-navy); color: white; border-color: var(--rd-navy); }
 .rd-periods .diagram-period:hover { border-color: var(--rd-blue); }
-.rd-chart .chart-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; }
-.rd-chart .lc-svg { display: block; width: 100%; min-width: 650px; max-width: none; height: auto; margin: 0; }
+.rd-chart .chart-wrap { width: 100%; max-width: 100%; min-width: 0; overflow: hidden; }
+.rd-chart .lc-svg { display: block; width: 100%; min-width: 0; max-width: 100%; height: auto; margin: 0; }
 .rd-chart .lc-card { stroke: none; }
 .rd-chart .lc-grid { stroke: #d9e3ed; }
 .rd-chart .line-total { stroke: var(--rd-blue); }
@@ -93,29 +93,22 @@
 .rd-map-frame {
     position: relative;
     width: 100%;
-    height: 320px;
+    height: clamp(280px, 30vw, 430px);
     min-width: 0;
     margin-top: 14px;
     border-radius: 8px;
     overflow: hidden;
     background: #e2ebf0;
 }
-.rd-map-frame .rd-map-status {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    z-index: 1000;
-    pointer-events: none;
-    background: #e2ebf0;
-    padding: 18px;
-    margin: 0;
-    text-align: center;
-    color: var(--rd-muted);
-}
-.rd-map-frame .rd-map-surface {
+.rd-map-frame iframe {
+    display: block;
     width: 100%;
     height: 100%;
+    max-width: 100%;
+    border: 0;
+}
+@media (max-width: 850px) {
+    .rd-map-frame { height: clamp(250px, 65vw, 390px); }
 }
 .rd-google-map-link {
     display: inline-flex;
@@ -173,3 +166,16 @@
     .rd-page .rd-site-header .navbar-brand { min-width: 0; margin-right: 8px; }
     .rd-page .rd-site-header .navbar-title { font-size: clamp(1.25rem, 5vw, 2rem); }
 }
+
+.rd-chart .chart-wrap .lc-svg .val,
+.rd-chart .chart-wrap .lc-svg .xlabel { text-anchor: middle; }
+.rd-chart .lc-svg .chart-point { cursor: pointer; }
+.rd-chart .lc-svg .chart-point:focus { outline: none; }
+.rd-chart .lc-svg .chart-point:focus .pt { stroke: #17283e; stroke-width: 2; }
+.rd-chart .chart-point-details { margin: 0; padding: 8px 0 0; color: var(--rd-muted); font-size: .85rem; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+    .rd-chart { padding-inline: 8px; }
+    .rd-chart .legend { gap: 8px; justify-content: center; font-size: .81rem; }
+    .rd-chart .rd-periods .diagram-period { padding: 7px 9px; }
+}
+.rd-chart .chart-point-details:empty { display: none; }

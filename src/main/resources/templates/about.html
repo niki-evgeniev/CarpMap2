@@ -130,187 +130,76 @@
             ]
         }
     </script>
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/editorial.css}" rel="stylesheet">
 </head>
-<body>
-
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<div class="container-fluid bg-breadcrumb aboutUs">
-    <div class="container text-center py-5" style="max-width: 900px;">
-        <h1 class="text-white display-3 mb-4 aboutUsh1Tag">Кои сме ние ?</h1>
-    </div>
+<body class="rd-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
 </div>
-<main>
-    <div class="container-fluid about py-1">
-        <div class="container py-5">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-5">
-                    <div class="h-100" style=" border-color: transparent #13357B transparent #13357B;">
-                        <img src="/imagesApp/about us/vg3rri1sgcscizpy1wia.jpg"
-                             class="img-fluid w-100 h-100" alt="">
-                    </div>
-                </div>
-                <div class="col-lg-7"
-                     style="background: linear-gradient(rgba(255, 255, 255, .8), rgba(255, 255, 255, .8)), url(/images/about-img-1.png);">
-                    <div class="text-center">
-                        <h1 class="h4 section-about-title pe-3 text-center">Carpmap.bg – карта на язовири и риболовни
-                            водоеми в България</h1>
-                    </div>
-                    <br>
-                    <div class="text-center">
-                        <h2 class="h5 section-about-title pe-3"><b>За нас</b></h2>
-                    </div>
-                    <p class="mb-4">Carpoholics Team е създаден през 2015 година като хоби проект, вдъхновен от нашата
-                        страст към шаранджийския риболов и времето край водоемите в България.</p>
-                    <p class="mb-4">През годините сме практикували основно риболов на язовири, специализирайки в дънен
-                        риболов и търсене на трофейни шарани. Посетили сме над 20 риболовни водоема в страната, като
-                        натрупаният опит ни помогна да създадем платформа, която събира полезна информация за
-                        риболовците.</p>
-                    <p class="mb-4">Carpmap.bg е онлайн платформа за риболов в България, създадена с идеята да
-                        предоставя подробна информация за язовири, риболовни места и условия за риболов. Сайтът включва
-                        карта на водоемите, описания на язовири, полезни данни за риболовци и възможност за по-лесно
-                        планиране на риболовни излети.</p>
-                    <p class="mb-4">Нашата мисия е да направим Carpmap.bg най-полезния сайт за риболов на язовири в
-                        България, като постоянно добавяме нови водоеми, информация и функционалности.</p>
-                    <div class="row gy-2 gx-4 mb-4">
-                        <p class="mb-4 text-center"><b>Carpoholics team</b></p>
-                        <div class="col-sm-6">
-                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>
-                                Специализирани в шаранджийски риболов на язовири в България
-                            </p>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>
-                                Посетени над 20 риболовни водоема и натрупан реален опит
-                            </p>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>
-                                Създатели на Carpmap.bg – карта и информация за риболовци
-                            </p>
-                        </div>
-
-                        <div class="col-sm-6">
-                            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>
-                                Постоянно добавяме нови язовири и полезни данни за риболов
-                            </p>
-                        </div>
-                    </div>
-                    <!--                    <a class="btn btn-primary rounded-pill py-3 px-5 mt-2" href="">Read More</a>-->
-                </div>
-            </div>
+<main class="rl-cover-page">
+    <header class="rl-page-cover rl-cover-about">
+        <div class="rl-cover-content">
+            <nav class="rd-breadcrumb" aria-label="Навигация">
+            <a th:href="@{/}"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">Начало</span></a>
+            <span aria-hidden="true">/</span><span aria-current="page">За нас</span>
+        </nav>
+        <h1>За нас</h1>
+        <p class="rl-intro">Carpmap.bg – карта на язовири и риболовни водоеми в България</p>
         </div>
-    </div>
-    <div class="container-fluid guide py-1">
-        <div class="container py-2">
-            <div class="mx-auto text-center mb-5" style="max-width: 900px;">
-                <h5 class="section-title px-3">Carpoholics TEAM</h5>
-                <h1 class="mb-0">Това е нашият екип</h1>
-            </div>
-            <div class="row g-4 text-center">
-                <div class="col-md-6 col-lg-4">
-                    <div class="guide-item">
-                        <div class="guide-img">
-                            <div class="guide-img-efects">
-                                <img src="/images/271601007_4801069079915489_7255675177494747930_n.jpg"
-                                     class="img-fluid w-100 rounded-top" alt="Image">
-                            </div>
-                            <div class="guide-icon rounded-pill p-2">
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href="https://www.facebook.com/profile.php?id=100000373345865"><i
-                                        class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href=""><i
-                                        class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href=""><i
-                                        class="fab fa-instagram"></i></a>
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href=""><i
-                                        class="fab fa-linkedin-in"></i></a>
-                            </div>
-                        </div>
-                        <div class="guide-title text-center rounded-bottom p-4">
-                            <div class="guide-title-inner">
-                                <h4 class="mt-3">Anton Ivanov</h4>
-                                <p class="mb-0">Co-Founder</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="guide-item">
-                        <div class="guide-img">
-                            <div class="guide-img-efects">
-                                <img src="/images/277348542_5331251560231792_5412271903652794342_n.jpg"
-                                     class="img-fluid w-100 rounded-top" alt="Image">
-                            </div>
-                            <div class="guide-icon rounded-pill p-2">
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href="https://www.facebook.com/Psyhopath/"><i
-                                        class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href=""><i
-                                        class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href="https://www.instagram.com/maddeniggaz/"><i
-                                        class="fab fa-instagram"></i></a>
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href=""><i
-                                        class="fab fa-linkedin-in"></i></a>
-                            </div>
-                        </div>
-                        <div class="guide-title text-center rounded-bottom p-4">
-                            <div class="guide-title-inner">
-                                <h4 class="mt-3">Nikolay Ivanov</h4>
-                                <p class="mb-0">Founder & Developer of Carpmap.bg</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="guide-item">
-                        <div class="guide-img">
-                            <div class="guide-img-efects">
-                                <img src="/images/hriss.jpg"
-                                     class="img-fluid w-100 rounded-top" alt="Image">
-                            </div>
-                            <div class="guide-icon rounded-pill p-2">
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href="https://www.facebook.com/profile.php?id=100003272222702"><i
-                                        class="fab fa-facebook-f"></i></a>
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href=""><i
-                                        class="fab fa-twitter"></i></a>
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href=""><i
-                                        class="fab fa-instagram"></i></a>
-                                <a class="btn btn-square btn-primary rounded-circle mx-1"
-                                   href=""><i
-                                        class="fab fa-linkedin-in"></i></a>
-                            </div>
-                        </div>
-                        <div class="guide-title text-center rounded-bottom p-4">
-                            <div class="guide-title-inner">
-                                <h4 class="mt-3">Hristina Hristova</h4>
-                                <p class="mb-0">Content Manager</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    </header>
+    <div class="rd-main rl-main editorial-main">
+
+    <section class="rd-card ep-about-hero">
+        <div class="ep-about-photo">
+            <img src="/imagesApp/about%20us/vg3rri1sgcscizpy1wia.jpg" alt="Carpoholics Team край водоема">
         </div>
+        <div class="ep-about-copy">
+            <h2>Carpoholics Team</h2>
+            <p>Carpoholics Team е създаден през 2015 година като хоби проект, вдъхновен от нашата страст към шаранджийския риболов и времето край водоемите в България.</p>
+            <p>През годините сме практикували основно риболов на язовири, специализирайки в дънен риболов и търсене на трофейни шарани. Посетили сме над 20 риболовни водоема в страната, като натрупаният опит ни помогна да създадем платформа, която събира полезна информация за риболовците.</p>
+            <p>Carpmap.bg е онлайн платформа за риболов в България, създадена с идеята да предоставя подробна информация за язовири, риболовни места и условия за риболов. Сайтът включва карта на водоемите, описания на язовири, полезни данни за риболовци и възможност за по-лесно планиране на риболовни излети.</p>
+            <p>Нашата мисия е да направим Carpmap.bg най-полезния сайт за риболов на язовири в България, като постоянно добавяме нови водоеми, информация и функционалности.</p>
+            <a class="ep-inline-link" th:href="@{/reservoirs/reservoirsByType/reservoirs}">Разгледайте язовирите <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+    <div class="ep-feature-grid">
+        <article class="rd-card ep-feature"><span class="ep-icon"><i class="fas fa-calendar-alt" aria-hidden="true"></i></span><div><h2>От 2015 г.</h2><p>Опит в шаранджийски риболов</p></div></article>
+        <article class="rd-card ep-feature"><span class="ep-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span><div><h2>Над 20 водоема</h2><p>Посетени места за риболов</p></div></article>
+        <article class="rd-card ep-feature"><span class="ep-icon"><i class="fas fa-water" aria-hidden="true"></i></span><div><h2>Carpmap.bg</h2><p>Нови водоеми и актуална информация</p></div></article>
     </div>
-    <div>
+    <section class="ep-section" aria-labelledby="team-heading">
+        <div class="rd-card-heading"><h2 id="team-heading">Нашият екип</h2><span class="rd-muted">Carpoholics Team</span></div>
+        <div class="rl-grid">
+            <article class="rd-card ep-team">
+                <img src="/images/271601007_4801069079915489_7255675177494747930_n.jpg" alt="Anton Ivanov" loading="lazy">
+                <div class="ep-team-copy"><h2>Anton Ivanov</h2><p>Co-Founder</p>
+                    <div class="ep-social"><a href="https://www.facebook.com/profile.php?id=100000373345865" aria-label="Anton Ivanov във Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></div>
+                </div>
+            </article>
+            <article class="rd-card ep-team">
+                <img src="/images/277348542_5331251560231792_5412271903652794342_n.jpg" alt="Nikolay Ivanov" loading="lazy">
+                <div class="ep-team-copy"><h2>Nikolay Ivanov</h2><p>Founder &amp; Developer of Carpmap.bg</p>
+                    <div class="ep-social"><a href="https://www.facebook.com/Psyhopath/" aria-label="Nikolay Ivanov във Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a><a href="https://www.instagram.com/maddeniggaz/" aria-label="Nikolay Ivanov в Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></div>
+                </div>
+            </article>
+            <article class="rd-card ep-team">
+                <img src="/images/hriss.jpg" alt="Hristina Hristova" loading="lazy">
+                <div class="ep-team-copy"><h2>Hristina Hristova</h2><p>Content Manager</p>
+                    <div class="ep-social"><a href="https://www.facebook.com/profile.php?id=100003272222702" aria-label="Hristina Hristova във Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></div>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section class="ep-subscribe" aria-label="Добави своя язовир">
         <th:block th:replace="~{fragments/subscribe}"></th:block>
+    </section>
     </div>
 </main>
-<footer>
-    <th:block th:replace="~{fragments/footer}"></th:block>
-</footer>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
 <th:block th:replace="~{fragments/js}"></th:block>
-<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+<a href="#" class="btn btn-primary btn-md-square back-to-top" aria-label="Нагоре"><i class="fa fa-arrow-up"></i></a>
 </body>
 </html>

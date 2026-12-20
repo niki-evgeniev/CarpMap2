@@ -102,127 +102,54 @@
             ]
         }
     </script>
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/fish.css}" rel="stylesheet">
 </head>
-<body>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<header class="cd__intro">
-    <h1 class="text-center"
-        th:text="*{fishDetailsDTO.name}"></h1>
-    <h6 th:text="*{fishDetailsDTO.latinName}"
-        class="text-center">Град</h6>
-    <br>
-    <div class="cd__action text-center">
-        <a th:href="@{/fish-list-type/fishing-type}"
-           title="Back to download and tutorial page"
-           class="btn-hover-bg btn btn-primary rounded-pill text-white  py-2 px-5">BACK</a>
-    </div>
-</header>
-<main class="cd__main">
-    <div class="container my-5">
-        <div class="row" th:object="${fishDetailsDTO}">
-            <div class="col-md-7">
-                <div class="main-img">
-                    <img class="img-fluid img-detail"
-                         th:src="*{imageUrl}"
-                         data-toggle="modal"
-                         data-target="#exampleModal"
-                         th:alt="'Риба ' + *{name}">
-                    <div class="modal fade"
-                         id="exampleModal"
-                         tabindex="-1"
-                         role="dialog"
-                         aria-labelledby="exampleModalLabel"
-                         aria-hidden="true">
-                        <div class="modal-dialog"
-                             role="document">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h3 class="modal-title w-100 text-center"
-                                        id="exampleModalLabel"
-                                        th:text="*{name}">
-                                    </h3>
-                                </div>
-                                <!--Modal body with image-->
-                                <div class="modal-body">
-                                    <img th:src="*{imageUrl}"
-                                         th:alt="'Риба ' + *{name}"/>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn"
-                                            data-dismiss="modal">
-                                        Close
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-5">
-                <div class="main-description px-2">
-                    <div class="product-title text-bold my-3 text-start"
-                         th:text="'Наименование на риба : ' + *{name}">
-                    </div>
-                    <div class="product-title text-bold my-3 text-start"
-                         th:text="'Латинско име : ' + *{latinName}">
-                    </div>
-                    <div class="product-title text-bold my-3 text-start"
-                         th:text="'Добавен на : ' + *{addedOnDate.toLocalDate()}">
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="container my-5" th:object="${fishDetailsDTO}">
-        <div class="row">
-            <div class="product-details my-4 col-md-12">
-                <p class="details-title text-color mb-1" th:text="'Информация за ' + *{name}"></p>
-                <p class="description" th:text="*{description}"></p>
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-12 text-center"
-         sec:authorize="hasRole('ADMIN') or hasRole('MODERATOR')">
-        <form sec:authorize="hasRole('ADMIN')"
-              th:method="DELETE"
-              th:action="@{/fish-list-type/delete/{urlName}(urlName = ${fishDetailsDTO.urlName})}"
-              class="deleteReservoir text-end px-5 py-4"
-              onsubmit="return confirmDeletion()">
-            <input type="submit" value="DELETE" class="btn btn-danger rounded-pill py-2 px-4 ms-lg-2"/>
-        </form>
-    </div>
-    <div class="container">
-        <th:block th:replace="~{fragments/advertisement}"></th:block>
-    </div>
-</main>
-<footer>
-    <th:block th:replace="~{fragments/footer}"></th:block>
-</footer>
-<div>
-    <th:block th:replace="~{fragments/js}"></th:block>
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-            integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-            crossorigin="anonymous">
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
-            integrity=
-                    "sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
-            crossorigin="anonymous">
-    </script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
-            integrity=
-                    "sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
-            crossorigin="anonymous">
-    </script>
-    <script>
-        function confirmDeletion() {
-            return confirm("Are you sure you want to delete this item?");
-        }
-    </script>
+<body class="rd-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
 </div>
-<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i
-        class="fa fa-arrow-up"></i></a>
+<main class="rd-main rl-main fish-main">
+    <header class="rd-heading">
+        <nav class="rd-breadcrumb" aria-label="Навигация">
+            <a th:href="@{/}"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">Начало</span></a>
+            <span aria-hidden="true">/</span>
+            <a th:href="@{/fish-list-type/fishing-type}">Видове риби</a>
+            <span aria-hidden="true">/</span><span aria-current="page" th:text="${fishDetailsDTO.name}"></span>
+        </nav>
+        <h1 th:text="${fishDetailsDTO.name}"></h1>
+        <p class="fish-latin fish-latin-heading" th:if="${fishDetailsDTO.latinName != null}" th:text="${fishDetailsDTO.latinName}"></p>
+    </header>
+    <div class="rd-hero fish-hero" th:object="${fishDetailsDTO}">
+        <a class="rd-hero-photo fish-hero-photo" th:href="*{imageUrl}" data-lightbox="fish-main" th:attr="aria-label='Увеличи снимката на ' + *{name}">
+            <img th:src="*{imageUrl}" th:alt="'Риба ' + *{name}" fetchpriority="high">
+            <span class="rd-photo-zoom"><i class="fas fa-search-plus" aria-hidden="true"></i></span>
+        </a>
+        <section class="rd-card fish-facts">
+            <h2><i class="fas fa-fish" aria-hidden="true"></i> Информация за вида</h2>
+            <dl class="fish-facts-list">
+                <div><dt>Наименование</dt><dd th:text="*{name}"></dd></div>
+                <div th:if="*{latinName != null}"><dt>Латинско име</dt><dd class="fish-latin" th:text="*{latinName}"></dd></div>
+                <div th:if="*{addedOnDate != null}"><dt>Добавен на</dt><dd><time th:text="*{#temporals.format(addedOnDate, 'dd.MM.yyyy')}"></time></dd></div>
+            </dl>
+            <a class="rl-button rl-details" th:href="@{/fish-list-type/fishing-type}"><i class="fas fa-arrow-left" aria-hidden="true"></i> Всички видове риби</a>
+        </section>
+    </div>
+    <section class="rd-card" th:object="${fishDetailsDTO}">
+        <h2><i class="fas fa-info-circle" aria-hidden="true"></i> <span th:text="'Информация за ' + *{name}"></span></h2>
+        <div class="rd-description-text" th:text="*{description}"></div>
+    </section>
+    <div class="rd-ad"><th:block th:replace="~{fragments/advertisement}"></th:block></div>
+    <form sec:authorize="hasRole('ADMIN')" class="rd-card fish-admin" th:method="DELETE"
+          th:action="@{/fish-list-type/delete/{urlName}(urlName=${fishDetailsDTO.urlName})}"
+          onsubmit="return confirm('Сигурни ли сте, че искате да изтриете тази риба?')">
+        <button type="submit" class="btn btn-danger"><i class="fas fa-trash" aria-hidden="true"></i> Изтрий</button>
+    </form>
+</main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
+<th:block th:replace="~{fragments/js}"></th:block>
+<a href="#" class="btn btn-primary btn-md-square back-to-top" aria-label="Нагоре"><i class="fa fa-arrow-up"></i></a>
 </body>
 </html>
