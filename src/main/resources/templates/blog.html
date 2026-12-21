@@ -5,27 +5,27 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Блог - Carpmap.bg</title>
+    <title th:if="${pageSeo == null}">Блог - Carpmap.bg</title>
     <meta name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://carpmap.bg/blog"/>
-    <meta name="keywords" content="website">
-    <meta name="title" content="Нашия Блог">
-    <meta name="description" content="Нашия Блог. Тук ще намерите нашите излети на язовири от Carpoholics">
+    <meta th:if="${pageSeo == null}" name="keywords" content="website">
+    <meta th:if="${pageSeo == null}" name="title" content="Нашия Блог">
+    <meta th:if="${pageSeo == null}" name="description" content="Нашия Блог. Тук ще намерите нашите излети на язовири от Carpoholics">
     <meta name="author" content="Nikolay">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Нашия Блог">
-    <meta property="og:description" content="Нашия Блог. Тук ще намерите нашите излети на язовири от Carpoholics">
-    <meta property="og:url" content="https://carpmap.bg/blog">
+    <meta th:if="${pageSeo == null}" property="og:title" content="Нашия Блог">
+    <meta th:if="${pageSeo == null}" property="og:description" content="Нашия Блог. Тук ще намерите нашите излети на язовири от Carpoholics">
+    <meta th:if="${pageSeo == null}" property="og:url" content="https://carpmap.bg/blog">
     <meta property="og:type" content="website">
-    <meta property="og:image"
+    <meta th:if="${pageSeo == null}" property="og:image"
           content="https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg">
     <th:block th:replace="~{fragments/facebook}"></th:block>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Нашия Блог">
-    <meta name="twitter:description" content="Нашия Блог. Тук ще намерите нашите излети на язовири от Carpoholics">
-    <meta name="twitter:url" content="https://carpmap.bg/blog">
-    <meta name="twitter:image"
+    <meta th:if="${pageSeo == null}" name="twitter:title" content="Нашия Блог">
+    <meta th:if="${pageSeo == null}" name="twitter:description" content="Нашия Блог. Тук ще намерите нашите излети на язовири от Carpoholics">
+    <meta th:if="${pageSeo == null}" name="twitter:url" content="https://carpmap.bg/blog">
+    <meta th:if="${pageSeo == null}" name="twitter:image"
           content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="bg_BG">
@@ -77,8 +77,8 @@
                     "@type": "CollectionPage",
                     "@id": "https://carpmap.bg/blog#webpage",
                     "url": "https://carpmap.bg/blog",
-                    "name": "Блог - CarpMap.bg",
-                    "description": "Риболовни излети на Carpoholics Team с информация за монтажи, места, стръв и улов.",
+                    "name": /*[[${pageSeo != null ? pageSeo.title() : 'Блог - CarpMap.bg'}]]*/ "Блог - CarpMap.bg",
+                    "description": /*[[${pageSeo != null ? pageSeo.description() : 'Риболовни излети на Carpoholics Team с информация за монтажи, места, стръв и улов.'}]]*/ "Риболовни излети на Carpoholics Team с информация за монтажи, места, стръв и улов.",
                     "inLanguage": "bg-BG",
                     "isPartOf": {
                         "@id": "https://carpmap.bg/#website"
@@ -96,8 +96,8 @@
                 {
                     "@type": "ImageObject",
                     "@id": "https://carpmap.bg/blog#primaryimage",
-                    "url": "https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg",
-                    "contentUrl": "https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg",
+                    "url": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg'}]]*/ "https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg",
+                    "contentUrl": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg'}]]*/ "https://carpmap.bg/images/seo/apflstxyrmvayqmm3d4d.jpg",
                     "caption": "Риболовният блог на Carpoholics Team"
                 },
                 {
@@ -142,6 +142,7 @@
     <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
     <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
     <link th:href="@{/css/editorial.css}" rel="stylesheet">
+<th:block th:replace="~{fragments/page-seo}"></th:block>
 </head>
 <body class="rd-page">
 <div class="rd-site-header">

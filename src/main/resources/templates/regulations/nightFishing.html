@@ -1,34 +1,34 @@
 <!DOCTYPE html>
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Нощен риболов 2026 в България – разрешени водоеми | CarpMap.bg</title>
+    <title th:if="${pageSeo == null}">Нощен риболов 2026 в България – разрешени водоеми | CarpMap.bg</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="https://carpmap.bg/fishing/noshten-ribolov-2026/">
     <meta charset="UTF-8">
-    <meta name="keywords"
+    <meta th:if="${pageSeo == null}" name="keywords"
           content="нощен риболов 2026, разрешен нощен риболов, водоеми за нощен риболов, нощен риболов България, ИАРА нощен риболов 2026">
-    <meta name="description"
+    <meta th:if="${pageSeo == null}" name="description"
           content="Нощен риболов през 2026 г. в България – периоди, разрешени часове и списък на водоемите по области, в които е разрешен любителският риболов през нощта.">
     <meta name="author" content="Nikolay">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Нощен риболов 2026 в България – разрешени водоеми | CarpMap.bg">
-    <meta property="og:description"
+    <meta th:if="${pageSeo == null}" property="og:title" content="Нощен риболов 2026 в България – разрешени водоеми | CarpMap.bg">
+    <meta th:if="${pageSeo == null}" property="og:description"
           content="Виж периодите, часовете и водоемите по области, в които е разрешен любителският риболов през нощта през 2026 г.">
-    <meta property="og:url" content="https://carpmap.bg/fishing/noshten-ribolov-2026/">
+    <meta th:if="${pageSeo == null}" property="og:url" content="https://carpmap.bg/fishing/noshten-ribolov-2026/">
     <meta property="og:type" content="article">
-    <meta property="og:image" content="https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg">
+    <meta th:if="${pageSeo == null}" property="og:image" content="https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg">
     <meta property="og:site_name" content="CarpMap.bg">
     <meta property="og:locale" content="bg_BG">
     <th:block th:replace="~{fragments/facebook}"></th:block>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Нощен риболов 2026 в България – разрешени водоеми | CarpMap.bg">
-    <meta name="twitter:description"
+    <meta th:if="${pageSeo == null}" name="twitter:title" content="Нощен риболов 2026 в България – разрешени водоеми | CarpMap.bg">
+    <meta th:if="${pageSeo == null}" name="twitter:description"
           content="Периоди, разрешени часове и водоеми за нощен любителски риболов в България през 2026 г.">
-    <meta name="twitter:url" content="https://carpmap.bg/fishing/noshten-ribolov-2026/">
-    <meta name="twitter:image" content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
+    <meta th:if="${pageSeo == null}" name="twitter:url" content="https://carpmap.bg/fishing/noshten-ribolov-2026/">
+    <meta th:if="${pageSeo == null}" name="twitter:image" content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
     <th:block th:replace="~{fragments/head}"></th:block>
     <th:block th:replace="~{fragments/analytics}"></th:block>
-    <script type="application/ld+json">
+    <script type="application/ld+json" th:inline="javascript">
         {
             "@context": "https://schema.org",
             "@graph": [
@@ -59,8 +59,8 @@
                     "@type": "WebPage",
                     "@id": "https://carpmap.bg/fishing/noshten-ribolov-2026/#webpage",
                     "url": "https://carpmap.bg/fishing/noshten-ribolov-2026/",
-                    "name": "Нощен риболов 2026 в България – разрешени водоеми | CarpMap.bg",
-                    "description": "Нощен риболов през 2026 г. в България – периоди, разрешени часове и списък на водоемите по области, в които е разрешен любителският риболов през нощта.",
+                    "name": /*[[${pageSeo != null ? pageSeo.title() : 'Нощен риболов 2026 в България – разрешени водоеми | CarpMap.bg'}]]*/ "Нощен риболов 2026 в България – разрешени водоеми | CarpMap.bg",
+                    "description": /*[[${pageSeo != null ? pageSeo.description() : 'Нощен риболов през 2026 г. в България – периоди, разрешени часове и списък на водоемите по области, в които е разрешен любителският риболов през нощта.'}]]*/ "Нощен риболов през 2026 г. в България – периоди, разрешени часове и списък на водоемите по области, в които е разрешен любителският риболов през нощта.",
                     "inLanguage": "bg-BG",
                     "isPartOf": {
                         "@id": "https://carpmap.bg/#website"
@@ -78,8 +78,8 @@
                 {
                     "@type": "ImageObject",
                     "@id": "https://carpmap.bg/fishing/noshten-ribolov-2026/#primaryimage",
-                    "url": "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
-                    "contentUrl": "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
+                    "url": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg'}]]*/ "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
+                    "contentUrl": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg'}]]*/ "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
                     "caption": "Нощен риболов в България"
                 },
                 {
@@ -120,6 +120,7 @@
         }
     </script>
 
+<th:block th:replace="~{fragments/page-seo}"></th:block>
 </head>
 
 <body>

@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS carpmap2_reservoir_seo (
+    entity_id BIGINT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description VARCHAR(500) NOT NULL,
+    keywords VARCHAR(1000) NOT NULL,
+    image_url VARCHAR(2048) NOT NULL,
+    manually_edited BOOLEAN NOT NULL DEFAULT FALSE,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (entity_id) REFERENCES reservoirs(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS carpmap2_fish_seo (
+    entity_id BIGINT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description VARCHAR(500) NOT NULL,
+    keywords VARCHAR(1000) NOT NULL,
+    image_url VARCHAR(2048) NOT NULL,
+    manually_edited BOOLEAN NOT NULL DEFAULT FALSE,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (entity_id) REFERENCES fish_list(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS carpmap2_page_seo (
+    slug VARCHAR(100) PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description VARCHAR(500) NOT NULL,
+    keywords VARCHAR(1000) NOT NULL,
+    image_url VARCHAR(2048) NOT NULL,
+    manually_edited BOOLEAN NOT NULL DEFAULT FALSE,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

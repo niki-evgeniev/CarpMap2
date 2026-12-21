@@ -30,6 +30,7 @@
                             <a th:href="@{/admin/ip/all}" class="dropdown-item">Info IP</a>
                             <a th:href="@{/admin/server-info}" class="dropdown-item">Server info</a>
                             <a th:href="@{/admin/settings/message}" class="dropdown-item">Съобщение</a>
+                            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/settings/seo}" class="dropdown-item">SEO</a>
                             <a th:href="@{/admin/settings/links}" class="dropdown-item">Линкове</a>
                         </div>
                     </div>
@@ -44,10 +45,10 @@
 <aside th:if="${notice != null and notice.visible()}"
        xmlns:th="http://www.thymeleaf.org" class="cm-site-notice" role="note" aria-label="Съобщение от CarpMap.bg">
     <div class="cm-site-notice-inner">
-        <i class="fas fa-info-circle cm-site-notice-icon" aria-hidden="true"></i>
+        
         <div class="cm-site-notice-copy">
-            <strong th:if="${!notice.title().isBlank()}" th:text="${notice.title()}"></strong>
-            <p th:if="${!notice.explanation().isBlank()}"><th:block th:each="part : ${notice.parts()}"><a th:if="${part.href() != null}" th:href="${part.href()}" th:text="${part.text()}"></a><span th:if="${part.href() == null}" th:text="${part.text()}"></span></th:block></p>
+            <strong th:if="${!notice.title().isBlank()}"><i class="fas fa-info-circle cm-site-notice-icon" aria-hidden="true"></i><span th:text="${notice.title()}"></span></strong>
+            <p th:if="${!notice.explanation().isBlank()}"><i th:if="${notice.title().isBlank()}" class="fas fa-info-circle cm-site-notice-icon" aria-hidden="true"></i><th:block th:each="part : ${notice.parts()}"><a th:if="${part.href() != null}" th:href="${part.href()}" th:text="${part.text()}"></a><span th:if="${part.href() == null}" th:text="${part.text()}"></span></th:block></p>
         </div>
     </div>
 </aside>

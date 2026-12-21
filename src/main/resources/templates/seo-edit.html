@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="bg" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>SEO | CarpMap.bg</title>
+<th:block th:replace="~{fragments/head}"></th:block>
+<link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet"><link th:href="@{/css/reservoir-list.css}" rel="stylesheet"><link th:href="@{/css/admin-pages.css}" rel="stylesheet"><link th:href="@{/css/seo-admin.css}" rel="stylesheet">
+</head><body class="rd-page cm-admin-page"><div class="rd-site-header"><th:block th:replace="~{fragments/topbar}"></th:block><th:block th:replace="~{fragments/navbar}"></th:block></div>
+<main class="admin-page-background"><div class="rd-main rl-main admin-page-main"><header class="admin-heading"><h1><i class="fas fa-search" aria-hidden="true"></i> SEO настройки</h1><p class="rl-intro" th:text="${entityName}"></p></header>
+<div class="admin-form">
+    <div class="alert alert-success" th:if="${seoSaved}">SEO настройките са запазени.</div><div class="alert alert-danger" th:if="${seoError}" th:text="${seoError}"></div>
+    <form method="post" th:action="@{/admin/settings/seo/{kind}/{slug}(kind=${kind},slug=${slug})}" class="rd-card seo-form">
+        <label for="title" class="form-label fw-bold">SEO заглавие</label><input id="title" name="title" class="form-control" maxlength="255" required th:value="${seo.title()}"><small class="rd-muted seo-count" data-count="title" data-target="60"></small>
+        <label for="description" class="form-label fw-bold mt-3">Meta description</label><textarea id="description" name="description" class="form-control" rows="4" maxlength="500" required th:text="${seo.description()}"></textarea><small class="rd-muted seo-count" data-count="description" data-target="160"></small>
+        <label for="keywords" class="form-label fw-bold mt-3">Ключови думи</label><input id="keywords" name="keywords" class="form-control" maxlength="1000" th:value="${seo.keywords()}"><small class="rd-muted">Google не използва meta keywords за класиране.</small>
+        <label for="imageUrl" class="form-label fw-bold mt-3">URL на изображение за споделяне</label><input id="imageUrl" name="imageUrl" type="url" class="form-control" maxlength="2048" th:value="${seo.imageUrl()}">
+        <div class="seo-preview mt-4"><h2>Преглед в Google</h2><small th:text="'https://carpmap.bg' + ${publicPath}"></small><strong id="googleTitle"></strong><p id="googleDescription"></p></div>
+        <div class="seo-preview mt-3"><h2>Преглед при споделяне</h2><img id="socialImage" alt="Изображение за споделяне" hidden><small>CARPMAP.BG</small><strong id="socialTitle"></strong><p id="socialDescription"></p></div>
+        <div class="d-flex flex-wrap gap-2 mt-4"><button class="rl-button" type="submit" name="action" value="save">Запази</button><button class="btn btn-outline-primary" type="submit" name="action" value="reset" formnovalidate onclick="return confirm('Възстановяване на автоматичните стойности?')">Възстанови автоматичното SEO</button><a class="btn btn-outline-primary" th:href="${publicPath}">Към страницата</a><a class="btn btn-outline-primary" th:href="@{/admin/settings/seo}">Всички SEO настройки</a></div>
+    </form>
+</div><script th:src="@{/js/seo-admin.js}" defer></script></div></main><footer><th:block th:replace="~{fragments/footer}"></th:block></footer><th:block th:replace="~{fragments/js}"></th:block></body></html>

@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <th:block th:replace="~{fragments/head}"></th:block>
-    <title>Карта на сайта - Carpmap.bg</title>
-    <meta name="description" content="Карта на сайта Carpmap.bg - основни страници, водоеми, риби, риболов, информация и правни страници.">
+    <title th:if="${pageSeo == null}">Карта на сайта - Carpmap.bg</title>
+    <meta th:if="${pageSeo == null}" name="description" content="Карта на сайта Carpmap.bg - основни страници, водоеми, риби, риболов, информация и правни страници.">
     <style>
         .policy-wrapper {
             text-align: left;
@@ -45,6 +45,12 @@
             font-weight: 600;
         }
     </style>
+<th:block th:replace="~{fragments/page-seo}"></th:block>
+<link th:if="${pageSeo != null}" rel="canonical" th:href="${seoCanonical}">
+<meta th:if="${pageSeo != null}" property="og:type" content="website"><meta th:if="${pageSeo != null}" name="twitter:card" content="summary_large_image">
+<script th:if="${pageSeo != null}" type="application/ld+json" th:inline="javascript">
+    {"@context":"https://schema.org","@type":"WebPage","@id":/*[[${seoCanonical + '#webpage'}]]*/ "", "url":/*[[${seoCanonical}]]*/ "", "name":/*[[${pageSeo.title()}]]*/ "", "description":/*[[${pageSeo.description()}]]*/ "", "image":/*[[${pageSeo.imageUrl()}]]*/ "", "inLanguage":"bg-BG"}
+</script>
 </head>
 <body>
 <th:block th:replace="~{fragments/topbar}"></th:block>

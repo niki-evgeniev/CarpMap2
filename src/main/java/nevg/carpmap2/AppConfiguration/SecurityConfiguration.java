@@ -173,6 +173,8 @@ public class SecurityConfiguration {
 
                 // Admin - profiles
                 .requestMatchers(
+                        "/admin/settings/seo",
+                        "/admin/settings/seo/**",
                         "/profile/profiles"
                 ).hasAnyRole(RoleType.ADMIN.name())
 

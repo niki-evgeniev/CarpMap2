@@ -4,33 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Контакти - Carpmap.bg</title>
+    <title th:if="${pageSeo == null}">Контакти - Carpmap.bg</title>
     <meta name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://carpmap.bg/contact"/>
-    <meta name="keywords" content="website">
-    <meta name="title" content="Контакти">
-    <meta name="description" content="Контакти с нашия екип">
+    <meta th:if="${pageSeo == null}" name="keywords" content="website">
+    <meta th:if="${pageSeo == null}" name="title" content="Контакти">
+    <meta th:if="${pageSeo == null}" name="description" content="Контакти с нашия екип">
     <meta name="author" content="Nikolay">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Контакти">
-    <meta property="og:description" content="Контакти с нашия екип">
-    <meta property="og:url" content="https://carpmap.bg/contact">
+    <meta th:if="${pageSeo == null}" property="og:title" content="Контакти">
+    <meta th:if="${pageSeo == null}" property="og:description" content="Контакти с нашия екип">
+    <meta th:if="${pageSeo == null}" property="og:url" content="https://carpmap.bg/contact">
     <meta property="og:type" content="website">
-    <meta property="og:image"
+    <meta th:if="${pageSeo == null}" property="og:image"
           content="https://carpmap.bg/images/seo/iuwtmtr9h1zxdvulcd8o.jpg">
     <th:block th:replace="~{fragments/facebook}"></th:block>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Контакти">
-    <meta name="twitter:description" content="Контакти с нашия екип">
-    <meta name="twitter:url" content="https://carpmap.bg/contact">
-    <meta name="twitter:image"
+    <meta th:if="${pageSeo == null}" name="twitter:title" content="Контакти">
+    <meta th:if="${pageSeo == null}" name="twitter:description" content="Контакти с нашия екип">
+    <meta th:if="${pageSeo == null}" name="twitter:url" content="https://carpmap.bg/contact">
+    <meta th:if="${pageSeo == null}" name="twitter:image"
           content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="bg_BG">
     <th:block th:replace="~{fragments/head}"></th:block>
     <th:block th:replace="~{fragments/analytics}"></th:block>
-    <script type="application/ld+json">
+    <script type="application/ld+json" th:inline="javascript">
         {
             "@context": "https://schema.org",
             "@graph": [
@@ -38,8 +38,8 @@
                     "@type": "ContactPage",
                     "@id": "https://carpmap.bg/contact#webpage",
                     "url": "https://carpmap.bg/contact",
-                    "name": "Контакти - CarpMap.bg",
-                    "description": "Контакти с екипа на CarpMap.bg.",
+                    "name": /*[[${pageSeo != null ? pageSeo.title() : 'Контакти - CarpMap.bg'}]]*/ "Контакти - CarpMap.bg",
+                    "description": /*[[${pageSeo != null ? pageSeo.description() : 'Контакти с екипа на CarpMap.bg.'}]]*/ "Контакти с екипа на CarpMap.bg.",
                     "inLanguage": "bg-BG",
                     "isPartOf": { "@id": "https://carpmap.bg/#website" },
                     "about": { "@id": "https://carpmap.bg/#organization" },
@@ -72,8 +72,8 @@
                 {
                     "@type": "ImageObject",
                     "@id": "https://carpmap.bg/contact#primaryimage",
-                    "url": "https://carpmap.bg/images/seo/iuwtmtr9h1zxdvulcd8o.jpg",
-                    "contentUrl": "https://carpmap.bg/images/seo/iuwtmtr9h1zxdvulcd8o.jpg",
+                    "url": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/iuwtmtr9h1zxdvulcd8o.jpg'}]]*/ "https://carpmap.bg/images/seo/iuwtmtr9h1zxdvulcd8o.jpg",
+                    "contentUrl": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/iuwtmtr9h1zxdvulcd8o.jpg'}]]*/ "https://carpmap.bg/images/seo/iuwtmtr9h1zxdvulcd8o.jpg",
                     "caption": "Контакти с CarpMap.bg"
                 },
                 {
@@ -99,6 +99,7 @@
     <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
     <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
     <link th:href="@{/css/editorial.css}" rel="stylesheet">
+<th:block th:replace="~{fragments/page-seo}"></th:block>
 </head>
 <body class="rd-page">
 <div class="rd-site-header">

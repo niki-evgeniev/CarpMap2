@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Обяви - Carpmap.bg</title>
-    <meta name="keywords" content="website">
+    <title th:if="${pageSeo == null}">Обяви - Carpmap.bg</title>
+    <meta th:if="${pageSeo == null}" name="keywords" content="website">
     <th:block th:replace="~{fragments/head}"></th:block>
     <style>
         .responsive-text {
@@ -12,6 +12,12 @@
             overflow-wrap: break-word;
         }
     </style>
+<th:block th:replace="~{fragments/page-seo}"></th:block>
+<link th:if="${pageSeo != null}" rel="canonical" th:href="${seoCanonical}">
+<meta th:if="${pageSeo != null}" property="og:type" content="website"><meta th:if="${pageSeo != null}" name="twitter:card" content="summary_large_image">
+<script th:if="${pageSeo != null}" type="application/ld+json" th:inline="javascript">
+    {"@context":"https://schema.org","@type":"WebPage","@id":/*[[${seoCanonical + '#webpage'}]]*/ "", "url":/*[[${seoCanonical}]]*/ "", "name":/*[[${pageSeo.title()}]]*/ "", "description":/*[[${pageSeo.description()}]]*/ "", "image":/*[[${pageSeo.imageUrl()}]]*/ "", "inLanguage":"bg-BG"}
+</script>
 </head>
 <body>
 <th:block th:replace="~{fragments/topbar}"></th:block>

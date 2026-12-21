@@ -4,32 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Състояние и нива на водата в язовирите - Carpmap.bg</title>
+    <title th:if="${pageSeo == null}">Състояние и нива на водата в язовирите - Carpmap.bg</title>
     <meta name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://carpmap.bg/info"/>
-    <meta name="keywords" content="язовири, информация за язовири,  водоеми,
+    <meta th:if="${pageSeo == null}" name="keywords" content="язовири, информация за язовири,  водоеми,
         състоянието на язовирите, наличен обем вода, състояние нивата на вода на язовирите, ниво на водата на язовирите, налична вода в язовирите">
-    <meta name="title" content="Състояние на язовирите в България - ниво на водата, полезен обем, наличен обем и други">
-    <meta name="description"
+    <meta th:if="${pageSeo == null}" name="title" content="Състояние на язовирите в България - ниво на водата, полезен обем, наличен обем и други">
+    <meta th:if="${pageSeo == null}" name="description"
           content="Актуален списък на язовирите с информация за ниво на водата, наличен и максимален обем, санитарен обем и снимка. Разгледайте детайлни данни за всеки водоем.">
     <meta name="author" content="Nikolay">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Състояние и нива на водата в язовирите в България - Carpmap.bg">
-    <meta property="og:description"
+    <meta th:if="${pageSeo == null}" property="og:title" content="Състояние и нива на водата в язовирите в България - Carpmap.bg">
+    <meta th:if="${pageSeo == null}" property="og:description"
           content="Актуален списък на язовирите с информация за ниво на водата, наличен и максимален обем, санитарен обем и снимка. Разгледайте детайлни данни за всеки водоем.">
-    <meta property="og:url" content="https://carpmap.bg/info">
+    <meta th:if="${pageSeo == null}" property="og:url" content="https://carpmap.bg/info">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="bg_BG">
-    <meta property="og:image"
+    <meta th:if="${pageSeo == null}" property="og:image"
           content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
     <th:block th:replace="~{fragments/facebook}"></th:block>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Състояние и нива на водата в язовирите в България - Carpmap.bg">
-    <meta name="twitter:description"
+    <meta th:if="${pageSeo == null}" name="twitter:title" content="Състояние и нива на водата в язовирите в България - Carpmap.bg">
+    <meta th:if="${pageSeo == null}" name="twitter:description"
           content="Състояние на язовирите в България - ниво на водата, полезен обем, наличен обем и други">
-    <meta name="twitter:url" content="https://carpmap.bg/info">
-    <meta name="twitter:image"
+    <meta th:if="${pageSeo == null}" name="twitter:url" content="https://carpmap.bg/info">
+    <meta th:if="${pageSeo == null}" name="twitter:image"
           content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
 
 
@@ -45,8 +45,8 @@
                     "@type": "CollectionPage",
                     "@id": "https://carpmap.bg/info#webpage",
                     "url": "https://carpmap.bg/info",
-                    "name": "Състояние и нива на водата в язовирите - CarpMap.bg",
-                    "description": "Актуален списък на язовирите с данни за наличен, максимален и санитарен обем на водата.",
+                    "name": /*[[${pageSeo != null ? pageSeo.title() : 'Състояние и нива на водата в язовирите - CarpMap.bg'}]]*/ "Състояние и нива на водата в язовирите - CarpMap.bg",
+                    "description": /*[[${pageSeo != null ? pageSeo.description() : 'Актуален списък на язовирите с данни за наличен, максимален и санитарен обем на водата.'}]]*/ "Актуален списък на язовирите с данни за наличен, максимален и санитарен обем на водата.",
                     "inLanguage": "bg-BG",
                     "isPartOf": { "@id": "https://carpmap.bg/#website" },
                     "mainEntity": { "@id": "https://carpmap.bg/info#dataset" },
@@ -94,8 +94,8 @@
                 {
                     "@type": "ImageObject",
                     "@id": "https://carpmap.bg/info#primaryimage",
-                    "url": "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
-                    "contentUrl": "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
+                    "url": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg'}]]*/ "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
+                    "contentUrl": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg'}]]*/ "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
                     "caption": "Състояние и нива на водата в язовирите в България"
                 },
                 {
@@ -123,6 +123,7 @@
             ]
         }
     </script>
+<th:block th:replace="~{fragments/page-seo}"></th:block>
 </head>
 <body class="rd-page">
 <th:block th:replace="~{fragments/spinner}"></th:block>

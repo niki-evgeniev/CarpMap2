@@ -1,36 +1,36 @@
 <!DOCTYPE html>
 <html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head >
-    <title>Забрана за риболов 2026 в България - CarpMap.bg</title>
+    <title th:if="${pageSeo == null}">Забрана за риболов 2026 в България - CarpMap.bg</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="https://carpmap.bg/fishing/zabrana-za-ribolov-2026/">
     <meta charset="UTF-8">
-    <meta name="keywords" content="забрана за риболов 2026, риболовна забрана 2026, забрана риболов България, ИАРА забрана 2026, разрешени водоеми по време на забраната">
-    <meta name="description"
+    <meta th:if="${pageSeo == null}" name="keywords" content="забрана за риболов 2026, риболовна забрана 2026, забрана риболов България, ИАРА забрана 2026, разрешени водоеми по време на забраната">
+    <meta th:if="${pageSeo == null}" name="description"
           content="Забрана за риболов през 2026 г. в България – периоди, разрешени водоеми по области и важна информация за любителския риболов.">
     <meta name="author" content="Nikolay">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Забрана за риболов 2026 г. в България  - Carpmap.bg">
-    <meta property="og:description"
+    <meta th:if="${pageSeo == null}" property="og:title" content="Забрана за риболов 2026 г. в България  - Carpmap.bg">
+    <meta th:if="${pageSeo == null}" property="og:description"
           content="Виж периодите на забрана за риболов през 2026 г. и водоемите, в които е разрешен любителският риболов по време на забраната.">
-    <meta property="og:url" content="https://carpmap.bg/fishing/zabrana-za-ribolov-2026/">
+    <meta th:if="${pageSeo == null}" property="og:url" content="https://carpmap.bg/fishing/zabrana-za-ribolov-2026/">
     <meta property="og:type" content="article">
     <meta property="og:locate" content="bg_BG">
-    <meta property="og:image"
+    <meta th:if="${pageSeo == null}" property="og:image"
           content="https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg">
     <th:block th:replace="~{fragments/facebook}"></th:block>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Забрана за риболов 2026 в България - CarpMap.bg">
-    <meta name="twitter:description"
+    <meta th:if="${pageSeo == null}" name="twitter:title" content="Забрана за риболов 2026 в България - CarpMap.bg">
+    <meta th:if="${pageSeo == null}" name="twitter:description"
           content="Периоди на забрана, разрешени водоеми по области и важна информация за риболовците през 2026 г.">
-    <meta name="twitter:url" content="https://carpmap.bg/fishing/zabrana-za-ribolov-2026/">
-    <meta name="twitter:image"
+    <meta th:if="${pageSeo == null}" name="twitter:url" content="https://carpmap.bg/fishing/zabrana-za-ribolov-2026/">
+    <meta th:if="${pageSeo == null}" name="twitter:image"
           content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
     <meta property="og:site_name" content="Carpmap.bg">
     <meta property="og:locale" content="bg_BG">
     <th:block th:replace="~{fragments/head}"></th:block>
     <th:block th:replace="~{fragments/analytics}"></th:block>
-    <script type="application/ld+json">
+    <script type="application/ld+json" th:inline="javascript">
         {
             "@context": "https://schema.org",
             "@graph": [
@@ -61,8 +61,8 @@
                     "@type": "WebPage",
                     "@id": "https://carpmap.bg/fishing/zabrana-za-ribolov-2026/#webpage",
                     "url": "https://carpmap.bg/fishing/zabrana-za-ribolov-2026/",
-                    "name": "Забрана за риболов 2026 в България - CarpMap.bg",
-                    "description": "Забрана за риболов през 2026 г. в България – периоди, разрешени водоеми по области и важна информация за любителския риболов.",
+                    "name": /*[[${pageSeo != null ? pageSeo.title() : 'Забрана за риболов 2026 в България - CarpMap.bg'}]]*/ "Забрана за риболов 2026 в България - CarpMap.bg",
+                    "description": /*[[${pageSeo != null ? pageSeo.description() : 'Забрана за риболов през 2026 г. в България – периоди, разрешени водоеми по области и важна информация за любителския риболов.'}]]*/ "Забрана за риболов през 2026 г. в България – периоди, разрешени водоеми по области и важна информация за любителския риболов.",
                     "inLanguage": "bg-BG",
                     "isPartOf": {
                         "@id": "https://carpmap.bg/#website"
@@ -80,8 +80,8 @@
                 {
                     "@type": "ImageObject",
                     "@id": "https://carpmap.bg/fishing/zabrana-za-ribolov-2026/#primaryimage",
-                    "url": "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
-                    "contentUrl": "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
+                    "url": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg'}]]*/ "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
+                    "contentUrl": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg'}]]*/ "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
                     "caption": "Забрана за риболов през 2026 г. в България"
                 },
                 {
@@ -121,6 +121,7 @@
             ]
         }
     </script>
+<th:block th:replace="~{fragments/page-seo}"></th:block>
 </head>
 
 <body>

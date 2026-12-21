@@ -3,32 +3,32 @@
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Язовири и водоеми в България - Carpmap.bg</title>
+    <title th:if="${pageSeo == null}">Язовири и водоеми в България - Carpmap.bg</title>
     <meta name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical"
           th:href="@{https://carpmap.bg/reservoirs/reservoirsByType/{type}(type=${type})}"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta name="keywords" content="website"
+    <meta th:if="${pageSeo == null}" name="keywords" content="website"
           th:content="'язовири, информация за язовири, срещани язовири в българия, частни и държавни язовири, '">
-    <meta name="title" content="Язовири и водоеми в България - Намерете информация за риболов и локации">
-    <meta name="description"
+    <meta th:if="${pageSeo == null}" name="title" content="Язовири и водоеми в България - Намерете информация за риболов и локации">
+    <meta th:if="${pageSeo == null}" name="description"
           content="Намерете информация за всички язовири и водоеми в България. Вижте снимки, видове риба, локации и други полезни детайли.">
     <meta name="author" content="Nikolay">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Язовири и водоемите в България">
-    <meta property="og:description"
+    <meta th:if="${pageSeo == null}" property="og:title" content="Язовири и водоемите в България">
+    <meta th:if="${pageSeo == null}" property="og:description"
           content="Всички язовири в България и водоеми. Намерете информация,снимки, видове риба, локация, местоположение за различните язовири и водоеми">
-    <meta property="og:url" content="https://carpmap.bg/reservoirs/reservoirsByType/reservoirs">
+    <meta th:if="${pageSeo == null}" property="og:url" content="https://carpmap.bg/reservoirs/reservoirsByType/reservoirs">
     <meta property="og:type" content="website">
-    <meta property="og:image"
+    <meta th:if="${pageSeo == null}" property="og:image"
           content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
     <th:block th:replace="~{fragments/facebook}"></th:block>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Язовири">
-    <meta name="twitter:description" content="Всички язовири в България. Намерете информация за различните язовири">
-    <meta name="twitter:url" content="https://carpmap.bg/reservoirs/reservoirsByType/reservoirs">
-    <meta name="twitter:image"
+    <meta th:if="${pageSeo == null}" name="twitter:title" content="Язовири">
+    <meta th:if="${pageSeo == null}" name="twitter:description" content="Всички язовири в България. Намерете информация за различните язовири">
+    <meta th:if="${pageSeo == null}" name="twitter:url" content="https://carpmap.bg/reservoirs/reservoirsByType/reservoirs">
+    <meta th:if="${pageSeo == null}" name="twitter:image"
           content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="bg_BG">
@@ -45,8 +45,8 @@
                     "@type": "CollectionPage",
                     "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + '#webpage'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#webpage",
                     "url": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs",
-                    "name": /*[[${'Язовири и водоеми в България - ' + type + ' | CarpMap.bg'}]]*/ "Язовири и водоеми в България - CarpMap.bg",
-                    "description": "Каталог на язовири и водоеми в България със снимки, видове риба, местоположение и условия за риболов.",
+                    "name": /*[[${pageSeo != null ? pageSeo.title() : 'Язовири и водоеми в България - ' + type + ' | CarpMap.bg'}]]*/ "Язовири и водоеми в България - CarpMap.bg",
+                    "description": /*[[${pageSeo != null ? pageSeo.description() : 'Каталог на язовири и водоеми в България със снимки, видове риба, местоположение и условия за риболов.'}]]*/ "Каталог на язовири и водоеми в България със снимки, видове риба, местоположение и условия за риболов.",
                     "inLanguage": "bg-BG",
                     "isPartOf": { "@id": "https://carpmap.bg/#website" },
                     "mainEntity": { "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + '#itemlist'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#itemlist" },
@@ -87,8 +87,8 @@
                 {
                     "@type": "ImageObject",
                     "@id": "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#primaryimage",
-                    "url": "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
-                    "contentUrl": "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
+                    "url": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg'}]]*/ "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
+                    "contentUrl": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg'}]]*/ "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
                     "caption": "Язовири и водоеми в България"
                 },
                 {
@@ -114,6 +114,7 @@
             ]
         }
     </script>
+<th:block th:replace="~{fragments/page-seo}"></th:block>
 </head>
 <body class="rd-page">
 <th:block th:replace="~{fragments/spinner}"></th:block>

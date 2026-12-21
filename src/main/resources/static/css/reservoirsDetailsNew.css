@@ -166,3 +166,11 @@
     .rd-chart .rd-periods .diagram-period { padding: 7px 9px; }
 }
 .rd-chart .chart-point-details:empty { display: none; }
+
+.rd-admin-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin-top: 14px; }
+.rd-admin-actions form { margin: 0; display: flex; }
+.rd-admin-actions .rd-admin-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--rd-border); border-radius: 7px; color: var(--rd-blue); background: #e7eef6; font-weight: 600; text-decoration: none; }
+.rd-admin-actions .rd-admin-primary { background: var(--rd-blue); border-color: var(--rd-blue); color: #fff !important; }
+.rd-admin-actions .rd-admin-danger { color: #a12626; background: #fbe2e2; border-color: #efc3c3; }
+.rd-admin-actions .rd-admin-button:hover { filter: brightness(.94); }
+@media (max-width: 480px) { .rd-admin-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; } .rd-admin-actions .rd-admin-button { width: 100%; padding: 10px 6px; font-size: .85rem; } }

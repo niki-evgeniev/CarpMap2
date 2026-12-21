@@ -1,0 +1,14 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:if="${pageSeo != null}">
+    <title th:text="${pageSeo.title()}"></title>
+    <meta name="title" th:content="${pageSeo.title()}">
+    <meta name="description" th:content="${pageSeo.description()}">
+    <meta name="keywords" th:content="${pageSeo.keywords()}">
+    <meta property="og:title" th:content="${pageSeo.title()}">
+    <meta property="og:description" th:content="${pageSeo.description()}">
+    <meta property="og:image" th:content="${pageSeo.imageUrl()}">
+    <meta property="og:url" th:content="${seoCanonical}">
+    <meta name="twitter:title" th:content="${pageSeo.title()}">
+    <meta name="twitter:description" th:content="${pageSeo.description()}">
+    <meta name="twitter:image" th:content="${pageSeo.imageUrl()}">
+    <meta name="twitter:url" th:content="${seoCanonical}">
+</th:block>

@@ -1,119 +1,14 @@
-<div class="sponsor-banner" role="region" aria-label="Съобщение">
+<div class="sponsor-banner" role="region" aria-label="Информация за Carpmap.bg">
     <div class="ticker-track">
         <div class="ticker-content">
-            Всички язовири в България на едно място.
-            Проверете нивата на водоемите, вижте местоположението им и изберете следващото си място за риболов.
-            <!--            <a th:href="@{/contact}" target="_blank" rel="noopener">Контакти</a>-->
-            <a href="https://carpmap.bg/">
-                <b>Carpmap.bg</b>
-            </a>
+            <span class="ticker-item"><i class="fas fa-water" aria-hidden="true"></i> Всички язовири в България на едно място.</span>
+            <span class="ticker-item"><i class="fas fa-chart-bar" aria-hidden="true"></i> Проверете нивата на водоемите, вижте местоположението им и изберете следващото си място за риболов.</span>
+            <a class="ticker-brand" href="https://carpmap.bg/"><i class="fas fa-fish" aria-hidden="true"></i> Carpmap.bg</a>
         </div>
-
         <div class="ticker-content" aria-hidden="true">
-            Всички язовири в България на едно място.
-            Проверете нивата на водоемите, вижте местоположението им и изберете следващото си място за риболов.
-            <a href="https://carpmap.bg/">
-                <b>Carpmap.bg</b>
-            </a>
+            <span class="ticker-item"><i class="fas fa-water" aria-hidden="true"></i> Всички язовири в България на едно място.</span>
+            <span class="ticker-item"><i class="fas fa-chart-bar" aria-hidden="true"></i> Проверете нивата на водоемите, вижте местоположението им и изберете следващото си място за риболов.</span>
+            <a class="ticker-brand" href="https://carpmap.bg/" tabindex="-1"><i class="fas fa-fish" aria-hidden="true"></i> Carpmap.bg</a>
         </div>
     </div>
 </div>
-
-<style>
-    .sponsor-banner {
-        --speed: 26s; /* десктоп скорост */
-        width: 100%;
-        height: 50px;
-        background: #1e1e1e;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        box-sizing: border-box;
-        position: relative;
-    }
-
-    /* лек градиент по краищата за по-приятно изчезване/поява */
-    .sponsor-banner::before,
-    .sponsor-banner::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 40px;
-        pointer-events: none;
-        z-index: 2;
-    }
-
-    .sponsor-banner::before {
-        left: 0;
-        background: linear-gradient(to right, #1e1e1e, transparent);
-    }
-
-    .sponsor-banner::after {
-        right: 0;
-        background: linear-gradient(to left, #1e1e1e, transparent);
-    }
-
-    .ticker-track {
-        display: flex;
-        gap: 4rem; /* разстояние между двете копия */
-        width: max-content; /* ширина колкото съдържанието */
-        will-change: transform;
-        animation: ticker var(--speed) linear infinite;
-    }
-
-    .sponsor-banner:hover .ticker-track,
-    .sponsor-banner:focus-within .ticker-track {
-        animation-play-state: paused; /* пауза при hover/focus */
-    }
-
-    .ticker-content {
-        flex: 0 0 auto; /* не свивай текста */
-        white-space: nowrap;
-        font-size: 1.25rem;
-        color: #fff;
-        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-
-    .ticker-content a {
-        /*color: #00bfff;*/
-        color: #1e88e5;;
-        text-decoration: none;
-        margin: 0 20px;
-        font-weight: 700;
-    }
-
-    @keyframes ticker {
-        from {
-            transform: translateX(0);
-        }
-        to {
-            transform: translateX(-50%);
-        }
-        /* премести с ширината на първото копие */
-    }
-
-    /* Мобилен: по-малък шрифт и по-бърза анимация = текстът се вижда веднага и минава по-бързо */
-    @media (max-width: 600px) {
-        .sponsor-banner {
-            height: 64px;
-            --speed: 20s;
-        }
-
-        .ticker-content {
-            font-size: 1rem;
-        }
-
-        .ticker-content a {
-            margin: 0 12px;
-        }
-    }
-
-    /* Намалено движение: спри анимацията изцяло за достъпност */
-    @media (prefers-reduced-motion: reduce) {
-        .ticker-track {
-            animation: none;
-        }
-    }
-</style>
-

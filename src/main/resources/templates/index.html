@@ -5,35 +5,35 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title> Язовирите в България - Carpmap.bg </title>
+    <title th:if="${pageSeo == null}"> Язовирите в България - Carpmap.bg </title>
     <meta name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://carpmap.bg/"/>
-    <meta name="keywords" content="website">
-    <meta name="description" content="Всички язовири и водоеми в България">
+    <meta th:if="${pageSeo == null}" name="keywords" content="website">
+    <meta th:if="${pageSeo == null}" name="description" content="Всички язовири и водоеми в България">
     <meta name="author" content="Nikolay">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Открийте най-добрите места на язовирите и водоемите в България - Carpmap.bg">
-    <meta property="og:description"
+    <meta th:if="${pageSeo == null}" property="og:title" content="Открийте най-добрите места на язовирите и водоемите в България - Carpmap.bg">
+    <meta th:if="${pageSeo == null}" property="og:description"
           content="Информация за всички язовири и водоеми в България, видове риба в водоемите, локация, местоположение и снимки">
-    <meta property="og:url" content="https://carpmap.bg/">
+    <meta th:if="${pageSeo == null}" property="og:url" content="https://carpmap.bg/">
     <meta property="og:type" content="website">
     <meta property="og:locate" content="bg_BG">
-    <meta property="og:image"
+    <meta th:if="${pageSeo == null}" property="og:image"
           content="https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg">
     <th:block th:replace="~{fragments/facebook}"></th:block>
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Язовирите в България - Carpmap.bg">
-    <meta name="twitter:description"
+    <meta th:if="${pageSeo == null}" name="twitter:title" content="Язовирите в България - Carpmap.bg">
+    <meta th:if="${pageSeo == null}" name="twitter:description"
           content="Информация за всички язовири и водоеми в България, видове риба в водоемите, локация, местоположение и снимки">
-    <meta name="twitter:url" content="https://carpmap.bg/">
-    <meta name="twitter:image"
+    <meta th:if="${pageSeo == null}" name="twitter:url" content="https://carpmap.bg/">
+    <meta th:if="${pageSeo == null}" name="twitter:image"
           content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
     <meta property="og:site_name" content="Carpmap.bg">
     <meta property="og:locale" content="bg_BG">
     <th:block th:replace="~{fragments/head}"></th:block>
     <th:block th:replace="~{fragments/analytics}"></th:block>
-    <script type="application/ld+json">
+    <script type="application/ld+json" th:inline="javascript">
         {
             "@context": "https://schema.org",
             "@graph": [
@@ -49,8 +49,8 @@
                     "@type": "WebPage",
                     "@id": "https://carpmap.bg/#webpage",
                     "url": "https://carpmap.bg/",
-                    "name": "Язовирите в България - Carpmap.bg",
-                    "description": "Информация за всички язовири и водоеми в България, видовете риба, местоположението и снимките им.",
+                    "name": /*[[${pageSeo != null ? pageSeo.title() : 'Язовирите в България - Carpmap.bg'}]]*/ "Язовирите в България - Carpmap.bg",
+                    "description": /*[[${pageSeo != null ? pageSeo.description() : 'Информация за всички язовири и водоеми в България, видовете риба, местоположението и снимките им.'}]]*/ "Информация за всички язовири и водоеми в България, видовете риба, местоположението и снимките им.",
                     "inLanguage": "bg-BG",
                     "isPartOf": {
                         "@id": "https://carpmap.bg/#website"
@@ -62,8 +62,8 @@
                 {
                     "@type": "ImageObject",
                     "@id": "https://carpmap.bg/#primaryimage",
-                    "url": "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
-                    "contentUrl": "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
+                    "url": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg'}]]*/ "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
+                    "contentUrl": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg'}]]*/ "https://carpmap.bg/images/seo/vpu9kh8vrmrwhpr8wi2x.jpg",
                     "caption": "Язовирите и водоемите в България"
                 }
             ]
@@ -72,6 +72,7 @@
     <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
     <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
     <link th:href="@{/css/index.css}" rel="stylesheet">
+<th:block th:replace="~{fragments/page-seo}"></th:block>
 </head>
 <body class="rd-page home-page">
 <div class="rd-site-header">
