@@ -1,0 +1,95 @@
+.cm-profile {
+    max-width: 1190px;
+    padding-block: 30px 56px;
+    gap: 24px;
+    overflow-wrap: anywhere;
+}
+.profile-cover {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-radius: 18px;
+    min-height: 212px;
+    padding: 38px;
+    color: #fff;
+    background: linear-gradient(95deg, #082958f7, #083553b8 45%, #153e551f 92%),
+                url('/images/gallery/dospat.jpg') center 53% / cover #153e55;
+}
+.profile-monogram {
+    width: 104px;
+    aspect-ratio: 1;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: #e5f6fb;
+    color: #123d6d;
+    border: 4px solid white;
+    border-radius: 50%;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.cm-profile .profile-identity h1 { margin-bottom: 8px; color: white; }
+.profile-identity { text-shadow: 0 1px 5px #05224499; }
+.profile-social { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+.cm-profile .profile-social a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: white; background: #102f59ce; }
+.profile-social a:hover { background: var(--rd-blue); }
+.profile-layout { display: grid; grid-template-columns: 248px minmax(0,1fr); align-items: start; gap: 22px; }
+.cm-profile .profile-menu { padding: 12px; }
+.profile-menu .nav { display: grid; gap: 5px; }
+.profile-menu .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    color: var(--rd-muted);
+    font-weight: 500;
+    background: transparent;
+    border: 0;
+}
+.profile-menu svg { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.profile-menu .nav-link:hover { background: #f0f6fb; }
+.profile-menu .nav-link.active { background: var(--rd-blue); color: white; }
+.cm-profile .tab-content { padding: 26px 30px; }
+.cm-profile .tab-pane > h2 { border-bottom: 1px solid var(--rd-border); padding-bottom: 18px; }
+.cm-profile dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 30px; margin: 22px 0; }
+.cm-profile dt, .profile-dates { color: var(--rd-muted); font-weight: 400; font-size: .88rem; }
+.cm-profile dd { margin: 3px 0 0; font-size: 1.05rem; font-weight: 600; }
+.profile-dates { display: flex; gap: 10px 24px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--rd-border); }
+.profile-dates:empty { display: none; }
+.profile-dates b { color: var(--rd-ink); margin-left: 4px; }
+.cm-profile form { margin-top: 22px; }
+.cm-profile .form-control, .cm-profile .form-select { min-height: 46px; border: 1px solid #cbd9e5; border-radius: 8px; }
+.cm-profile .col-form-label { font-weight: 500; color: var(--rd-muted); }
+.cm-profile .form-check { margin-bottom: 16px; }
+.cm-profile button[type=submit] { padding: 12px 24px; border-radius: 9px; }
+.cm-profile form img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+@media (max-width: 920px) {
+    .profile-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
+    .profile-menu .nav { grid-template-columns: repeat(auto-fit,minmax(142px,1fr)); }
+    .profile-menu .nav-link { justify-content: center; padding: 12px 4px; font-size: .91rem; gap: 7px; }
+    .cm-profile { padding-block: 16px 36px; gap: 16px; }
+    .profile-cover { min-height: 166px; padding: 24px; }
+    .cm-profile .tab-content { padding: 20px; }
+}
+@media (max-width: 600px) {
+    .profile-cover { gap: 14px; padding: 22px 16px; flex-wrap: wrap; background-position: center; }
+    .profile-monogram { width: 68px; font-size: 1.35rem; border-width: 3px; }
+    .profile-identity { flex: 1; font-size: .88rem; }
+    .cm-profile .profile-identity h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .profile-social { width: 100%; justify-content: center; }
+    .profile-social:not(:has(a)) { display: none; }
+    .cm-profile .profile-menu { padding: 7px; }
+    .profile-menu .nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .profile-menu .nav-link { font-size: .85rem; }
+    .profile-menu svg { width: 17px; }
+    .cm-profile dl { gap: 16px; }
+    .cm-profile dl > div:nth-last-child(-n+2) { grid-column: 1 / -1; }
+    .cm-profile button[type=submit] { width: 100%; }
+}
+@media (max-width: 360px) {
+    .profile-menu svg { display: none; }
+    .cm-profile dl { grid-template-columns: 1fr; }
+}
