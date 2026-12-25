@@ -8,39 +8,36 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
-import org.mockito.MockedConstruction;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
 import org.springframework.test.util.ReflectionTestUtils;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.web.client.RestClient;
 
-import java.util.List;
-import java.util.Map;
+import java.io.IOException;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mockConstruction;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.*;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.*;
 
 @ExtendWith(MockitoExtension.class)
-@SuppressWarnings({"rawtypes", "unchecked"})
 class MailjetServiceImplTest {
-
+    private static final String URL = "https://api.mailjet.com/v3.1/send";
     @Mock
     private SendEmailRepository sendEmailRepository;
-
+    private MockRestServiceServer server;
     private MailjetServiceImpl mailjetService;
 
     @BeforeEach
     void setUp() {
-        mailjetService = new MailjetServiceImpl(sendEmailRepository);
+        var builder = RestClient.builder();
+        server = MockRestServiceServer.bindTo(builder).build();
+        mailjetService = new MailjetServiceImpl(sendEmailRepository, builder.build());
         ReflectionTestUtils.setField(mailjetService, "apiKey", "api-key");
         ReflectionTestUtils.setField(mailjetService, "secretKey", "secret-key");
         ReflectionTestUtils.setField(mailjetService, "fromEmail", "sender@example.com");
@@ -48,117 +45,58 @@ class MailjetServiceImplTest {
     }
 
     @Test
-    void sendEmail_ShouldReturnSuccessAndSaveEmail_WhenMailjetReturnsSuccessStatus() {
-        MailSendDTO mailSendDTO = createMailSendDTO();
-
-        try (MockedConstruction<RestTemplate> ignored = mockConstruction(RestTemplate.class,
-                (mock, context) -> when(mock.postForEntity(
-                        eq("https://api.mailjet.com/v3.1/send"),
-                        any(HttpEntity.class),
-                        eq(String.class)
-                )).thenReturn(new ResponseEntity<>("{\"Messages\":[{\"Status\":\"success\"}]}", HttpStatus.OK)))) {
-
-            String result = mailjetService.sendEmail(mailSendDTO);
-
-            assertEquals("SUCCESS", result);
-            ArgumentCaptor<SendEmail> sendEmailCaptor = ArgumentCaptor.forClass(SendEmail.class);
-            verify(sendEmailRepository).save(sendEmailCaptor.capture());
-
-            SendEmail savedEmail = sendEmailCaptor.getValue();
-            assertEquals("receiver@example.com", savedEmail.getEmail());
-            assertEquals("Test Subject", savedEmail.getSubject());
-            assertEquals("<strong>Hello</strong>&nbsp;&amp; welcome", savedEmail.getMessage());
-        }
+    void savesSuccessfulEmail() {
+        server.expect(requestTo(URL)).andRespond(withSuccess(
+                "{\"Messages\":[{\"Status\":\"success\"}]}", MediaType.APPLICATION_JSON));
+        assertEquals("SUCCESS", mailjetService.sendEmail(createMailSendDTO()));
+        server.verify();
+        var captor = ArgumentCaptor.forClass(SendEmail.class);
+        verify(sendEmailRepository).save(captor.capture());
+        SendEmail saved = captor.getValue();
+        assertEquals("receiver@example.com", saved.getEmail());
+        assertEquals("Test Subject", saved.getSubject());
+        assertEquals("<strong>Hello</strong>&nbsp;&amp; welcome", saved.getMessage());
     }
 
     @Test
-    void sendEmail_ShouldBuildMailjetRequestWithAuthHeadersAndPlainTextContent() {
-        MailSendDTO mailSendDTO = createMailSendDTO();
-
-        try (MockedConstruction<RestTemplate> constructed = mockConstruction(RestTemplate.class,
-                (mock, context) -> when(mock.postForEntity(
-                        eq("https://api.mailjet.com/v3.1/send"),
-                        any(HttpEntity.class),
-                        eq(String.class)
-                )).thenReturn(new ResponseEntity<>("{\"Status\":\"success\"}", HttpStatus.OK)))) {
-
-            mailjetService.sendEmail(mailSendDTO);
-
-            RestTemplate restTemplate = constructed.constructed().get(0);
-            ArgumentCaptor<HttpEntity> requestCaptor = ArgumentCaptor.forClass(HttpEntity.class);
-            verify(restTemplate).postForEntity(
-                    eq("https://api.mailjet.com/v3.1/send"),
-                    requestCaptor.capture(),
-                    eq(String.class)
-            );
-
-            HttpEntity request = requestCaptor.getValue();
-            assertTrue(request.getHeaders().getFirst(HttpHeaders.AUTHORIZATION).startsWith("Basic "));
-            assertEquals("application/json", request.getHeaders().getContentType().toString());
-
-            Map<String, Object> body = (Map<String, Object>) request.getBody();
-            List<Map<String, Object>> messages = (List<Map<String, Object>>) body.get("Messages");
-            Map<String, Object> message = messages.get(0);
-
-            assertEquals("Hello & welcome", message.get("TextPart"));
-            assertTrue(message.get("HTMLPart").toString().contains("<strong>Hello</strong>&nbsp;&amp; welcome"));
-            assertEquals("disabled", message.get("TrackOpens"));
-            assertEquals("disabled", message.get("TrackClicks"));
-        }
+    void sendsAuthenticatedJsonWithPlainTextAndHtml() {
+        server.expect(requestTo(URL))
+                .andExpect(method(HttpMethod.POST))
+                .andExpect(header(HttpHeaders.AUTHORIZATION, "Basic " + HttpHeaders.encodeBasicAuth("api-key", "secret-key", null)))
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.Messages[0].TextPart").value("Hello & welcome"))
+                .andExpect(jsonPath("$.Messages[0].HTMLPart").value(containsString("<strong>Hello</strong>&nbsp;&amp; welcome")))
+                .andExpect(jsonPath("$.Messages[0].TrackOpens").value("disabled"))
+                .andExpect(jsonPath("$.Messages[0].TrackClicks").value("disabled"))
+                .andRespond(withSuccess("{\"Status\":\"success\"}", MediaType.APPLICATION_JSON));
+        assertEquals("SUCCESS", mailjetService.sendEmail(createMailSendDTO()));
+        server.verify();
     }
 
     @Test
-    void sendEmail_ShouldReturnError_WhenMailjetResponseDoesNotContainSuccessStatus() {
-        MailSendDTO mailSendDTO = createMailSendDTO();
-
-        try (MockedConstruction<RestTemplate> ignored = mockConstruction(RestTemplate.class,
-                (mock, context) -> when(mock.postForEntity(
-                        eq("https://api.mailjet.com/v3.1/send"),
-                        any(HttpEntity.class),
-                        eq(String.class)
-                )).thenReturn(new ResponseEntity<>("{\"Status\":\"error\"}", HttpStatus.OK)))) {
-
-            String result = mailjetService.sendEmail(mailSendDTO);
-
-            assertEquals("ERROR", result);
-            verify(sendEmailRepository, never()).save(any(SendEmail.class));
-        }
+    void rejectsUnsuccessfulMessage() {
+        server.expect(requestTo(URL)).andRespond(withSuccess("{\"Status\":\"error\"}", MediaType.APPLICATION_JSON));
+        assertEquals("ERROR", mailjetService.sendEmail(createMailSendDTO()));
+        server.verify();
+        verifyNoInteractions(sendEmailRepository);
     }
 
     @Test
-    void sendEmail_ShouldReturnMailjetServerError_WhenResponseIsNotSuccessful() {
-        MailSendDTO mailSendDTO = createMailSendDTO();
-
-        try (MockedConstruction<RestTemplate> ignored = mockConstruction(RestTemplate.class,
-                (mock, context) -> when(mock.postForEntity(
-                        eq("https://api.mailjet.com/v3.1/send"),
-                        any(HttpEntity.class),
-                        eq(String.class)
-                )).thenReturn(new ResponseEntity<>("{}", HttpStatus.BAD_REQUEST)))) {
-
-            String result = mailjetService.sendEmail(mailSendDTO);
-
-            assertEquals("Error in mailjet server", result);
-            verify(sendEmailRepository, never()).save(any(SendEmail.class));
-        }
+    void rejectsHttpError() {
+        server.expect(requestTo(URL)).andRespond(withStatus(HttpStatus.BAD_REQUEST).body("{}"));
+        assertEquals("Error in mailjet server", mailjetService.sendEmail(createMailSendDTO()));
+        server.verify();
+        verifyNoInteractions(sendEmailRepository);
     }
 
     @Test
-    void sendEmail_ShouldReturnExceptionMessage_WhenRestTemplateFails() {
-        MailSendDTO mailSendDTO = createMailSendDTO();
-
-        try (MockedConstruction<RestTemplate> ignored = mockConstruction(RestTemplate.class,
-                (mock, context) -> when(mock.postForEntity(
-                        eq("https://api.mailjet.com/v3.1/send"),
-                        any(HttpEntity.class),
-                        eq(String.class)
-                )).thenThrow(new RuntimeException("Mailjet unavailable")))) {
-
-            String result = mailjetService.sendEmail(mailSendDTO);
-
-            assertEquals("ERROR (Exception): Mailjet unavailable", result);
-            verify(sendEmailRepository, never()).save(any(SendEmail.class));
-        }
+    void reportsConnectionFailure() {
+        server.expect(requestTo(URL)).andRespond(withException(new IOException("Mailjet unavailable")));
+        String result = mailjetService.sendEmail(createMailSendDTO());
+        assertTrue(result.startsWith("ERROR (Exception): "));
+        assertTrue(result.contains("Mailjet unavailable"));
+        server.verify();
+        verifyNoInteractions(sendEmailRepository);
     }
 
     private static MailSendDTO createMailSendDTO() {

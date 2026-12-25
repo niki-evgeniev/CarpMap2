@@ -1,0 +1,42 @@
+<section th:fragment="home" id="home-poll" class="rd-card" aria-labelledby="poll-title">
+    <header class="poll-banner">
+        <div class="poll-meta">
+        <strong><i class="fas fa-poll" aria-hidden="true"></i> Анкета на CarpMap</strong>
+        <span><i class="fas fa-users" aria-hidden="true"></i> Участници <b th:text="${poll.total()}"></b></span>
+    </div>
+    <h2 id="poll-title" class="text-break" th:text="${poll.question()}"></h2>
+    </header>
+    <form th:unless="${poll.voted()}" method="post" th:action="@{/poll/vote}">
+        <input type="hidden" name="id" th:value="${poll.id()}">
+        <p class="rd-muted mt-2" th:text="${poll.maxChoices() == 1 ? 'Изберете един отговор.' : 'Изберете до ' + poll.maxChoices() + ' отговора.'}"></p>
+        <div class="alert alert-warning" role="alert" th:if="${voteError}" th:text="${voteError}"></div>
+        <div class="poll-options">
+            <label th:each="option : ${poll.options()}">
+                <input name="choices" th:type="${poll.maxChoices() == 1 ? 'radio' : 'checkbox'}"
+                       th:value="${option.id()}" th:required="${poll.maxChoices() == 1}">
+                <span th:text="${option.label()}"></span>
+            </label>
+        </div>
+        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap border-top pt-3">
+            <small class="rd-muted" aria-live="polite" th:attr="data-limit=${poll.maxChoices()}"></small>
+            <button class="rl-button" type="submit">Гласувай <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+    </form>
+    <script th:unless="${poll.voted()}" th:src="@{/js/poll.js}" defer></script>
+    <div th:if="${poll.voted()}">
+        <p class="poll-thanks"><i class="fas fa-check-circle" aria-hidden="true"></i> Благодарим за гласа ви!</p>
+        <div th:replace="~{fragments/poll :: results(${poll})}"></div>
+    </div>
+</section>
+<div th:fragment="results(poll)" class="mt-3">
+    <div th:each="option : ${poll.options()}" class="mb-3" th:with="percent=${option.percent(poll.total())}">
+        <div class="d-flex justify-content-between gap-2 mb-1">
+            <span class="text-break"><strong th:if="${option.selected()}">✓ </strong><span th:text="${option.label()}"></span></span>
+            <strong class="text-nowrap" th:text="|${option.votes()} (${percent}%)|"></strong>
+        </div>
+        <div class="progress" style="height: 9px" aria-hidden="true">
+            <div class="progress-bar" th:style="|width: ${percent}%; background: var(--rd-blue)|"></div>
+        </div>
+    </div>
+    <small th:if="${poll.maxChoices() > 1}" class="rd-muted">Процентите са от броя участници. При няколко избора сборът може да надхвърли 100%.</small>
+</div>

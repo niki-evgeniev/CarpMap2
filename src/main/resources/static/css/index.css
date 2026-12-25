@@ -128,3 +128,32 @@
     .home-hero-content { padding:14px 12px; }
     .home-hero-copy h1 { font-size:1.65rem; }
 }
+#home-poll { --pad: clamp(16px, 2.4vw, 30px); scroll-margin-top: 100px; padding: 0; overflow: hidden; border-radius: 17px; box-shadow: 0 8px 26px #13357b12; }
+.poll-banner { padding: 24px var(--pad) 28px; background: linear-gradient(105deg,#0d326c 5%,#094868eb 48%,#06415933 100%), url('/images/gallery/dospat.jpg') center 53% / cover #0d326c; color: white; }
+.poll-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; font-size: .85rem; }
+.poll-meta strong { text-transform: uppercase; letter-spacing: .1em; }
+.poll-meta i { margin-right: 5px; }
+.poll-meta span { padding: 4px 12px; background: #08295470; border: 1px solid #ffffff50; border-radius: 30px; }
+.poll-meta b { margin-left: 4px; }
+#poll-title { color: white; font-size: clamp(1.3rem, 2.2vw, 1.85rem); margin-top: 12px; max-width: 70%; overflow-wrap: anywhere; }
+#home-poll > form, #home-poll > div { padding: 16px var(--pad) 22px; }
+#home-poll .poll-thanks { color: #087165; font-weight: 600; }
+#home-poll .progress, #home-poll .progress-bar { border-radius: 8px; }
+#home-poll .progress-bar { background-image: linear-gradient(90deg, #134589, #0d989e) !important; }
+#home-poll .rl-button { padding: 13px 26px; border-radius: 10px; background: linear-gradient(110deg,#13357b,#076f95); color: white; }
+#home-poll .rl-button:hover:enabled { box-shadow: 0 4px 12px #16467738; }
+@media (max-width: 760px) {
+    .poll-banner { box-shadow: inset 0 0 0 1000px #052b5466; }
+    #poll-title { max-width: 100%; }
+    .poll-meta { font-size: .75rem; }
+    #home-poll .rl-button { flex-grow: 1; }
+}
+.poll-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 16px 0; }
+@media (max-width: 680px) { .poll-options { grid-template-columns: 1fr; } }
+.poll-options label:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.poll-options label:hover:not(:has(:disabled)) { border-color: #428aa9; }
+.poll-options label { background: #f7fafc; min-height: 58px; font-weight: 500; display: flex; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--rd-border); border-radius: 8px; overflow-wrap: anywhere; cursor: pointer; }
+.poll-options label:has(:checked) { color: var(--rd-blue); background: #e7f6fb; border-color: #087c99; box-shadow: inset 4px 0 #087c99; }
+.poll-options label:has(:disabled) { cursor: default; color: var(--rd-muted); }
+.poll-options input { flex: 0 0 18px; height: 18px; accent-color: var(--rd-blue); }
+#home-poll button:disabled { opacity: .6; cursor: default; }

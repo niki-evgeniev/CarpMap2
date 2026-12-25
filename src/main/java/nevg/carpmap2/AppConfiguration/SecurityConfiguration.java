@@ -34,46 +34,6 @@ public class SecurityConfiguration {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
-
-//        httpSecurity.authorizeHttpRequests(
-//                authorizeRequest -> authorizeRequest
-//                        .requestMatchers(PathRequest.toStaticResources().atCommonLocations()).permitAll()
-//                        .requestMatchers("/js/**", "/lib/**", "/css/**", "/images/**").permitAll()
-//                        .requestMatchers("/home", "/about", "/blog", "/contact",
-//                                "/fishing/noshten-ribolov-2026","/fishing/zabrana-za-ribolov-2026",
-//                                "/fish-list-type/fishing-type", "/fish-list-type/**",
-//                                "/announced", "/donate", "/cookie-policy", "/privacy-policy"
-//                                ,"/site-map","/terms-and-conditions","/subscribe/send",
-//                                "/gallery", "/search", "/info").permitAll()
-//                        .requestMatchers("/reservoirs/reservoirsByType/reservoirs",
-//                                "/reservoirs/reservoirsByType/private_reservoir",
-//                                "/reservoirs/reservoirsByType/free_reservoir",
-//                                "/reservoirs/reservoirsByType/countVisitors",
-//                                "/reservoirs/{type}",
-//                                "/reservoirs/reservoirsByType/{type}",
-//                                "/searchFishName", "/searchReservoir").permitAll()
-//                        .requestMatchers("/robots.txt", "/sitemap.xml",
-//                                "/videoApp/**", "/imagesApp/**").permitAll()
-//                        .requestMatchers("/", "/error", "/error/**",
-//                                "/users/login", "/users/login-error").permitAll()
-//                        .requestMatchers("/fish/add/adding-fish")
-//                        .hasAnyRole(RoleType.MODERATOR.name())
-//                        .requestMatchers("/reservoirs/add/reservoirAdd",
-//                                "/reservoirs/reservoirsEdit/{id}",
-//                                "/reservoirs/delete/{id}",
-//                                "/fish-list-type/delete/{urlName}",
-//                                "/fish-list-type/add/adding-fish")
-//                        .hasAnyRole(RoleType.MODERATOR.name())
-//                        .requestMatchers("/profile/profiles")
-//                        .hasAnyRole(RoleType.ADMIN.name())
-//                        .requestMatchers("/reservoirs/gallery/{id}","/reservoirs/gallery/upload-pictures/{id}",
-//                                "/reservoirs/gallery/delete/{id}", "/sendMail")
-//                        .hasAnyRole(RoleType.ADMIN.name())
-//                        .requestMatchers("/admin/ip/all", "/admin/ip/findByUser", "/admin/ip/lastDay",
-//                                "/admin/ip/thirtyDaysAgo", "/admin/ip/newForToday", "/admin/profiles",
-//                                "/admin/details/byId/{id}")
-//                        .hasAnyRole(RoleType.MODERATOR.name())
-//                        .anyRequest().authenticated()
         httpSecurity.authorizeHttpRequests(authorizeRequest -> authorizeRequest
 
                 // Static resources
@@ -154,6 +114,7 @@ public class SecurityConfiguration {
 
                 // Subscribe
                 .requestMatchers(
+                        "/poll/vote",
                         "/subscribe/send"
                 ).permitAll()
 
@@ -173,6 +134,8 @@ public class SecurityConfiguration {
 
                 // Admin - profiles
                 .requestMatchers(
+                        "/admin/settings/poll",
+                        "/admin/settings/poll/status",
                         "/admin/settings/seo",
                         "/admin/settings/seo/**",
                         "/profile/profiles"

@@ -45,7 +45,7 @@ public class SiteNoticeController {
 
     public static class NoticeForm {
         @NotNull
-        @Size(max = 160, message = "Заглавието може да бъде до 160 символа.")
+        @Size(max = 500, message = "Заглавието може да бъде до 500 символа.")
         private String title = "";
         @NotNull
         @Size(max = 1500, message = "Пояснението може да бъде до 1500 символа.")

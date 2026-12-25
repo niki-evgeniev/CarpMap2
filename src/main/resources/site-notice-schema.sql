@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS carpmap2_site_notice (
     id INT PRIMARY KEY,
-    title VARCHAR(160) NOT NULL,
+    title VARCHAR(500) NOT NULL,
     explanation VARCHAR(1500) NOT NULL,
     enabled BOOLEAN NOT NULL DEFAULT FALSE
 );

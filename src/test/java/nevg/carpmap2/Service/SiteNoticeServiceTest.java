@@ -18,14 +18,26 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SiteNoticeServiceTest {
     @Test
+    void expandsExistingTitleWithoutLosingContent() {
+        var jdbc = new JdbcTemplate(new DriverManagerDataSource("jdbc:h2:mem:noticeUpgrade;MODE=MySQL;DB_CLOSE_DELAY=-1", "sa", ""));
+        jdbc.execute("CREATE TABLE carpmap2_site_notice(id INT PRIMARY KEY, title VARCHAR(160) NOT NULL, explanation VARCHAR(1500), enabled BOOLEAN)");
+        jdbc.update("INSERT INTO carpmap2_site_notice VALUES (1, 'old', '', TRUE)");
+        var service = new SiteNoticeService(jdbc);
+        service.initialize();
+        assertEquals("old", service.current().title());
+        service.save("а".repeat(500), "", true);
+        assertEquals(500, service.current().title().length());
+    }
+
+    @Test
     void messageCanBeEnabledRenderedAndDisabledWithoutLosingItsText() {
         var datasource = new DriverManagerDataSource("jdbc:h2:mem:siteNoticeTest;MODE=MySQL;DB_CLOSE_DELAY=-1", "sa", "");
         var service = new SiteNoticeService(new JdbcTemplate(datasource));
         service.initialize();
         assertFalse(service.current().visible());
 
-        String explanation = "Email: info@example.com, <script>alert(1)</script>";
-        service.save("Важно съобщение", explanation, true);
+        String explanation = "Email: info@example.com, <script>alert(1)</script> <a href='https://carpmap.bg/about'>За нас</a> <a href='javascript:alert(1)'>X</a>";
+        service.save("Важно съобщение 👉 <a href=\"/#home-poll\">Гласувайте тук</a>", explanation, true);
         service.initialize();
         var notice = service.current();
         assertTrue(notice.visible());
@@ -44,6 +56,9 @@ class SiteNoticeServiceTest {
         var context = new WebContext(exchange, Locale.forLanguageTag("bg"), Map.of("siteNotice", notice));
         String html = engine.process("fragments/navbar", context);
         assertTrue(html.contains("Важно съобщение"));
+        assertTrue(html.contains("href=\"/#home-poll\">Гласувайте тук</a>"));
+        assertTrue(html.contains("href=\"https://carpmap.bg/about\""));
+        assertFalse(html.contains("href=\"javascript:"));
         assertTrue(html.contains("mailto:info@example.com"));
         assertFalse(html.contains("<script>alert(1)</script>"));
 

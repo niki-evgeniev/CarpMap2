@@ -71,7 +71,7 @@
     </script>
     <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
     <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
-    <link th:href="@{/css/index.css}" rel="stylesheet">
+    <link th:href="@{/css/index.css(v=2)}" rel="stylesheet">
 <th:block th:replace="~{fragments/page-seo}"></th:block>
 </head>
 <body class="rd-page home-page">
@@ -128,6 +128,9 @@
         </a>
     </nav>
         </section>
+    <th:block th:if="${poll != null}">
+        <section th:replace="~{fragments/poll :: home}"></section>
+    </th:block>
     <section class="home-section" aria-labelledby="gallery-heading">
         <div class="rd-card-heading home-section-heading">
             <div><h2 id="gallery-heading">Част от държавните язовири в България</h2><p class="rl-intro">Разгледайте подбрани снимки и информация за водоемите.</p></div>

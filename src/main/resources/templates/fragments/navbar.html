@@ -20,9 +20,10 @@
                     <a th:href="@{/info}" th:classappend="${currentUrl != null and currentUrl.startsWith('/info')} ? 'active'" class="nav-item nav-link"><i class="fas fa-chart-bar cm-nav-icon" aria-hidden="true"></i><span>Ниво и обем</span></a>
                     <a th:href="@{/blog}" th:classappend="${currentUrl != null and currentUrl.startsWith('/blog')} ? 'active'" class="nav-item nav-link"><i class="far fa-newspaper cm-nav-icon" aria-hidden="true"></i><span>Блог</span></a>
                     <a th:href="@{/about}" th:classappend="${currentUrl != null and currentUrl.startsWith('/about')} ? 'active'" class="nav-item nav-link"><i class="fas fa-info-circle cm-nav-icon" aria-hidden="true"></i><span>За нас</span></a>
-                    <div sec:authorize="isAuthenticated() and hasRole('MODERATOR')" class="nav-item dropdown cm-admin">
+                    <div sec:authorize="isAuthenticated() and hasAnyRole('MODERATOR','ADMIN')" class="nav-item dropdown cm-admin">
                         <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-cog cm-nav-icon" aria-hidden="true"></i><span>Admin Panel</span></button>
                         <div class="dropdown-menu dropdown-menu-end cm-admin-menu">
+                            <th:block sec:authorize="hasRole('MODERATOR')">
                             <a th:href="@{/reservoirs/add/reservoirAdd}" class="dropdown-item">Add Reservoir</a>
                             <a th:href="@{/fish-list-type/add/adding-fish}" class="dropdown-item">Add fish</a>
                             <a href="tour.html" class="dropdown-item">Add blog</a>
@@ -30,8 +31,10 @@
                             <a th:href="@{/admin/ip/all}" class="dropdown-item">Info IP</a>
                             <a th:href="@{/admin/server-info}" class="dropdown-item">Server info</a>
                             <a th:href="@{/admin/settings/message}" class="dropdown-item">Съобщение</a>
+                            </th:block>
+                            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/settings/poll}" class="dropdown-item">Анкета</a>
                             <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/settings/seo}" class="dropdown-item">SEO</a>
-                            <a th:href="@{/admin/settings/links}" class="dropdown-item">Линкове</a>
+                            <a sec:authorize="hasRole('MODERATOR')" th:href="@{/admin/settings/links}" class="dropdown-item">Линкове</a>
                         </div>
                     </div>
                     <a sec:authorize="!isAuthenticated()" th:href="@{/contact}" th:classappend="${currentUrl != null and currentUrl.startsWith('/contact')} ? 'active'" class="nav-item nav-link"><i class="far fa-envelope cm-nav-icon" aria-hidden="true"></i><span>Контакти</span></a>
@@ -47,7 +50,7 @@
     <div class="cm-site-notice-inner">
         
         <div class="cm-site-notice-copy">
-            <strong th:if="${!notice.title().isBlank()}"><i class="fas fa-info-circle cm-site-notice-icon" aria-hidden="true"></i><span th:text="${notice.title()}"></span></strong>
+            <strong th:if="${!notice.title().isBlank()}"><i class="fas fa-info-circle cm-site-notice-icon" aria-hidden="true"></i><th:block th:each="part : ${notice.titleParts()}"><a th:if="${part.href() != null}" th:href="${part.href()}" th:text="${part.text()}"></a><span th:if="${part.href() == null}" th:text="${part.text()}"></span></th:block></strong>
             <p th:if="${!notice.explanation().isBlank()}"><i th:if="${notice.title().isBlank()}" class="fas fa-info-circle cm-site-notice-icon" aria-hidden="true"></i><th:block th:each="part : ${notice.parts()}"><a th:if="${part.href() != null}" th:href="${part.href()}" th:text="${part.text()}"></a><span th:if="${part.href() == null}" th:text="${part.text()}"></span></th:block></p>
         </div>
     </div>

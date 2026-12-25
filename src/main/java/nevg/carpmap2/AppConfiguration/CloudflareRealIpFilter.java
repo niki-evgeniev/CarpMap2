@@ -3,7 +3,7 @@ package nevg.carpmap2.AppConfiguration;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 

@@ -22,11 +22,13 @@
     <div class="admin-form"><div class="alert alert-success" th:if="${noticeSaved}">Съобщението е запазено.</div>
         <form method="post" th:action="@{/admin/settings/message}" th:object="${noticeForm}" class="rd-card">
             <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}"><p class="mb-1" th:each="error : ${#fields.allErrors()}" th:text="${error}"></p></div>
-            <label for="noticeTitle" class="form-label fw-bold">Заглавие — удебелен текст</label>
-            <input id="noticeTitle" th:field="*{title}" maxlength="160" class="form-control mb-3">
+            <label for="noticeTitle" class="form-label fw-bold">Заглавие — до 500 символа</label>
+            <input id="noticeTitle" th:field="*{title}" maxlength="500" class="form-control mb-3">
             <label for="noticeExplanation" class="form-label">Пояснение</label>
             <textarea id="noticeExplanation" th:field="*{explanation}" maxlength="1500" rows="5" class="form-control"></textarea>
-            <small class="rd-muted d-block mt-2 mb-3">Имейлите и телефоните с +359 стават кликаеми.</small>
+            <small class="rd-muted d-block mt-2 mb-3">И в двете полета може да добавяте връзки с адрес, започващ с / или https://.
+                Пример за анкетата <code>&lt;a href="/#home-poll"&gt;Гласувайте тук&lt;/a&gt;</code>.
+                Имейлите и телефоните с +359 стават кликаеми.</small>
             <div class="form-check form-switch mb-4">
                 <input id="noticeEnabled" type="checkbox" th:field="*{enabled}" class="form-check-input">
                 <label for="noticeEnabled" class="form-check-label">Показвай съобщението</label>

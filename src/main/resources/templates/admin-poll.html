@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Анкета | CarpMap.bg</title>
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/admin-pages.css}" rel="stylesheet">
+</head>
+<body class="rd-page cm-admin-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
+</div>
+<main class="admin-page-background"><div class="rd-main rl-main admin-page-main">
+    <header class="admin-heading">
+        <h1><i class="fas fa-poll" aria-hidden="true"></i> Анкета</h1>
+        <p class="rl-intro">На началната страница се вижда само една анкета. Публикуването спира предишната и запазва гласовете ѝ.</p>
+    </header>
+    <div class="admin-form">
+        <div th:if="${saved}" class="alert alert-success" th:text="${saved}"></div>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+        <div th:if="${polls.isEmpty() or !polls.get(0).enabled()}" class="alert alert-info">В момента няма активна анкета.</div>
+        <section class="rd-card mb-3" th:each="poll : ${polls}">
+            <h2 class="text-break" th:text="${poll.question()}"></h2>
+            <form method="post" th:action="@{/admin/settings/poll/status}" class="d-flex flex-wrap gap-2 align-items-end my-3">
+                <input type="hidden" name="id" th:value="${poll.id()}">
+                <label>Показвай на началната страница
+                    <select class="form-select mt-1" name="enabled">
+                        <option value="false" th:selected="${!poll.enabled()}">false — спряна</option>
+                        <option value="true" th:selected="${poll.enabled()}">true — активна</option>
+                    </select>
+                </label>
+                <button class="rl-button" type="submit">Запази</button>
+            </form>
+            <a th:href="|#results-${poll.id()}|" class="d-inline-flex align-items-center gap-2">
+                <i class="fas fa-chart-bar" aria-hidden="true"></i> Виж резултатите
+                <span th:text="|· Участници: ${poll.total()}|"></span>
+            </a>
+        </section>
+        <form method="post" th:action="@{/admin/settings/poll}" class="rd-card">
+            <h2 class="mb-3">Нова анкета</h2>
+            <label for="question" class="form-label">Въпрос</label>
+            <input id="question" class="form-control mb-3" name="question" maxlength="240" required th:value="${question}" placeholder="Харесва ли ви новият сайт?">
+            <label for="answers" class="form-label">Отговори — по един на ред, от 2 до 20</label>
+            <textarea id="answers" class="form-control" rows="5" name="answers" required maxlength="2440" th:text="${answers}" placeholder="Да&#10;Не"></textarea>
+            <small class="rd-muted">До 120 знака за всеки отговор.</small>
+            <label for="maxChoices" class="form-label d-block mt-3">Колко отговора може да избере един участник?</label>
+            <input id="maxChoices" class="form-control mb-3" type="number" min="1" max="20" required name="maxChoices" th:value="${maxChoices ?: 1}">
+            <button type="submit" class="rl-button">Създай изключена анкета</button>
+        </form>
+        <section class="mt-4" aria-labelledby="results-heading">
+            <h2 id="results-heading" class="mb-3"><i class="fas fa-chart-bar" aria-hidden="true"></i> Резултати от анкетите</h2>
+            <p th:if="${polls.isEmpty()}" class="rd-muted">Все още няма създадени анкети.</p>
+            <article th:each="poll : ${polls}" th:id="|results-${poll.id()}|" class="rd-card mb-3" style="scroll-margin-top: 100px">
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                    <span class="badge" th:classappend="${poll.enabled() ? 'bg-success' : 'bg-secondary'}"
+                          th:text="${poll.enabled() ? 'Активна' : 'Спряна'}"></span>
+                    <strong th:text="|Участници: ${poll.total()}|"></strong>
+                    <small class="rd-muted" th:text="|Максимален брой избори: ${poll.maxChoices()}|"></small>
+                </div>
+                <h3 class="h5 text-break" th:text="${poll.question()}"></h3>
+                <p class="rd-muted" th:if="${poll.total() == 0}">Все още няма гласове.</p>
+                <div th:replace="~{fragments/poll :: results(${poll})}"></div>
+            </article>
+        </section>
+    </div>
+</div></main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
+<th:block th:replace="~{fragments/js}"></th:block>
+</body>
+</html>

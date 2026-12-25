@@ -19,7 +19,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.ModelAndView;
 import oshi.SystemInfo;
 import oshi.hardware.CentralProcessor;
@@ -36,7 +35,6 @@ import java.util.List;
 public class AdminController {
 
     private final ProfileService profileService;
-    private final RestTemplate restTemplate;
     private final SystemInfo systemInfo;
     private final ServerInfoService serverInfoService;
     private final IpAddressService ipAddressService;
@@ -44,12 +42,11 @@ public class AdminController {
     private final HttpServletRequest request;
 
 
-    public AdminController(ProfileService profileService, RestTemplate restTemplate,
+    public AdminController(ProfileService profileService,
                            SystemInfo systemInfo, ServerInfoService serverInfoService,
                            IpAddressService ipAddressService, AppInfo appInfo,
                            HttpServletRequest request) {
         this.profileService = profileService;
-        this.restTemplate = restTemplate;
         this.systemInfo = systemInfo;
         this.serverInfoService = serverInfoService;
         this.ipAddressService = ipAddressService;
@@ -114,8 +111,6 @@ public class AdminController {
 
     @GetMapping("server-info")
     public ModelAndView getServerInfo(Model model) {
-//        String health = restTemplate.getForObject("http://localhost:8080/actuator/health", String.class);
-//        String metric = restTemplate.getForObject("http://localhost:8080/actuator/metrics", String.class);
 
         return getModelAndView();
     }

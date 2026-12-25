@@ -22,7 +22,6 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.ModelAndView;
 import oshi.SystemInfo;
 
@@ -43,9 +42,6 @@ class AdminControllerTest {
 
     @Mock
     private ProfileService profileService;
-
-    @Mock
-    private RestTemplate restTemplate;
 
     @Mock
     private ServerInfoService serverInfoService;
@@ -81,7 +77,6 @@ class AdminControllerTest {
 
         adminController = new AdminController(
                 profileService,
-                restTemplate,
                 new SystemInfo(),
                 serverInfoService,
                 ipAddressService,

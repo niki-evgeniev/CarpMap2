@@ -5,12 +5,10 @@ import nevg.carpmap2.Models.Entity.SendEmail;
 import nevg.carpmap2.Repository.SendEmailRepository;
 import nevg.carpmap2.Service.MailjetService;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.util.List;
 import java.util.Map;
@@ -31,26 +29,26 @@ public class MailjetServiceImpl implements MailjetService {
 
     private final SendEmailRepository sendEmailRepository;
 
-    public MailjetServiceImpl(SendEmailRepository sendEmailRepository) {
+    private final RestClient restClient;
+
+    public MailjetServiceImpl(SendEmailRepository sendEmailRepository, RestClient restClient) {
+        this.restClient = restClient;
         this.sendEmailRepository = sendEmailRepository;
     }
 
     @Override
     public String sendEmail(MailSendDTO mailSendDTO) {
-        RestTemplate restTemplate = new RestTemplate();
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.setBasicAuth(apiKey, secretKey);
-        headers.setContentType(MediaType.APPLICATION_JSON);
-
-        HttpEntity<Object> request = mapMailjetEmail(mailSendDTO, headers);
-
         try {
-            ResponseEntity<String> response = restTemplate.postForEntity(
-                    "https://api.mailjet.com/v3.1/send",
-                    request,
-                    String.class
-            );
+            ResponseEntity<String> response = restClient.post()
+                    .uri("https://api.mailjet.com/v3.1/send")
+                    .headers(headers -> headers.setBasicAuth(apiKey, secretKey))
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(mapMailjetEmail(mailSendDTO))
+                    .retrieve()
+                    .onStatus(status -> status.isError(), (request, result) -> {
+                        // Handle HTTP errors through the status check below.
+                    })
+                    .toEntity(String.class);
 
             String responseBody = response.getBody();
 
@@ -75,7 +73,7 @@ public class MailjetServiceImpl implements MailjetService {
     }
 
 
-    private HttpEntity<Object> mapMailjetEmail(MailSendDTO mailSendDTO, HttpHeaders headers) {
+    private Map<String, Object> mapMailjetEmail(MailSendDTO mailSendDTO) {
 //        mailSendDTO.setTextContent(mailSendDTO.getHtmlContent());
         String plainText = mailSendDTO.getHtmlContent() != null
                 ? mailSendDTO.getHtmlContent()
@@ -86,7 +84,7 @@ public class MailjetServiceImpl implements MailjetService {
                 .trim()
                 : "";
 
-        Map<String, Object> body = Map.of(
+        return Map.of(
                 "Messages", List.of(
                         Map.of(
                                 "From", Map.of("Email", fromEmail, "Name", fromName),
@@ -101,9 +99,6 @@ public class MailjetServiceImpl implements MailjetService {
                         )
                 )
         );
-
-        HttpEntity<Object> request = new HttpEntity<>(body, headers);
-        return request;
     }
 
     private String wrapHtml(String content) {

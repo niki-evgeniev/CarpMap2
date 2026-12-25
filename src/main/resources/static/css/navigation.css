@@ -94,7 +94,8 @@
 .cm-site-notice-copy { min-width: 0; overflow-wrap: anywhere; line-height: 1.5; text-align: center; }
 .cm-site-notice-copy strong { display: block; color: #13357b; font-size: 1.05rem; }
 .cm-site-notice-copy p { margin: 0; white-space: pre-wrap; }
-.cm-site-notice-copy a { color: #13357b; text-decoration: underline; font-weight: 600; }
+.cm-site-notice-copy a { color: #0758b5; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.cm-site-notice-copy a:hover { color: #073475; }
 @media (min-width:1200px) and (hover:hover) and (pointer:fine) {
     body:has(.cm-site-notice) .cm-nav-shell { min-height: 66px; height: auto; }
     body:has(.cm-site-notice) .cm-navbar:not(.sticky-top) { position: relative; inset: auto; background: #70a9ff; border-bottom-color: #5d94e0; }
