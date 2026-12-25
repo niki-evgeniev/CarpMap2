@@ -40,3 +40,5 @@ out/
 /videoApp/
 *.mp4
 /application-local.yaml
+
+/profile-photos/

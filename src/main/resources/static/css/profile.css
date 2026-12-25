@@ -93,3 +93,35 @@
     .profile-menu svg { display: none; }
     .cm-profile dl { grid-template-columns: 1fr; }
 }
+
+.profile-avatar-wrap { position: relative; flex: none; }
+#profile-avatar { width: 104px; height: 104px; border: 4px solid white; border-radius: 50%; object-fit: cover; }
+.photo-camera {
+    position: absolute; right: -5px; bottom: -3px;
+    width: 40px; height: 40px; border-radius: 50%; border: 2px solid white;
+    background: var(--rd-blue); color: white; font-size: 18px;
+}
+.photo-camera:hover { background: #007f89; }
+.photo-trigger { display: flex; gap: 12px; align-items: center; padding: 14px 18px; border: 1px dashed #7ca6ca; color: var(--rd-blue); background: #eef7ff; border-radius: 12px; font-weight: 600; }
+.photo-trigger:hover, .photo-drop:hover, .photo-drop.over { background: #e0f2ff; border-color: var(--rd-blue); }
+#photo-editor { width: min(440px, 94vw); max-height: 94dvh; padding: 0; border: 0; border-radius: 18px; color: var(--rd-ink); margin: auto; }
+#photo-editor::backdrop { background: #061c39a6; backdrop-filter: blur(4px); }
+#photo-editor form { margin: 0; padding: clamp(16px,4vw,26px); }
+#photo-editor h2 { margin-bottom: 20px; }
+.photo-drop, .has-photo .photo-crop { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.photo-drop { padding: 28px 10px; border: 2px dashed #93b7d3; border-radius: 14px; cursor: pointer; color: var(--rd-blue); background: #f0f8ff; }
+.photo-drop:focus-within { outline: 3px solid #4285db; }
+.photo-drop i { font-size: 38px; }
+.photo-drop small, .photo-crop small { color: var(--rd-muted); }
+.photo-crop, .has-photo .photo-drop :is(span, small, i) { display: none; }
+.has-photo .photo-drop { padding: 8px; margin-top: 16px; }
+.photo-crop canvas { width: min(100%, 260px, 38dvh); height: auto; border-radius: 50%; cursor: grab; touch-action: none; box-shadow: 0 0 0 4px #dceef9; margin: 5px 0 14px; }
+.photo-crop canvas:active { cursor: grabbing; }
+.photo-crop label { display: flex; gap: 10px; align-items: center; }
+.photo-crop input { accent-color: var(--rd-blue); }
+#photo-editor [role=status] { margin: 16px 0; color: #98311e; }
+#photo-editor button { width: auto; padding: 11px 14px; border-radius: 9px; }
+@media (max-width: 600px) {
+    #profile-avatar { width: 68px; height: 68px; border-width: 3px; }
+    .photo-camera { width: 34px; height: 34px; font-size: 15px; }
+}

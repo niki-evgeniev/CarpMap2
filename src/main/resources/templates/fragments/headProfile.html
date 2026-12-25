@@ -1,6 +1,12 @@
 <header class="profile-cover" th:with="first=*{firstName ?: ''}, last=*{lastName ?: ''}">
-    <div class="profile-monogram" aria-hidden="true"
+    <div class="profile-avatar-wrap">
+        <img id="profile-avatar" th:hidden="${!hasPhoto}" th:src="${hasPhoto} ? @{/profile/photo/{id}(id=*{id})} : null" alt="Профилна снимка">
+        <div th:hidden="${hasPhoto}" class="profile-monogram" aria-hidden="true"
          th:text="${#strings.isEmpty(first + last) ? 'CM' : (first.isEmpty() ? '' : first.substring(0,1)) + (last.isEmpty() ? '' : last.substring(0,1))}"></div>
+        <button th:if="${ownProfile}" type="button" class="photo-camera" data-photo-open aria-label="Смени профилната снимка">
+            <i class="bi bi-camera-fill" aria-hidden="true"></i>
+        </button>
+    </div>
     <div class="profile-identity">
         <h1 th:text="${#strings.isEmpty(first + last) ? profileInfoDTO.username : first + ' ' + last}"></h1>
         <span th:text="|@*{username}|"></span>
