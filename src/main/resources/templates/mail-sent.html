@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Изпратени писма | CarpMap.bg</title>
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <link href="/css/reservoirsDetailsNew.css" rel="stylesheet">
+    <link href="/css/reservoir-list.css" rel="stylesheet">
+    <link href="/css/admin-pages.css" rel="stylesheet">
+    <link href="/css/mail-sent.css" rel="stylesheet">
+</head>
+<body class="rd-page cm-admin-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
+</div>
+<main class="admin-page-background">
+    <div class="rd-main rl-main admin-page-main">
+        <header class="admin-heading d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h1><i class="far fa-paper-plane" aria-hidden="true"></i> Изпратени</h1>
+                <p class="rl-intro" th:text="|Общо писма: ${messages.totalElements}|"></p>
+            </div>
+            <a class="rl-button" th:href="@{/sendMail}"><i class="fas fa-plus" aria-hidden="true"></i> Ново писмо</a>
+        </header>
+        <p class="rd-card text-center" th:if="${messages.empty}">Все още няма изпратени писма.</p>
+        <div class="sent-list" th:unless="${messages.empty}">
+            <table class="sent-table" aria-label="Изпратени писма">
+                <thead><tr><th scope="col">Дата и час</th><th scope="col">Получател</th><th scope="col">Тема и съобщение</th></tr></thead>
+                <tbody>
+                <tr th:each="mail : ${messages.content}">
+                    <td th:text="${mail.sentAt() == null ? '—' : #temporals.format(mail.sentAt(), 'dd.MM.yyyy HH:mm')}"></td>
+                    <td><span class="sent-label">До </span><span th:text="${mail.email()}"></span></td>
+                    <td>
+                        <details>
+                            <summary th:text="${#strings.isEmpty(mail.subject()) ? '(Без тема)' : mail.subject()}"></summary>
+                            <div class="sent-text" th:text="${mail.text()}"></div>
+                        </details>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="d-flex flex-wrap gap-3 justify-content-center align-items-center" aria-label="Страници" th:if="${messages.totalPages > 1}">
+            <a class="rl-button" th:if="${messages.hasPrevious()}" th:href="@{/mail/sent(page=${messages.number - 1})}">Назад</a>
+            <span th:text="|Страница ${messages.number + 1} от ${messages.totalPages}|"></span>
+            <a class="rl-button" th:if="${messages.hasNext()}" th:href="@{/mail/sent(page=${messages.number + 1})}">Напред</a>
+        </nav>
+    </div>
+</main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
+<th:block th:replace="~{fragments/js}"></th:block>
+</body>
+</html>

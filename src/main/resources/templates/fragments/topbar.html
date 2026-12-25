@@ -20,6 +20,7 @@
                     <a th:href="@{/profile/details}" class="dropdown-item"><i class="far fa-user" aria-hidden="true"></i> Профил</a>
                     <a th:href="@{/mail}" class="dropdown-item"><i class="far fa-envelope" aria-hidden="true"></i> Поща</a>
                     <a th:href="@{/sendMail}" class="dropdown-item"><i class="far fa-paper-plane" aria-hidden="true"></i> Изпрати поща</a>
+                    <a sec:authorize="hasRole('ADMIN')" th:href="@{/mail/sent}" class="dropdown-item"><i class="fas fa-envelope-open-text" aria-hidden="true"></i> Изпратени</a>
                     <form th:method="POST" th:action="@{/users/logout}" class="cm-logout-form">
                         <button class="dropdown-item" type="submit"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Изход</button>
                     </form>

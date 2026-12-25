@@ -146,6 +146,7 @@ public class SecurityConfiguration {
                         "/reservoirs/gallery/{id}",
                         "/reservoirs/gallery/upload-pictures/{id}",
                         "/reservoirs/gallery/delete/{id}",
+                        "/mail/sent",
                         "/sendMail"
                 ).hasAnyRole(RoleType.ADMIN.name())
 
