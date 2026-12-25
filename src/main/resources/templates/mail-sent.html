@@ -43,11 +43,7 @@
                 </tbody>
             </table>
         </div>
-        <nav class="d-flex flex-wrap gap-3 justify-content-center align-items-center" aria-label="Страници" th:if="${messages.totalPages > 1}">
-            <a class="rl-button" th:if="${messages.hasPrevious()}" th:href="@{/mail/sent(page=${messages.number - 1})}">Назад</a>
-            <span th:text="|Страница ${messages.number + 1} от ${messages.totalPages}|"></span>
-            <a class="rl-button" th:if="${messages.hasNext()}" th:href="@{/mail/sent(page=${messages.number + 1})}">Напред</a>
-        </nav>
+        <nav th:replace="~{fragments/mail-pagination :: pager(${messages}, '/mail/sent')}"></nav>
     </div>
 </main>
 <footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
