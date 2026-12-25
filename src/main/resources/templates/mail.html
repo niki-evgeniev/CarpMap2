@@ -8,6 +8,7 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta name="keywords" content="website">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
 </head>
 <body>
 <th:block th:replace="~{fragments/topbar}"></th:block>
@@ -69,31 +70,29 @@
             </div>
         </div>
     </section>
-    <nav th:if="${allContact.totalPages > 1}" aria-label="Страници на пощата" class="text-center mb-4"
-         th:with="current=${allContact.number}, last=${allContact.totalPages - 1},
-                  start=${current == 0 ? 0 : (current == last and last > 1 ? last - 2 : current - 1)},
-                  end=${start + 2 > last ? last : start + 2}">
-        <div class="small text-muted mb-2" th:text="|Страница ${current + 1} от ${last + 1}|"></div>
-        <ul class="pagination justify-content-center flex-wrap mb-0">
-            <li class="page-item" th:classappend="${current == 0} ? 'disabled'">
-                <a class="page-link px-2" aria-label="Първа страница" title="Първа страница"
-                   th:href="${current > 0} ? @{/mail(page=${0})}">«</a>
+    <nav th:if="${allContact.totalPages > 1}" aria-label="Страници на пощата"
+         class="rl-pagination mb-4" style="--rd-blue: var(--bs-primary, #13357b); --rd-border: #d7e2eb"
+         th:with="current=${allContact.number}, last=${allContact.totalPages - 1}">
+        <ul class="pagination text-center">
+            <li class="page-item" th:if="${current > 0}">
+                <a class="page-link" aria-label="Предишна страница" th:href="@{/mail(page=${current - 1})}">←</a>
             </li>
-            <li class="page-item" th:classappend="${current == 0} ? 'disabled'">
-                <a class="page-link px-2" aria-label="Предишна страница" title="Предишна страница"
-                   th:href="${current > 0} ? @{/mail(page=${current - 1})}">‹</a>
+            <li class="page-item" th:classappend="${current == 0} ? 'active'">
+                <a class="page-link" th:href="@{/mail(page=0)}" th:attr="aria-current=${current == 0 ? 'page' : null}">1</a>
             </li>
-            <li class="page-item" th:each="i : ${#numbers.sequence(start, end)}" th:classappend="${i == current} ? 'active'">
-                <span th:if="${i == current}" class="page-link px-2" aria-current="page" th:text="${i + 1}"></span>
-                <a th:unless="${i == current}" class="page-link px-2" th:href="@{/mail(page=${i})}" th:text="${i + 1}"></a>
+            <li th:if="${current > 2}"><span class="page-link">...</span></li>
+            <li th:each="i : ${#numbers.sequence(current - 1, current + 1)}" th:if="${i > 0 and i < last}"
+                class="page-item" th:classappend="${i == current} ? 'active'">
+                <a class="page-link" th:href="@{/mail(page=${i})}" th:text="${i + 1}"
+                   th:attr="aria-current=${current == i ? 'page' : null}"></a>
             </li>
-            <li class="page-item" th:classappend="${current == last} ? 'disabled'">
-                <a class="page-link px-2" aria-label="Следваща страница" title="Следваща страница"
-                   th:href="${current < last} ? @{/mail(page=${current + 1})}">›</a>
+            <li th:if="${current < last - 2}"><span class="page-link">...</span></li>
+            <li class="page-item" th:classappend="${current == last} ? 'active'">
+                <a class="page-link" th:href="@{/mail(page=${last})}" th:text="${last + 1}"
+                   th:attr="aria-current=${current == last ? 'page' : null}"></a>
             </li>
-            <li class="page-item" th:classappend="${current == last} ? 'disabled'">
-                <a class="page-link px-2" aria-label="Последна страница" title="Последна страница"
-                   th:href="${current < last} ? @{/mail(page=${last})}">»</a>
+            <li class="page-item" th:if="${current < last}">
+                <a class="page-link" aria-label="Следваща страница" th:href="@{/mail(page=${current + 1})}">→</a>
             </li>
         </ul>
     </nav>
