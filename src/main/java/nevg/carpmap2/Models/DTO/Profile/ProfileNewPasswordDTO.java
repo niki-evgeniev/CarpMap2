@@ -7,16 +7,16 @@ public class ProfileNewPasswordDTO {
 
     private Long id;
 
-    @NotEmpty(message = "old Password name field information must not be empty")
+    @NotEmpty(message = "Въведете парола.")
     @Size(min = 1, max = 50)
     private String currentPassword;
 
-    @NotEmpty(message = "Password name field information must not be empty")
-    @Size(min = 5, max = 50)
+    @NotEmpty(message = "Въведете парола.")
+    @Size(min = 5, max = 50, message = "Паролата трябва да съдържа между 5 и 50 знака.")
     private String newPassword;
 
-    @NotEmpty(message = "Password name field information must not be empty")
-    @Size(min = 5, max = 50)
+    @NotEmpty(message = "Въведете парола.")
+    @Size(min = 5, max = 50, message = "Паролата трябва да съдържа между 5 и 50 знака.")
     private String confirmNewPassword;
 
     public ProfileNewPasswordDTO() {

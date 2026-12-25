@@ -39,6 +39,9 @@ class ProfileControllerTest {
     @Mock
     private BindingResult bindingResult;
 
+    @Mock
+    private nevg.carpmap2.Repository.UserRepository users;
+
     @InjectMocks
     private ProfileController profileController;
 

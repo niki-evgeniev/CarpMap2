@@ -1,60 +1,54 @@
 package nevg.carpmap2.Models.DTO.Profile;
 
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public class ProfileEditDTO {
 
     private Long id;
 
-    @NotEmpty(message = "first name information must not be empty")
-    @Size(min = 3, max = 30, message = "first name length must be between 3 and 30 character!")
+    @NotBlank(message = "Полето е задължително.")
+    @Size(max = 30, message = "Позволени са до 30 символа.")
     private String firstName;
 
-    @NotEmpty(message = "Last name information must not be empty")
-    @Size(min = 3, max = 30, message = "Last name length must be between 3 and 30 character!")
+    @NotBlank(message = "Полето е задължително.")
+    @Size(max = 30, message = "Позволени са до 30 символа.")
     private String lastName;
 
-    @NotEmpty(message = "About field must not be empty")
-    @Size(min = 3, max = 240, message = "About field length must be between 3 and 240 character!")
+    @Size(max = 240, message = "Позволени са до 240 символа.")
     private String about;
 
-    @NotEmpty(message = "Job field must not be empty")
-    @Size(min = 3, max = 240, message = "Job field length must be between 3 and 240 character!")
+    @Size(max = 240, message = "Позволени са до 240 символа.")
     private String job;
 
-    @NotEmpty(message = "Team field information must not be empty")
-    @Size(min = 1, max = 50, message = "Team field length must be between 1 and 50 character!")
+    @Size(max = 50, message = "Позволени са до 50 символа.")
     private String team;
 
-    @NotEmpty(message = "Country name field information must not be empty")
-    @Size(min = 3, max = 20, message = "Country name field length must be between 3 and 20 character!")
+    @Size(max = 50, message = "Позволени са до 50 символа.")
     private String country;
 
-    @NotEmpty(message = "City name field information must not be empty")
-    @Size(min = 3, max = 50, message = "City name field length must be between 3 and 50 character!")
+    @Size(max = 50, message = "Позволени са до 50 символа.")
     private String city;
 
-    @NotEmpty(message = "Phone name field information must not be empty")
-    @Size(min = 3, max = 20, message = "Phone name field length must be between 3 and 20 character!")
+    @Size(max = 20, message = "Позволени са до 20 символа.")
     private String phoneNumber;
 
-    @NotEmpty(message = "Email name field  information must not be empty")
-    @Size(min = 3, max = 100, message = "Email name field length must be between 3 and 20 character!")
-    @Email
+    @NotBlank(message = "Полето е задължително.")
+    @Email(message = "Въведете валиден имейл.")
+    @Size(max = 100, message = "Позволени са до 100 символа.")
     private String email;
 
-    @Size(min = 0, max = 200, message = "Facebook name field length must be between 3 and 200 character!")
+    @Size(max = 200, message = "Позволени са до 200 символа.")
     private String facebook;
 
-    @Size(min = 0, max = 200, message = "Instagram name field length must be between 3 and 200 character!")
+    @Size(max = 200, message = "Позволени са до 200 символа.")
     private String instagram;
 
-    @Size(min = 0, max = 200, message = "LinkedIn name field length must be between 3 and 200 character!")
+    @Size(max = 200, message = "Позволени са до 200 символа.")
     private String linkedIn;
 
-    @Size(min = 0, max = 200, message = "Twitter name field length must be between 3 and 200 character!")
+    @Size(max = 200, message = "Позволени са до 200 символа.")
     private String twitter;
 
     public ProfileEditDTO() {

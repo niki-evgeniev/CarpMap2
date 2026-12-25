@@ -62,6 +62,9 @@ class ProfileServiceImplTest {
     @Mock
     private UserDetails userDetails;
 
+    @Mock(answer = org.mockito.Answers.RETURNS_DEEP_STUBS)
+    private nevg.carpmap2.Service.ProfilePreferences preferences;
+
     @InjectMocks
     private ProfileServiceImpl profileService;
 
@@ -108,7 +111,7 @@ class ProfileServiceImplTest {
 
         when(userDetails.getUsername()).thenReturn("admin");
         when(userRepository.findByUsername("admin")).thenReturn(Optional.of(user));
-        when(modelMapper.map(Optional.of(user), ProfileInfoDTO.class)).thenReturn(mappedProfile);
+        when(modelMapper.map(user, ProfileInfoDTO.class)).thenReturn(mappedProfile);
 
         ProfileInfoDTO result = profileService.findProfile(userDetails);
 
@@ -134,7 +137,7 @@ class ProfileServiceImplTest {
         ProfileInfoDTO mappedProfile = new ProfileInfoDTO();
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(modelMapper.map(Optional.of(user), ProfileInfoDTO.class)).thenReturn(mappedProfile);
+        when(modelMapper.map(user, ProfileInfoDTO.class)).thenReturn(mappedProfile);
 
         ProfileInfoDTO result = profileService.findProfileById(1L);
 
@@ -161,12 +164,12 @@ class ProfileServiceImplTest {
         User existingUser = createUser(1L, "original", List.of(userRole));
         existingUser.setPassword("encoded-old");
         existingUser.setCreateOn(LocalDate.of(2024, 1, 1));
-        User mappedUser = new User();
+        existingUser.setPhoneNumber("old");
         ProfileEditDTO profileEditDTO = new ProfileEditDTO();
         profileEditDTO.setId(1L);
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(existingUser));
-        when(modelMapper.map(profileEditDTO, User.class)).thenReturn(mappedUser);
+        profileEditDTO.setPhoneNumber("new");
 
         profileService.editUser(profileEditDTO);
 
@@ -174,6 +177,7 @@ class ProfileServiceImplTest {
         verify(userRepository).save(userCaptor.capture());
         User savedUser = userCaptor.getValue();
 
+        assertEquals("new", savedUser.getPhoneNumber());
         assertEquals("original", savedUser.getUsername());
         assertEquals("encoded-old", savedUser.getPassword());
         assertEquals(LocalDate.of(2024, 1, 1), savedUser.getCreateOn());
@@ -259,7 +263,7 @@ class ProfileServiceImplTest {
         User user = createUser(1L, "user", List.of(userRole));
         ProfileChangeRoleDTO roleDTO = createChangeRoleDTO(RoleType.MODERATOR);
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(userRoleRepository.findAll()).thenReturn(List.of(adminRole, moderatorRole, userRole));
+        when(userRoleRepository.findAll()).thenReturn(List.of(userRole, adminRole, moderatorRole));
 
         profileService.changeRoles(roleDTO);
 
@@ -272,7 +276,7 @@ class ProfileServiceImplTest {
         User user = createUser(1L, "user", List.of(userRole));
         ProfileChangeRoleDTO roleDTO = createChangeRoleDTO(RoleType.ADMIN);
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(userRoleRepository.findAll()).thenReturn(List.of(adminRole, moderatorRole, userRole));
+        when(userRoleRepository.findAll()).thenReturn(List.of(userRole, adminRole, moderatorRole));
 
         profileService.changeRoles(roleDTO);
 
@@ -285,7 +289,7 @@ class ProfileServiceImplTest {
         User user = createUser(1L, "user", List.of(adminRole, moderatorRole, userRole));
         ProfileChangeRoleDTO roleDTO = createChangeRoleDTO(RoleType.USER);
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(userRoleRepository.findAll()).thenReturn(List.of(adminRole, moderatorRole, userRole));
+        when(userRoleRepository.findAll()).thenReturn(List.of(userRole, adminRole, moderatorRole));
 
         profileService.changeRoles(roleDTO);
 

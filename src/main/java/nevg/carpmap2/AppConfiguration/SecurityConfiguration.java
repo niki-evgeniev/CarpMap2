@@ -134,6 +134,7 @@ public class SecurityConfiguration {
 
                 // Admin - profiles
                 .requestMatchers(
+                        "/admin/details/byId/{id}",
                         "/admin/settings/poll",
                         "/admin/settings/poll/status",
                         "/admin/settings/seo",
@@ -159,8 +160,7 @@ public class SecurityConfiguration {
                         "/admin/ip/newForToday",
                         "/admin/profiles",
                         "/admin/settings/message",
-                        "/admin/settings/links",
-                        "/admin/details/byId/{id}"
+                        "/admin/settings/links"
                 ).hasAnyRole(RoleType.MODERATOR.name())
 
                 // Everything else

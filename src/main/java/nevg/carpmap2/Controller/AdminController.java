@@ -74,6 +74,7 @@ public class AdminController {
         return modelAndView;
     }
 
+    @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN') and !@userRepository.existsByIdAndUsername(#id, authentication.name)")
     @PostMapping("change-roles/{id}")
     public ModelAndView changeUserRoles(@Valid ProfileChangeRoleDTO profileChangeRoleDTO,
                                         @PathVariable("id") Long id,
@@ -81,7 +82,8 @@ public class AdminController {
                                         BindingResult bindingResult) {
 
         boolean checkIsAdmin = checkForAdminRole(userDetails);
-        if (checkIsAdmin && !bindingResult.hasErrors()) {
+        if (checkIsAdmin && !bindingResult.hasErrors() && profileChangeRoleDTO.getRoleType() != null) {
+            profileChangeRoleDTO.setId(id);
             profileService.changeRoles(profileChangeRoleDTO);
         }
         return new ModelAndView("redirect:/admin/details/byId/" + id);

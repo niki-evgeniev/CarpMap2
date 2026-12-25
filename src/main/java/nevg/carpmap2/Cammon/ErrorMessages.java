@@ -21,10 +21,10 @@ public class ErrorMessages {
             "USERNAME to edit is not found %n";
 
     public static final String NEW_PASSWORD_NOT_MATCH =
-            "NEW PASSWORDS NOT MATCH %n";
+            "Новата парола и потвърждението не съвпадат.";
 
     public static final String OLD_PASSWORD_NOT_MATCH =
-            "OLD PASSWORD NOT MATCH %n";
+            "Текущата парола е грешна.";
 
     public static final String ERROR_DUPLICATE_IP_LOGGER =
             "ERROR : DUPLICATE IP ADDRESS IN DB - DELETED DUPLICATE";

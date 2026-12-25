@@ -14,12 +14,32 @@
     </div>
     <div class="profile-social">
         <a th:if="*{!#strings.isEmpty(facebook)}" th:href="*{facebook}" target="_blank" rel="noopener noreferrer"
-           aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+           aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8H18V2.3A24 24 0 0 0 15 2c-3.1 0-5 1.9-5 5.2v2.3H7V13h3v9z"/>
+            </svg></a>
         <a th:if="*{!#strings.isEmpty(instagram)}" th:href="*{instagram}" target="_blank" rel="noopener noreferrer"
-           aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+           aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4.25"/>
+                <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" stroke="none"/>
+            </svg></a>
         <a th:if="*{!#strings.isEmpty(twitter)}" th:href="*{twitter}" target="_blank" rel="noopener noreferrer"
            aria-label="Twitter"><i class="bi bi-twitter"></i></a>
         <a th:if="*{!#strings.isEmpty(linkedIn)}" th:href="*{linkedIn}" target="_blank" rel="noopener noreferrer"
            aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <button th:if="${ownProfile and #strings.isEmpty(profileInfoDTO.facebook)}" type="button" class="social-add"
+                data-profile-field="facebook" aria-label="Добави Facebook" title="Добави Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8H18V2.3A24 24 0 0 0 15 2c-3.1 0-5 1.9-5 5.2v2.3H7V13h3v9z"/>
+            </svg>
+        </button>
+        <button th:if="${ownProfile and #strings.isEmpty(profileInfoDTO.instagram)}" type="button" class="social-add"
+                data-profile-field="instagram" aria-label="Добави Instagram" title="Добави Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4.25"/>
+                <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" stroke="none"/>
+            </svg>
+        </button>
     </div>
 </header>

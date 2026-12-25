@@ -15,6 +15,10 @@ import java.time.LocalDateTime;
 public class ProfileInfoDTO {
 
     private Long id;
+    private String about;
+
+    public String getAbout() { return about; }
+    public void setAbout(String about) { this.about = about; }
 
     private String username;
 

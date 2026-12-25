@@ -80,7 +80,7 @@
     .profile-identity { flex: 1; font-size: .88rem; }
     .cm-profile .profile-identity h1 { font-size: 1.4rem; margin-bottom: 4px; }
     .profile-social { width: 100%; justify-content: center; }
-    .profile-social:not(:has(a)) { display: none; }
+    .profile-social:not(:has(a,button)) { display: none; }
     .cm-profile .profile-menu { padding: 7px; }
     .profile-menu .nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .profile-menu .nav-link { font-size: .85rem; }
@@ -125,3 +125,17 @@
     #profile-avatar { width: 68px; height: 68px; border-width: 3px; }
     .photo-camera { width: 34px; height: 34px; font-size: 15px; }
 }
+
+.cm-profile .profile-social a, .profile-social .social-add {
+    display: grid; place-items: center; position: relative; width: 44px; height: 44px;
+    color: #fff !important; background: #103364; border: 1px solid #ffffff99; border-radius: 50%;
+}
+.profile-social svg { width: 24px; height: 24px; }
+.cm-profile .profile-social [aria-label="Facebook"] { background: #1460c9; }
+.cm-profile .profile-social [aria-label="Instagram"] { background: linear-gradient(35deg,#c83228,#b62279,#5941bc); }
+.profile-social .social-add::after {
+    content: "+"; position: absolute; bottom: -3px; right: -3px;
+    width: 18px; line-height: 18px; background: white; color: #103364; border-radius: 50%; font-weight: bold;
+}
+.profile-social :is(a,button):hover { box-shadow: 0 0 0 3px #ffffff80; }
+.profile-about { white-space: pre-wrap; margin: 14px 0; }

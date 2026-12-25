@@ -9,7 +9,7 @@
     <th:block th:replace="~{fragments/head}"></th:block>
     <title>Профил | CarpMap.bg</title>
     <link href="/css/reservoirsDetailsNew.css" rel="stylesheet">
-    <link href="/css/profile.css?v=2" rel="stylesheet">
+    <link href="/css/profile.css?v=3" rel="stylesheet">
 </head>
 <body class="rd-page">
 <div class="rd-site-header">
@@ -18,6 +18,7 @@
 </div>
 <main class="rd-main cm-profile" th:object="${profileInfoDTO}" th:with="ownProfile=${#authentication.name == profileInfoDTO.username}, hasPhoto=${@profilePhotoService.exists(profileInfoDTO.id)}">
     <th:block th:replace="~{fragments/headProfile}"></th:block>
+    <div th:if="${profileNotice}" class="alert alert-success mb-0" role="status" th:text="${profileNotice}"></div>
     <div class="profile-layout">
         <nav class="rd-card profile-menu" aria-label="Профил">
             <ul class="nav">
@@ -33,19 +34,19 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l5 5M3 21l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16z"/></svg>Редактиране
                     </button>
                 </li>
-                <li sec:authorize="isAuthenticated() and hasRole('ADMIN')">
+                <li th:if="${ownProfile}" sec:authorize="hasRole('ADMIN')">
                     <button class="nav-link" th:classappend="${activeTab == 'profile-settings'} ? 'active'"
                             type="button" data-bs-toggle="tab" data-bs-target="#profile-settings">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h10m5 0h3M8 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg>Настройки
                     </button>
                 </li>
                 <li>
-                    <button class="nav-link" th:classappend="${activeTab == 'profile-change-password'} ? 'active'"
+                    <button th:if="${ownProfile}" class="nav-link" th:classappend="${activeTab == 'profile-change-password'} ? 'active'"
                             type="button" data-bs-toggle="tab" data-bs-target="#profile-change-password">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Парола
                     </button>
                 </li>
-                <li sec:authorize="isAuthenticated() and hasRole('ADMIN')" th:if="${url.startsWith('/admin/')}">
+                <li sec:authorize="isAuthenticated() and hasRole('ADMIN')" th:if="${!ownProfile}">
                     <button class="nav-link" th:classappend="${activeTab == 'profile-roles'} ? 'active'"
                             type="button" data-bs-toggle="tab" data-bs-target="#profile-roles">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6zM8 12l3 3 5-6"/></svg>Роли
@@ -57,6 +58,7 @@
             <section th:classappend="${activeTab == 'profile-overview'} ? 'show active'"
                      class="tab-pane fade" id="profile-overview">
                 <h2>Лична информация</h2>
+                <p class="profile-about" th:if="*{!#strings.isEmpty(about)}" th:text="*{about}"></p>
                 <dl>
                     <div><dt>Име</dt><dd th:text="*{#strings.isEmpty(firstName) ? '—' : firstName}"></dd></div>
                     <div><dt>Фамилия</dt><dd th:text="*{#strings.isEmpty(lastName) ? '—' : lastName}"></dd></div>
@@ -81,7 +83,7 @@
                 </button>
                 <!-- Profile Edit Form -->
                 <form th:method="POST"
-                      th:action="@{/profile/details/{id}(id = *{id})}"
+                      th:action="@{/profile/details/{id}(id=${profileInfoDTO.id})}"
                       th:object="${profileEditDTO}">
                     <div class="row mb-3">
                         <label for="firstName"
@@ -89,13 +91,12 @@
                         <div class="col-md-8 col-lg-9">
                             <input th:field="*{firstName}"
                                    th:errorclass="is-invalid"
-                                   name="fullName"
+                                   name="firstName"
                                    type="text"
                                    class="form-control"
-                                   id="firstName"
-                                   value="Kevin Anderson">
+                                   id="firstName">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('firstName')}"
                              th:errors="*{firstName}">Please, enter your name!
                         </div>
@@ -109,10 +110,9 @@
                                    name="lastName"
                                    type="text"
                                    class="form-control"
-                                   id="lastName"
-                                   value="Kevin Anderson">
+                                   id="lastName">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('lastName')}"
                              th:errors="*{lastName}">Please, enter your name!
                         </div>
@@ -121,10 +121,10 @@
                         <label for="about"
                                class="col-md-4 col-lg-3 col-form-label">За мен</label>
                         <div class="col-md-8 col-lg-9">
-                            <textarea name="about"
+                            <textarea th:field="*{about}" maxlength="240" th:errorclass="is-invalid"
                                       class="form-control"
                                       id="about"
-                                      style="height: 100px"></textarea>
+                                      style="height: 100px"></textarea><div class="invalid-feedback" th:errors="*{about}"></div>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -136,10 +136,9 @@
                                    name="job"
                                    type="text"
                                    class="form-control"
-                                   id="Job"
-                                   value="fisher">
+                                   id="Job">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('job')}"
                              th:errors="*{job}">Please, enter job!
                         </div>
@@ -153,10 +152,9 @@
                                    name="team"
                                    type="text"
                                    class="form-control"
-                                   id="team"
-                                   value="Carpoholics">
+                                   id="team">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('team')}"
                              th:errors="*{team}">Please, enter job!
                         </div>
@@ -170,10 +168,9 @@
                                    name="country"
                                    type="text"
                                    class="form-control"
-                                   id="Country"
-                                   value="USA">
+                                   id="Country">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('country')}"
                              th:errors="*{country}">Please, enter job!
                         </div>
@@ -187,10 +184,9 @@
                                    name="city"
                                    type="text"
                                    class="form-control"
-                                   id="city"
-                                   value="Gorna Oryahovitsa">
+                                   id="city">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('city')}"
                              th:errors="*{city}">Please, enter job!
                         </div>
@@ -204,10 +200,9 @@
                                    name="phoneNumber"
                                    type="text"
                                    class="form-control"
-                                   id="phoneNumber"
-                                   value="(436) 486-3538 x29071">
+                                   id="phoneNumber">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('phoneNumber')}"
                              th:errors="*{phoneNumber}">Please, enter job!
                         </div>
@@ -221,10 +216,9 @@
                                    name="email"
                                    type="email"
                                    class="form-control"
-                                   id="Email"
-                                   value="info@carpmap.bg">
+                                   id="Email">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('email')}"
                              th:errors="*{email}">Please, enter job!
                         </div>
@@ -238,10 +232,9 @@
                                    name="twitter"
                                    type="text"
                                    class="form-control"
-                                   id="Twitter"
-                                   value="https://twitter.com/#">
+                                   id="Twitter">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('twitter')}"
                              th:errors="*{twitter}">Please, enter job!
                         </div>
@@ -256,9 +249,9 @@
                                    type="text"
                                    class="form-control"
                                    id="Facebook"
-                                   value="https://facebook.com/#">
+                                   placeholder="Име или адрес на Facebook профил">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('facebook')}"
                              th:errors="*{facebook}">Please, enter job!
                         </div>
@@ -273,9 +266,9 @@
                                    type="text"
                                    class="form-control"
                                    id="Instagram"
-                                   value="https://instagram.com/#">
+                                   placeholder="@име или адрес на Instagram профил">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('instagram')}"
                              th:errors="*{instagram}">Please, enter job!
                         </div>
@@ -286,13 +279,12 @@
                         <div class="col-md-8 col-lg-9">
                             <input th:field="*{linkedIn}"
                                    th:errorclass="is-invalid"
-                                   name="linkedin"
+                                   name="linkedIn"
                                    type="text"
                                    class="form-control"
-                                   id="Linkedin"
-                                   value="https://linkedin.com/#">
+                                   id="Linkedin">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('linkedIn')}"
                              th:errors="*{linkedIn}">Please, enter job!
                         </div>
@@ -304,29 +296,28 @@
                 <!-- End Profile Edit Form -->
             </div>
             <div th:classappend="${activeTab == 'profile-settings'} ? 'show active' : ''"
-                 class="tab-pane fade" id="profile-settings">
+                 class="tab-pane fade" id="profile-settings" th:if="${ownProfile}" sec:authorize="hasRole('ADMIN')" th:with="prefs=${@profilePreferences.get(profileInfoDTO.id)}">
                 <h2>Настройки</h2>
+                <p class="rd-muted mt-2">Тук запазвате предпочитанията си. Автоматичните известия по имейл все още не са активни.</p>
                 <!-- Settings Form -->
-                <form>
+                <form method="post" th:action="@{/profile/settings/{id}(id=${profileInfoDTO.id})}">
                     <div class="row mb-3">
-                        <label for="fullName" class="col-md-4 col-lg-3 col-form-label">Известия по имейл</label>
+                        <label class="col-md-4 col-lg-3 col-form-label">Известия по имейл</label>
                         <div class="col-md-8 col-lg-9">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="changesMade"
-                                       checked>
+                                <input class="form-check-input" type="checkbox" id="changesMade" name="changesMade" value="true" th:checked="${prefs.changesMade()}">
                                 <label class="form-check-label" for="changesMade">
                                     Промени по профила
                                 </label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="newProducts"
-                                       checked>
+                                <input class="form-check-input" type="checkbox" id="newProducts" name="newProducts" value="true" th:checked="${prefs.newProducts()}">
                                 <label class="form-check-label" for="newProducts">
                                     Нови продукти и услуги
                                 </label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="proOffers">
+                                <input class="form-check-input" type="checkbox" id="proOffers" name="proOffers" value="true" th:checked="${prefs.proOffers()}">
                                 <label class="form-check-label" for="proOffers">
                                     Промоционални предложения
                                 </label>
@@ -347,14 +338,14 @@
                 </form><!-- End settings Form -->
             </div>
             <div th:classappend="${activeTab == 'profile-change-password'} ? 'show active' : ''"
-                 class="tab-pane fade" id="profile-change-password">
+                 class="tab-pane fade" id="profile-change-password" th:if="${ownProfile}">
                 <h2>Смяна на парола</h2>
 
                 <!-- Change Password Form -->
                 <form th:method="POST"
-                      th:action="@{/profile/details/newPassword/{id}(id = *{id})}"
+                      th:action="@{/profile/details/newPassword/{id}(id = ${profileInfoDTO.id})}"
                       th:object="${profileNewPasswordDTO}">
-                    <p th:if="errors != null"
+                    <p th:if="${errors != null}"
                        th:each="err : ${errors}"
                        th:text="${err.getError()}"
                        class="errors alert alert-danger text-center">
@@ -371,7 +362,7 @@
                                    class="form-control"
                                    id="currentPassword">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('currentPassword')}"
                              th:errors="*{currentPassword}">Please, enter your pass!
                         </div>
@@ -387,7 +378,7 @@
                                    class="form-control"
                                    id="newPassword">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('newPassword')}"
                              th:errors="*{newPassword}">Please, enter your pass!
                         </div>
@@ -403,7 +394,7 @@
                                    class="form-control"
                                    id="confirmNewPassword">
                         </div>
-                        <div class="text-primary text-center"
+                        <div class="text-danger text-center"
                              th:if="${#fields.hasErrors('confirmNewPassword')}"
                              th:errors="*{confirmNewPassword}">Please, enter your pass!
                         </div>
@@ -415,19 +406,19 @@
             </div>
             <div
                     th:classappend="${activeTab == 'profile-roles'} ? 'show active' : ''"
-                 class="tab-pane fade" id="profile-roles">
+                 class="tab-pane fade" id="profile-roles" th:if="${!ownProfile}" sec:authorize="hasRole('ADMIN')">
                 <h2>Роли</h2>
                 <!-- Settings Form -->
                 <form th:method="POST"
-                      th:action="@{/admin/change-roles/{id}(id = *{id})}">
+                      th:action="@{/admin/change-roles/{id}(id = ${profileInfoDTO.id})}">
                     <div class="row mb-3">
                         <span th:text="*{id}"></span>
                         <label class="col-sm-2 col-form-label">Роля</label>
                         <div class="col-sm-10">
                             <select th:field="*{roleType}"
                                     th:errorclass="is-invalid"
-                                    id="reservoirType"
-                                    name="reservoirType"
+                                    id="roleType" required
+                                    name="roleType"
                                     class="form-select" aria-label="Default select example">
                                 <option value="">Избери роля</option>
                                 <option th:each="type : ${T(nevg.carpmap2.Models.Enums.RoleType).values()}"
@@ -441,7 +432,7 @@
                     </div>
 
                     <div class="text-center">
-                        <button th:object="${profileChangeRoleDTO}"
+                        <button
                                 type="submit" class="btn btn-primary">Промени ролята
                         </button>
                     </div>
@@ -477,5 +468,6 @@
 </main>
 <th:block th:replace="~{fragments/footer}"></th:block>
 <th:block th:replace="~{fragments/js}"></th:block>
+<script th:src="@{/js/profile-links.js}" defer></script>
 </body>
 </html>
