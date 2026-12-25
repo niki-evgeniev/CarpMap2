@@ -151,6 +151,8 @@ public class SecurityConfiguration {
                         "/sendMail"
                 ).hasAnyRole(RoleType.ADMIN.name())
 
+                .requestMatchers("/admin/profiles").hasAnyRole(RoleType.ADMIN.name(), RoleType.MODERATOR.name())
+
                 // Moderator - admin panel
                 .requestMatchers(
                         "/admin/ip/all",
@@ -158,7 +160,7 @@ public class SecurityConfiguration {
                         "/admin/ip/lastDay",
                         "/admin/ip/thirtyDaysAgo",
                         "/admin/ip/newForToday",
-                        "/admin/profiles",
+
                         "/admin/settings/message",
                         "/admin/settings/links"
                 ).hasAnyRole(RoleType.MODERATOR.name())

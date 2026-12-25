@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="bg"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns:th="http://www.thymeleaf.org">
 <head>
     <th:block th:replace="~{fragments/head}"></th:block>
     <title>Carpmap.bg</title>
@@ -12,6 +12,7 @@
 <th:block th:replace="~{fragments/topbar}"></th:block>
 <th:block th:replace="~{fragments/navbar}"></th:block>
 <main>
+    <div th:if="${passwordNotice}" class="container alert alert-success" role="status" th:text="${passwordNotice}"></div>
     <section class="section table-users">
         <div class="container">
             <div class="row justify-content-center">
@@ -32,7 +33,7 @@
                                 <th>@Username</th>
                                 <th>Role</th>
                                 <th>Added</th>
-                                <th>Details</th>
+                                <th sec:authorize="hasRole('ADMIN')">Действия</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -44,8 +45,10 @@
                                 <td th:text="*{username}">$5.00</td>
                                 <td th:text="*{role}">Role</td>
                                 <td th:text="*{createOn}">$5.00</td>
-                                <td><a href="#" class="btn btn-primary"
-                                       th:href="@{/admin/details/byId/{id}(id = *{id})}">Details</a></td>
+                                <td sec:authorize="hasRole('ADMIN')"><a href="#" class="btn btn-primary"
+                                       th:href="@{/admin/details/byId/{id}(id = *{id})}">Профил</a>
+                                    <a class="btn btn-outline-primary" th:href="@{/admin/profiles/{id}/password(id=*{id})}">Смени парола</a>
+                                </td>
                             </tr>
                             </tbody>
                         </table>
@@ -58,17 +61,17 @@
         <ul th:fragment="ALL" class="pagination text-center">
             <li th:class="${!allProfiles.hasPrevious()} ? 'page-item disabled' : 'page-item'">
                 <a class="page-link" th:if="${allProfiles.hasPrevious()}"
-                   th:href="@{/profile/profiles(page=${allProfiles.previousPageable().pageNumber})}">Previous</a>
+                   th:href="@{/admin/profiles(page=${allProfiles.previousPageable().pageNumber})}">Previous</a>
             </li>
 
             <li th:each="i : ${#numbers.sequence(0, allProfiles.totalPages - 1)}"
                 th:class="${i == allProfiles.number} ? 'page-item active' : 'page-item'">
-                <a class="page-link" th:href="@{/profile/profiles(page=${i})}" th:text="${i + 1}"></a>
+                <a class="page-link" th:href="@{/admin/profiles(page=${i})}" th:text="${i + 1}"></a>
             </li>
 
             <li th:class="${!allProfiles.hasNext()} ? 'page-item disabled' : 'page-item'">
                 <a class="page-link" th:if="${allProfiles.hasNext()}"
-                   th:href="@{/profile/profiles(page=${allProfiles.nextPageable().pageNumber})}">Next</a>
+                   th:href="@{/admin/profiles(page=${allProfiles.nextPageable().pageNumber})}">Next</a>
             </li>
         </ul>
     </nav>

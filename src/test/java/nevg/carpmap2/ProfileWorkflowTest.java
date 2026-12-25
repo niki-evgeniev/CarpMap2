@@ -122,4 +122,42 @@ class ProfileWorkflowTest {
                 .andExpect(redirectedUrl("/admin/details/byId/" + id));
         assertEquals(2, users.findById(id).orElseThrow().getRoles().size());
     }
+
+    @Test
+    void adminResetRequiresPermissionAndAdminPassword() throws Exception {
+        var admin = user("admin").roles("ADMIN");
+        var moderator = user("mod").roles("MODERATOR");
+        User actor = new User();
+        actor.setUsername("admin");
+        actor.setFirstName("Admin");
+        actor.setLastName("Test");
+        actor.setEmail("admin@example.com");
+        actor.setPassword(passwords.encode("admin-test"));
+        users.saveAndFlush(actor);
+        String path = "/admin/profiles/" + id + "/password";
+        mvc.perform(get("/admin/profiles").with(admin)).andExpect(content().string(containsString(path)));
+        mvc.perform(get("/admin/profiles").with(moderator)).andExpect(content().string(not(containsString(path))));
+        mvc.perform(get(path).with(admin)).andExpect(status().isOk());
+        mvc.perform(get(path).with(moderator)).andExpect(status().isForbidden());
+        mvc.perform(post(path).with(admin)).andExpect(status().isForbidden());
+        for (var denied : java.util.List.of(moderator, user("member"), user("owner").roles("ADMIN"))) {
+            mvc.perform(post(path).with(denied).with(csrf()).param("adminPassword","admin-test")
+                    .param("newPassword","new-test").param("confirmation","new-test"))
+                    .andExpect(status().isForbidden());
+        }
+        for (var invalid : java.util.List.of("wrong", "mismatch", "short")) {
+            mvc.perform(post(path).with(admin).with(csrf())
+                    .param("adminPassword",invalid.equals("wrong") ? "wrong" : "admin-test")
+                    .param("newPassword",invalid.equals("short") ? "bad" : "new-test")
+                    .param("confirmation",invalid.equals("mismatch") ? "different" : "new-test"))
+                    .andExpect(model().attributeExists("problem"));
+        }
+        assertTrue(passwords.matches("old-test", users.findById(id).orElseThrow().getPassword()));
+        mvc.perform(post(path).with(admin).with(csrf()).param("adminPassword","admin-test")
+                .param("newPassword","new-test").param("confirmation","new-test"))
+                .andExpect(redirectedUrl("/admin/profiles")).andExpect(flash().attributeExists("passwordNotice"));
+        assertTrue(passwords.matches("new-test", users.findById(id).orElseThrow().getPassword()));
+        assertTrue(passwords.matches("admin-test", actor.getPassword()));
+    }
+
 }
