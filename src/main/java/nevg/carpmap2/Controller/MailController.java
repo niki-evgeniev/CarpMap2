@@ -12,7 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.SortDefault;
 import org.springframework.stereotype.Controller;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,10 +39,25 @@ public class MailController {
                              Pageable pageable) {
 
         Page<MailDetailsDTO> allContactMail = mailService.getAllContactMail(pageable);
+        if (allContactMail.isEmpty() && allContactMail.getNumber() > 0) return new ModelAndView("redirect:/mail");
+        return folder(allContactMail, false);
+    }
+
+    @GetMapping("/mail/deleted")
+    public ModelAndView deleted(@PageableDefault(size = 9, sort = {"deletedAt", "id"}, direction = Sort.Direction.DESC)
+                                Pageable pageable) {
+        var page = mailService.deletedMail(pageable);
+        if (page.isEmpty() && page.getNumber() > 0) return new ModelAndView("redirect:/mail/deleted");
+        return folder(page, true);
+    }
+
+    private ModelAndView folder(Page<MailDetailsDTO> allContactMail, boolean trash) {
         long countAllMail = mailService.countAllMail();
         long countNewMail = mailService.countAllNewMail();
 
         ModelAndView modelAndView = new ModelAndView("mail");
+        modelAndView.addObject("trash", trash);
+        modelAndView.addObject("countDeleted", mailService.countDeleted());
         modelAndView.addObject("allContact", allContactMail);
         modelAndView.addObject("countAllMail", countAllMail);
         modelAndView.addObject("countNewMail", countNewMail);
@@ -64,9 +79,16 @@ public class MailController {
     }
 
     @DeleteMapping("contact/delete/{id}")
-    @Transactional
-    public ModelAndView deleteMail(@PathVariable("id") Long id) {
-        boolean isDelete = mailService.deleteMail(id);
+    public ModelAndView deleteMail(@PathVariable("id") Long id, RedirectAttributes flash) {
+        flash.addFlashAttribute("mailNotice", mailService.deleteMail(id)
+                ? "Писмото е преместено в „Изтрити“." : "Писмото вече не е във входящата поща.");
+        return new ModelAndView("redirect:/mail");
+    }
+
+    @PostMapping("/mail/restore/{id}")
+    public ModelAndView restore(@PathVariable("id") Long id, RedirectAttributes flash) {
+        flash.addFlashAttribute("mailNotice", mailService.restoreMail(id)
+                ? "Писмото е възстановено." : "Писмото вече не е в „Изтрити“.");
         return new ModelAndView("redirect:/mail");
     }
 

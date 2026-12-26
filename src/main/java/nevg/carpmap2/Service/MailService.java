@@ -12,6 +12,10 @@ public interface MailService {
 
     boolean deleteMail(Long id);
 
+    Page<MailDetailsDTO> deletedMail(Pageable pageable);
+    long countDeleted();
+    boolean restoreMail(Long id);
+
     long countAllMail();
 
     long countAllNewMail();

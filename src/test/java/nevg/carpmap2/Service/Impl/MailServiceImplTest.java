@@ -36,6 +36,22 @@ class MailServiceImplTest {
     @Mock
     private ModelMapper modelMapper;
 
+    @Mock
+    private nevg.carpmap2.Repository.UserRepository users;
+
+    private void login() {
+        var actor = new nevg.carpmap2.Models.Entity.User();
+        actor.setId(7L);
+        var auth = new org.springframework.security.authentication.TestingAuthenticationToken("admin", null, "ROLE_ADMIN");
+        org.springframework.security.core.context.SecurityContextHolder.getContext().setAuthentication(auth);
+        when(users.findByUsername("admin")).thenReturn(Optional.of(actor));
+    }
+
+    @org.junit.jupiter.api.AfterEach
+    void clearLogin() {
+        org.springframework.security.core.context.SecurityContextHolder.clearContext();
+    }
+
     @InjectMocks
     private MailServiceImpl mailService;
 
@@ -46,49 +62,51 @@ class MailServiceImplTest {
         mappedDTO.setId(1L);
         Page<Contact> contactsPage = new PageImpl<>(List.of(contact));
 
-        when(contactRepository.findAll(Pageable.unpaged())).thenReturn(contactsPage);
+        when(contactRepository.findByDeleted(false, Pageable.unpaged())).thenReturn(contactsPage);
         when(modelMapper.map(contact, MailDetailsDTO.class)).thenReturn(mappedDTO);
 
         Page<MailDetailsDTO> result = mailService.getAllContactMail(Pageable.unpaged());
 
         assertFalse(result.isEmpty());
         assertSame(mappedDTO, result.getContent().get(0));
-        verify(contactRepository).findAll(Pageable.unpaged());
+        verify(contactRepository).findByDeleted(false, Pageable.unpaged());
         verify(modelMapper).map(contact, MailDetailsDTO.class);
     }
 
     @Test
     void getAllContactMail_ShouldReturnEmptyPage_WhenNoContactsExist() {
-        when(contactRepository.findAll(Pageable.unpaged())).thenReturn(Page.empty());
+        when(contactRepository.findByDeleted(false, Pageable.unpaged())).thenReturn(Page.empty());
 
         Page<MailDetailsDTO> result = mailService.getAllContactMail(Pageable.unpaged());
 
         assertTrue(result.isEmpty());
-        verify(contactRepository).findAll(Pageable.unpaged());
+        verify(contactRepository).findByDeleted(false, Pageable.unpaged());
         verify(modelMapper, never()).map(any(Contact.class), eq(MailDetailsDTO.class));
     }
 
     @Test
     void getDetailsMail_ShouldMarkContactAsReadSaveAndReturnMappedDTO_WhenContactExists() {
         Contact contact = createContact(1L);
+        login();
         Optional<Contact> optionalContact = Optional.of(contact);
         MailDetailsDTO mappedDTO = new MailDetailsDTO();
         mappedDTO.setId(1L);
 
-        when(contactRepository.findById(1L)).thenReturn(optionalContact);
-        when(modelMapper.map(optionalContact, MailDetailsDTO.class)).thenReturn(mappedDTO);
+        when(contactRepository.findLockedById(1L)).thenReturn(optionalContact);
+        when(modelMapper.map(contact, MailDetailsDTO.class)).thenReturn(mappedDTO);
 
         MailDetailsDTO result = mailService.getDetailsMail(1L);
 
         assertSame(mappedDTO, result);
         assertTrue(contact.isRead());
-        verify(contactRepository).save(contact);
-        verify(modelMapper).map(optionalContact, MailDetailsDTO.class);
+        assertEquals(7L, contact.getReadBy());
+        assertTrue(contact.getReadAt() != null);
+        verify(modelMapper).map(contact, MailDetailsDTO.class);
     }
 
     @Test
     void getDetailsMail_ShouldReturnNull_WhenContactDoesNotExist() {
-        when(contactRepository.findById(99L)).thenReturn(Optional.empty());
+        when(contactRepository.findLockedById(99L)).thenReturn(Optional.empty());
 
         MailDetailsDTO result = mailService.getDetailsMail(99L);
 
@@ -100,17 +118,27 @@ class MailServiceImplTest {
     @Test
     void deleteMail_ShouldDeleteAndReturnTrue_WhenContactExists() {
         Contact contact = createContact(1L);
-        when(contactRepository.findById(1L)).thenReturn(Optional.of(contact));
+        when(contactRepository.findLockedById(1L)).thenReturn(Optional.of(contact));
 
+        login();
         boolean result = mailService.deleteMail(1L);
 
         assertTrue(result);
-        verify(contactRepository).deleteById(1L);
+        assertTrue(contact.isDeleted());
+        assertEquals(7L, contact.getDeletedBy());
+        assertTrue(contact.getDeletedAt() != null);
+        assertFalse(mailService.deleteMail(1L));
+        assertTrue(mailService.restoreMail(1L));
+        assertFalse(contact.isDeleted());
+        assertNull(contact.getDeletedBy());
+        assertNull(contact.getDeletedAt());
+        assertFalse(mailService.restoreMail(1L));
+        verify(contactRepository, never()).deleteById(any());
     }
 
     @Test
     void deleteMail_ShouldReturnFalse_WhenContactDoesNotExist() {
-        when(contactRepository.findById(99L)).thenReturn(Optional.empty());
+        when(contactRepository.findLockedById(99L)).thenReturn(Optional.empty());
 
         boolean result = mailService.deleteMail(99L);
 
@@ -120,24 +148,22 @@ class MailServiceImplTest {
 
     @Test
     void countAllMail_ShouldReturnContactRepositoryCount() {
-        when(contactRepository.countAllByIsReadFalse()).thenReturn(3L);
-        when(contactRepository.count()).thenReturn(10L);
+        when(contactRepository.countByDeleted(false)).thenReturn(10L);
 
         long result = mailService.countAllMail();
 
         assertEquals(10L, result);
-        verify(contactRepository).countAllByIsReadFalse();
-        verify(contactRepository).count();
+        verify(contactRepository).countByDeleted(false);
     }
 
     @Test
     void countAllNewMail_ShouldReturnUnreadContactCount() {
-        when(contactRepository.countAllByIsReadFalse()).thenReturn(3L);
+        when(contactRepository.countByDeletedFalseAndIsReadFalse()).thenReturn(3L);
 
         long result = mailService.countAllNewMail();
 
         assertEquals(3L, result);
-        verify(contactRepository).countAllByIsReadFalse();
+        verify(contactRepository).countByDeletedFalseAndIsReadFalse();
     }
 
     private static Contact createContact(Long id) {

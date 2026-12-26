@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>Входяща поща | CarpMap.bg</title>
+    <title th:text="${trash} ? 'Изтрити писма | CarpMap.bg' : 'Входяща поща | CarpMap.bg'">Входяща поща | CarpMap.bg</title>
     <th:block th:replace="~{fragments/head}"></th:block>
     <link href="/css/reservoirsDetailsNew.css" rel="stylesheet">
     <link href="/css/reservoir-list.css" rel="stylesheet">
@@ -20,7 +20,7 @@
     <div class="rd-main rl-main admin-page-main">
         <header class="admin-heading d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-                <h1><i class="fas fa-inbox" aria-hidden="true"></i> Входяща поща</h1>
+                <h1><i class="fas fa-inbox" aria-hidden="true"></i> <span th:text="${trash} ? 'Изтрити писма' : 'Входяща поща'"></span></h1>
                 <p class="rl-intro d-flex flex-wrap gap-3 align-items-center">
                     <span th:text="|Общо писма: ${countAllMail}|"></span>
                     <strong class="inbox-count" th:text="|Непрочетени: ${countNewMail}|"></strong>
@@ -30,12 +30,19 @@
                 <i class="fas fa-plus" aria-hidden="true"></i> Ново писмо
             </a>
         </header>
-        <p class="rd-card text-center" th:if="${allContact.empty}">Няма получени писма.</p>
+        <nav class="rl-filters" aria-label="Папки">
+            <a th:href="@{/mail}" th:classappend="${!trash} ? 'rl-selected'" th:text="|Входящи (${countAllMail})|"></a>
+            <a th:href="@{/mail/deleted}" th:classappend="${trash} ? 'rl-selected'">
+                <i class="far fa-trash-alt" aria-hidden="true"></i> <span th:text="|Изтрити (${countDeleted})|"></span>
+            </a>
+        </nav>
+        <p role="status" class="alert alert-info mb-0" th:if="${mailNotice != null}" th:text="${mailNotice}"></p>
+        <p class="rd-card text-center" th:if="${allContact.empty}" th:text="${trash} ? 'Няма изтрити писма.' : 'Няма получени писма.'"></p>
         <div class="sent-list" th:unless="${allContact.empty}">
-            <table class="sent-table inbox-table" aria-label="Получени писма">
+            <table class="sent-table inbox-table" th:attr="aria-label=${trash ? 'Изтрити писма' : 'Получени писма'}">
                 <thead>
                 <tr>
-                    <th scope="col">ID и дата</th>
+                    <th scope="col" th:text="${trash} ? 'Изтрито на' : 'ID и дата'"></th>
                     <th scope="col">Подател</th>
                     <th scope="col">Тема и съобщение</th>
                     <th scope="col">Действия</th>
@@ -47,7 +54,9 @@
                     <td>
                         <span class="inbox-badge" th:unless="${mail.read}"><i class="fas fa-envelope" aria-hidden="true"></i> НОВО</span>
                         <span th:if="${mail.read}" th:text="|№ ${mail.id}|"></span>
-                        <span class="inbox-date" th:text="${mail.addedDate == null ? '—' : #temporals.format(mail.addedDate, 'dd.MM.yyyy HH:mm')}"></span>
+                        <span th:if="${trash}" class="inbox-date" th:text="${mail.deletedAt == null ? '—' : #temporals.format(mail.deletedAt, 'dd.MM.yyyy HH:mm')}"></span>
+                        <span th:if="${trash and mail.deleter != null}" class="inbox-date" th:text="|Изтрито от ${mail.deleter}|"></span>
+                        <span th:unless="${trash}" class="inbox-date" th:text="${mail.addedDate == null ? '—' : #temporals.format(mail.addedDate, 'dd.MM.yyyy HH:mm')}"></span>
                     </td>
                     <td>
                         <span class="sent-label">От </span><span class="inbox-name" th:text="${mail.name}"></span>
@@ -60,9 +69,14 @@
                     <td>
                         <div class="inbox-actions">
                             <a class="inbox-open" th:href="${detailsUrl}">Преглед</a>
-                            <form sec:authorize="hasRole('ADMIN')" th:method="DELETE" th:action="@{/contact/delete/{id}(id=${mail.id})}"
-                                  onsubmit="return confirm('Да изтрия ли това писмо?')">
-                                <button type="submit" title="Изтриване" th:attr="aria-label=|Изтриване на писмо № ${mail.id}|">
+                            <form th:if="${trash}" sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/mail/restore/{id}(id=${mail.id})}">
+                                <button type="submit" class="text-primary" title="Възстанови" th:attr="aria-label=|Възстанови писмо № ${mail.id}|">
+                                    <i class="fas fa-undo" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                            <form th:unless="${trash}" th:method="DELETE" th:action="@{/contact/delete/{id}(id=${mail.id})}"
+                                  onsubmit="return confirm('Да преместя ли писмото в „Изтрити“?')">
+                                <button type="submit" title="Премести в Изтрити" th:attr="aria-label=|Изтриване на писмо № ${mail.id}|">
                                     <i class="far fa-trash-alt" aria-hidden="true"></i>
                                 </button>
                             </form>
@@ -72,7 +86,7 @@
                 </tbody>
             </table>
         </div>
-        <nav th:replace="~{fragments/mail-pagination :: pager(${allContact}, '/mail')}"></nav>
+        <nav th:replace="~{fragments/mail-pagination :: pager(${allContact}, ${trash ? '/mail/deleted' : '/mail'})}"></nav>
     </div>
 </main>
 <footer><th:block th:replace="~{fragments/footer}"></th:block></footer>

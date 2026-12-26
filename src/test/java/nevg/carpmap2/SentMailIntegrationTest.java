@@ -55,9 +55,9 @@ class SentMailIntegrationTest {
         mvc.perform(get("/mail/sent").with(admin))
                 .andExpect(status().isOk())
                 .andExpect(content().string(stringContainsInOrder("Общо писма: 16", "recipient@example.com",
-                        "Писмо 15", "Здравейте &amp; &lt;script&gt;", "Писмо 14", "Напред")))
+                        "Писмо 15", "Здравейте &amp; &lt;script&gt;", "Писмо 14", "Следваща страница")))
                 .andExpect(content().string(not(containsString("Писмо 0"))));
         mvc.perform(get("/mail/sent?page=1").with(admin))
-                .andExpect(content().string(stringContainsInOrder("Писмо 0", "Назад")));
+                .andExpect(content().string(stringContainsInOrder("Писмо 0", "Предишна страница")));
     }
 }

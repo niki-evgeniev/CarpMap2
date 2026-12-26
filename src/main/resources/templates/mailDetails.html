@@ -1,135 +1,42 @@
 <!DOCTYPE html>
-<html lang="bg"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="bg" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-    <title>Контакти - Carpmap.bg</title>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta name="keywords" content="website">
-    <meta name="title" content="Контакти">
-    <meta name="description" content="Контакти с нашия екип">
-    <meta name="author" content="Nikolay">
-    <meta name="robots" content="index, follow">
-    <!-- Open Graph тагове за социални мрежи -->
-    <meta property="og:title" content="Контакти">
-    <meta property="og:description" content="Контакти с нашия екип">
-    <meta property="og:url" content="https://carpmap.bg/contact">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://carpmap.bg/images/seo/iuwtmtr9h1zxdvulcd8o.jpg">
-    <!-- Twitter Card тагове -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Контакти">
-    <meta name="twitter:description" content="Контакти с нашия екип">
-    <meta name="twitter:url" content="https://carpmap.bg/contact">
-    <meta name="twitter:image"
-          content="https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Преглед на писмо | CarpMap.bg</title>
     <th:block th:replace="~{fragments/head}"></th:block>
+    <link href="/css/reservoirsDetailsNew.css" rel="stylesheet">
+    <link href="/css/reservoir-list.css" rel="stylesheet">
+    <link href="/css/mail-sent.css" rel="stylesheet">
 </head>
-
-<body>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<!-- Contact Start -->
-<div class="container-fluid contact bg-light py-5">
-    <div class="container py-5">
-        <div class="mx-auto text-center py-5" style="max-width: 900px;">
-            <h5 class="section-title px-3">Съобщение</h5>
-            <h1 class="mb-0 ">Carpmap.bg</h1>
-        </div>
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-12">
-                <h3 class="mb-2 text-center">Съобщение</h3>
-                <!--                <p class="mb-4">Изпрати ни събощение с пълна информация за да можем да ви помогнем !</p>-->
-                <div class="row g-3"
-                     th:object="${mailDetail}">
-                    <div class="col-md-6">
-                        <div class="form-floating">
-                            <input th:field="*{name}"
-                                   type="text"
-                                   class="form-control border-0"
-                                   id="name"
-                                   placeholder="Your Name"
-                                   maxlength="50"
-                                   disabled>
-                            <label for="name">Вашето име</label>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-floating">
-                            <input th:field="*{email}"
-                                   type="email"
-                                   class="form-control border-0"
-                                   id="email"
-                                   placeholder="Your Email"
-                                   disabled>
-                            <label for="email">Емайл</label>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="form-floating">
-                            <input th:field="*{subject}"
-                                   type="text"
-                                   class="form-control border-0"
-                                   id="subject"
-                                   placeholder="Subject"
-                                   disabled>
-                            <label for="subject">Тема</label>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="form-floating">
-                            <input th:field="*{addedDate}"
-                                   type="text"
-                                   class="form-control border-0"
-                                   id="subject"
-                                   placeholder="Subject"
-                                   disabled>
-                            <label for="subject">Изпратено</label>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="form-floating">
-                                <textarea th:field="*{message}"
-                                          class="form-control border-0"
-                                          placeholder="Leave a message here"
-                                          id="message"
-                                          style="height: 160px"
-                                          maxlength="250"
-                                          disabled></textarea>
-                            <label for="message">Съобщение</label>
-                        </div>
-                    </div>
-                    <div class="col-8">
-                        <a class="btn btn-primary w-100 py-3"
-                           type="submit"
-                           th:href="@{/mail}">Back
-                        </a>
-                    </div>
-                    <form
-                            sec:authorize="hasRole('ADMIN')"
-                            th:method="DELETE"
-                            th:action="@{/contact/delete/{id}(id = *{id})}">
-                        <div class="col-10">
-                            <button class="btn btn-danger w-100 py-3"
-                                    type="submit">Delete
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-            </div>
-        </div>
-    </div>
+<body class="rd-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
 </div>
-</div>
-<!-- Contact End -->
-<!-- Footer Start -->
-<th:block th:replace="~{fragments/footer}"></th:block>
-<!-- Footer End -->
-<!-- Back to Top -->
-<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
-<!-- JavaScript Libraries -->
+<main class="rd-main rl-main py-4" th:with="mail=${mailDetail}">
+    <article class="rd-card p-4 text-break">
+        <h1 class="h3" th:text="${mail.subject}"></h1>
+        <p><strong th:text="${mail.name}"></strong> · <span th:text="${mail.email}"></span></p>
+        <div class="sent-text mb-3" th:text="${mail.message}"></div>
+        <p th:if="${mail.addedDate != null}" th:text="|Получено на ${#temporals.format(mail.addedDate, 'dd.MM.yyyy HH:mm')}|"></p>
+        <p th:if="${mail.readAt != null}" th:text="|Прочетено от ${mail.reader} на ${#temporals.format(mail.readAt, 'dd.MM.yyyy HH:mm')}|"></p>
+        <p th:if="${mail.readAt == null}" th:text="${mail.read} ? 'Прочетено · няма запис за първото прочитане' : 'Непрочетено'"></p>
+        <p th:if="${mail.deletedAt != null}" th:text="|Изтрито от ${mail.deleter} на ${#temporals.format(mail.deletedAt, 'dd.MM.yyyy HH:mm')}|"></p>
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a class="rl-button" th:href="${mail.deleted} ? @{/mail/deleted} : @{/mail}" th:text="${mail.deleted} ? '← Изтрити' : '← Входящи'"></a>
+            <form th:if="${mail.deleted}" sec:authorize="hasRole('ADMIN')" method="post" th:action="@{/mail/restore/{id}(id=${mail.id})}">
+                <button type="submit" class="btn btn-outline-primary">Възстанови</button>
+            </form>
+            <form th:unless="${mail.deleted}" th:method="DELETE" th:action="@{/contact/delete/{id}(id=${mail.id})}"
+                  onsubmit="return confirm('Да преместя ли писмото в „Изтрити“?')">
+                <button type="submit" class="btn btn-outline-danger">Премести в „Изтрити“</button>
+            </form>
+        </div>
+    </article>
+</main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
 <th:block th:replace="~{fragments/js}"></th:block>
 </body>
 </html>

@@ -96,7 +96,7 @@ class MailControllerTest {
     void deleteMail_ShouldDeleteAndRedirectToMail() {
         when(mailService.deleteMail(1L)).thenReturn(true);
 
-        ModelAndView result = mailController.deleteMail(1L);
+        ModelAndView result = mailController.deleteMail(1L, new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
 
         assertEquals("redirect:/mail", result.getViewName());
         verify(mailService).deleteMail(1L);

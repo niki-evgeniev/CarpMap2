@@ -20,6 +20,34 @@ public class MailDetailsDTO {
     private boolean isRead;
 
 
+    private boolean deleted;
+    public boolean isDeleted() { return deleted; }
+    public void setDeleted(boolean deleted) { this.deleted = deleted; }
+
+    private LocalDateTime deletedAt;
+    public LocalDateTime getDeletedAt() { return deletedAt; }
+    public void setDeletedAt(LocalDateTime deletedAt) { this.deletedAt = deletedAt; }
+
+    private Long deletedBy;
+    public Long getDeletedBy() { return deletedBy; }
+    public void setDeletedBy(Long deletedBy) { this.deletedBy = deletedBy; }
+
+    private LocalDateTime readAt;
+    public LocalDateTime getReadAt() { return readAt; }
+    public void setReadAt(LocalDateTime readAt) { this.readAt = readAt; }
+
+    private Long readBy;
+    public Long getReadBy() { return readBy; }
+    public void setReadBy(Long readBy) { this.readBy = readBy; }
+
+    private String reader;
+    public String getReader() { return reader; }
+    public void setReader(String reader) { this.reader = reader; }
+
+    private String deleter;
+    public String getDeleter() { return deleter; }
+    public void setDeleter(String deleter) { this.deleter = deleter; }
+
     public MailDetailsDTO() {
     }
 

@@ -142,6 +142,10 @@ public class SecurityConfiguration {
                         "/profile/profiles"
                 ).hasAnyRole(RoleType.ADMIN.name())
 
+                .requestMatchers("/mail/restore/**").hasRole("ADMIN")
+                .requestMatchers("/mail", "/mail/deleted", "/mail/details/**", "/contact/delete/**")
+                .hasAnyRole("ADMIN", "MODERATOR")
+
                 // Admin - gallery and mail
                 .requestMatchers(
                         "/reservoirs/gallery/{id}",
