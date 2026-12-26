@@ -9,7 +9,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.core.MethodParameter;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.validation.BindingResult;
@@ -38,6 +44,18 @@ class MailControllerTest {
 
     @InjectMocks
     private MailController mailController;
+
+    @Test
+    void inboxPagesPrioritizeUnreadThenNewestFirst() throws Exception {
+        var request = new MockHttpServletRequest("GET", "/mail");
+        request.setParameter("page", "1");
+        var parameter = new MethodParameter(MailController.class.getMethod("mail", Pageable.class), 0);
+        var pageable = new PageableHandlerMethodArgumentResolver()
+                .resolveArgument(parameter, null, new ServletWebRequest(request), null);
+
+        assertEquals(PageRequest.of(1, 9, Sort.by(Sort.Order.asc("isRead"),
+                Sort.Order.desc("addedDate"), Sort.Order.desc("id"))), pageable);
+    }
 
     @Test
     void mail_ShouldReturnMailViewWithContactsAndCounters() {

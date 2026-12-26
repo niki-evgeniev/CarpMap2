@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.SortDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindingResult;
@@ -32,7 +33,9 @@ public class MailController {
     }
 
     @GetMapping("/mail")
-    public ModelAndView mail(@PageableDefault(size = 9, sort = {"addedDate", "id"}, direction = Sort.Direction.DESC)
+    public ModelAndView mail(@PageableDefault(size = 9)
+                             @SortDefault(sort = "isRead", direction = Sort.Direction.ASC)
+                             @SortDefault(sort = {"addedDate", "id"}, direction = Sort.Direction.DESC)
                              Pageable pageable) {
 
         Page<MailDetailsDTO> allContactMail = mailService.getAllContactMail(pageable);
