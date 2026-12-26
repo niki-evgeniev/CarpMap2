@@ -40,6 +40,41 @@ class CountryCatalogIntegrationTest {
     @Autowired nevg.carpmap2.Repository.ReservoirRepository reservoirs;
 
     @Test
+    void editKeepsReservoirAndRejectsDuplicateCodes() throws Exception {
+        String path = "/admin/countries";
+        var admin = user("admin").roles("ADMIN");
+        var germany = new nevg.carpmap2.Models.Entity.Country();
+        germany.setCountry("Germany");
+        germany.setCountryCode("GN");
+        countries.save(germany);
+        var id = germany.getId().toString();
+        var lake = new nevg.carpmap2.Models.Entity.Reservoir();
+        lake.setName("Test lake");
+        lake.setUrlName("test-lake");
+        lake.setCity("Test");
+        lake.setCountry(germany);
+        reservoirs.saveAndFlush(lake);
+
+        mvc.perform(get(path).with(admin).param("edit", id))
+                .andExpect(model().attribute("name", "Germany")).andExpect(model().attribute("code", "GN"))
+                .andExpect(content().string(containsString("Запази")));
+        mvc.perform(post(path).with(user("mod").roles("MODERATOR")).with(csrf())
+                .param("edit", id).param("name", "Germany").param("code", "DE")).andExpect(status().isForbidden());
+        mvc.perform(post(path).with(admin).with(csrf()).param("name", "Румъния").param("code", "RO"))
+                .andExpect(status().is3xxRedirection());
+        mvc.perform(post(path).with(admin).with(csrf()).param("edit", id).param("name", "Germany").param("code", "ro"))
+                .andExpect(model().attributeExists("errorMessage")).andExpect(model().attribute("edit", germany.getId()));
+        mvc.perform(post(path).with(admin).with(csrf()).param("edit", id).param("name", "Germany").param("code", "de"))
+                .andExpect(redirectedUrl(path));
+        mvc.perform(post(path).with(admin).with(csrf()).param("edit", id).param("name", "Германия").param("code", "DE"))
+                .andExpect(redirectedUrl(path));
+        mvc.perform(get("/reservoirs/reservoirsByType/reservoirs?country=DE"))
+                .andExpect(model().attribute("countryName", "Германия"))
+                .andExpect(content().string(containsString("Test lake")));
+        org.junit.jupiter.api.Assertions.assertEquals(2L, countries.count());
+    }
+
+    @Test
     void adminAddsCountryAndCatalogFiltersBeforePaging() throws Exception {
         String path = "/admin/countries";
         var admin = user("admin").roles("ADMIN");

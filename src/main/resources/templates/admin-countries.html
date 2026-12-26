@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>Добавяне на държава | CarpMap.bg</title>
+    <title>Управление на държави | CarpMap.bg</title>
     <th:block th:replace="~{fragments/head}"></th:block>
     <link href="/css/reservoirsDetailsNew.css" rel="stylesheet">
     <link href="/css/reservoir-list.css" rel="stylesheet">
@@ -19,12 +19,13 @@
 <main class="admin-page-background">
     <div class="rd-main rl-main admin-page-main">
         <header class="admin-heading">
-            <h1>Добавяне на държава</h1>
+            <h1 th:text="${edit != null} ? 'Редактиране на държава' : 'Добавяне на държава'"></h1>
             <p class="rl-intro">Държавата ще се появи в каталога след добавяне на първия водоем.</p>
         </header>
         <p th:if="${notice != null}" class="alert alert-success" role="status" th:text="${notice}"></p>
         <p th:if="${errorMessage != null}" class="alert alert-danger" role="alert" th:text="${errorMessage}"></p>
         <form class="rd-card p-4" method="post" th:action="@{/admin/countries}">
+            <input th:if="${edit != null}" type="hidden" name="edit" th:value="${edit}">
             <div class="row g-3 align-items-end">
                 <div class="col-md-6">
                     <label class="form-label" for="country-name">Име на държавата</label>
@@ -36,16 +37,20 @@
                     <input class="form-control text-uppercase" id="country-code" name="code" th:value="${code}"
                            placeholder="RO" pattern="[a-zA-Z]{2}" maxlength="2" required>
                 </div>
-                <div class="col-md-3"><button class="rl-button w-100 justify-content-center" type="submit">Добави</button></div>
+                <div class="col-md-3"><button class="rl-button w-100 justify-content-center" type="submit" th:text="${edit != null} ? 'Запази' : 'Добави'"></button></div>
             </div>
+            <a th:if="${edit != null}" class="d-inline-block mt-3" th:href="@{/admin/countries}">Отказ</a>
         </form>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
             <h2 class="h4 mb-0">Добавени държави</h2>
             <a xmlns:sec="http://www.thymeleaf.org/extras/spring-security" sec:authorize="hasRole('MODERATOR')" class="rl-button" th:href="@{/reservoirs/add/reservoirAdd}">Добави водоем</a>
         </div>
         <ul class="list-group">
-            <li class="list-group-item d-flex justify-content-between" th:each="item : ${countries}">
-                <span th:text="${item.country}"></span><strong th:text="${item.countryCode}"></strong>
+            <li class="list-group-item d-flex flex-wrap gap-3 align-items-center" th:each="item : ${countries}">
+                <span class="me-auto text-break" th:text="${item.country}"></span>
+                <strong th:text="${item.countryCode}"></strong>
+                <a class="btn btn-outline-primary btn-sm" th:href="@{/admin/countries(edit=${item.id})}"
+                   th:attr="aria-label=|Редактирай ${item.country}|"><i class="fas fa-pen me-1" aria-hidden="true"></i> Редактирай</a>
             </li>
         </ul>
     </div>

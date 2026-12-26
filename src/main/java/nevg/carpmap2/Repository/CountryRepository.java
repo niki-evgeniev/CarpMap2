@@ -9,7 +9,12 @@ import java.util.Optional;
 @Repository
 public interface CountryRepository extends JpaRepository<Country, Long> {
 
-    boolean existsByCountryIgnoreCaseOrCountryCodeIgnoreCase(String country, String countryCode);
+    @org.springframework.data.jpa.repository.Query("""
+            select count(c) from Country c
+            where (:id is null or c.id <> :id)
+              and (lower(c.country) = lower(:name) or upper(c.countryCode) = upper(:code))
+            """)
+    long countConflicts(Long id, String name, String code);
 
     @org.springframework.data.jpa.repository.Query("""
             select c from Country c where exists (select r.id from Reservoir r where r.country = c)

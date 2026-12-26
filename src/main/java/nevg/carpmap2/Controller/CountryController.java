@@ -20,13 +20,30 @@ public class CountryController {
         this.countries = countries;
     }
 
+    private Country existing(Long id) {
+        return countries.findById(id).orElseThrow(() ->
+                new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND));
+    }
+
     @GetMapping("/admin/countries")
-    public ModelAndView form() {
+    public ModelAndView form(@RequestParam(required = false) Long edit) {
+        var view = list();
+        if (edit != null) {
+            var country = existing(edit);
+            view.addObject("edit", edit).addObject("name", country.getCountry())
+                    .addObject("code", country.getCountryCode());
+        }
+        return view;
+    }
+
+    private ModelAndView list() {
         return new ModelAndView("admin-countries", "countries", countries.findAll(Sort.by("country")));
     }
 
     @PostMapping("/admin/countries")
-    public synchronized ModelAndView add(@RequestParam String name, @RequestParam String code, RedirectAttributes flash) {
+    public synchronized ModelAndView save(@RequestParam String name, @RequestParam String code,
+                                          @RequestParam(required = false) Long edit, RedirectAttributes flash) {
+        var country = edit == null ? new Country() : existing(edit);
         name = name.strip().replaceAll("\\s+", " ");
         code = code.strip().toUpperCase(Locale.ROOT);
         String error;
@@ -35,16 +52,15 @@ public class CountryController {
             error = "Въведете име на държава от 3 до 80 знака.";
         } else if (!code.matches("[A-Z]{2}")) {
             error = "Кодът трябва да е от две латински букви.";
-        } else if (countries.existsByCountryIgnoreCaseOrCountryCodeIgnoreCase(name, code)) {
+        } else if (countries.countConflicts(edit, name, code) > 0) {
             error = "Вече има държава с това име или код.";
         } else {
-            var country = new Country();
             country.setCountry(name);
             country.setCountryCode(code);
             countries.saveAndFlush(country);
-            flash.addFlashAttribute("notice", "Добавена държава: " + name);
+            flash.addFlashAttribute("notice", (edit == null ? "Добавена държава: " : "Промените са запазени: ") + name);
             return new ModelAndView("redirect:/admin/countries");
         }
-        return form().addObject("errorMessage", error).addObject("name", name).addObject("code", code);
+        return list().addObject("edit", edit).addObject("errorMessage", error).addObject("name", name).addObject("code", code);
     }
 }
