@@ -1,114 +1,112 @@
-# CarpMap
+# CarpMap2
 
-CarpMap is a water reservoir management application designed for anglers and fishing enthusiasts.  
-The project is implemented using **Spring Boot** and **Thymeleaf**, offering functionalities such as reservoir search,
-detailed reservoir information, fish type, blog posts, and more.
+**[CarpMap.bg](https://carpmap.bg)** помага на риболовците да изберат водоем в България. В каталога могат да сравнят частни и държавни язовири, да разгледат снимки и да проверят какви риби се срещат във всеки водоем. За язовирите с налични измервания сайтът показва и промените в нивото и обема на водата.
 
-### **Live Demo**
+[Каталог на язовирите](https://carpmap.bg/reservoirs/reservoirsByType/reservoirs) · [Контакти](https://carpmap.bg/contact) · [Локално стартиране](#локално-стартиране) · [Тестове](#тестове)
 
-Visit the home page: [Carpmap.bg ](https://carpmap.bg)
+## Какво предлага сайтът
 
----
+| Раздел | Възможности |
+| --- | --- |
+| Водоеми | Търсене, филтриране по вид, най-посещавани язовири, снимки и видео |
+| Ниво и обем | Данни и графики през [ReservoirAPI](https://github.com/niki-evgeniev/reservoirAPI) |
+| Риболов | Каталог на рибите, публикации и информация за правилата за риболов |
+| Профил | Редакция на лични данни, смяна на снимка и парола |
+| Начална страница | Съобщения и анкета с избираеми отговори |
 
-## **Features**
+### Администрация
 
-### **Reservoir Management**
+Достъпът до отделните действия зависи от ролята на потребителя.
 
-- Add new reservoirs
-- View a list of all reservoirs in Bulgaria
-- Detailed reservoir information
-- Search reservoirs by name or type
-- Edit reservoirs:
-    - Change name, iframe, descriptions, and more
-    - Update or delete pictures (from Cloudinary)
-    - Remove reservoirs
+- `/admin/profiles` — управление на профили. Администратор може да зададе нова парола на друг потребител след потвърждение със собствената си парола.
+- `/admin/settings/poll` — въпрос, отговори, видимост на анкетата и резултати.
+- `/mail` — получени запитвания от контактната форма.
+- `/mail/sent` — писма, за които приложението е получило успешен отговор от Mailjet и е записало копие. За окончателния статус на доставката провери отчета в Mailjet.
 
-### **Level and volume**
- - Monitor current water levels and volume data for reservoirsa
+## Локално стартиране
 
-### **Fish Type Management**
+Проектът използва **JDK 25**, Spring Boot 4, Spring MVC, Thymeleaf, Spring Security и Spring Data JPA с MySQL. Gradle Wrapper е включен в хранилището. Командите по-долу са за PowerShell от основната папка на проекта.
 
-- Add new fish types
-- View all fish types in Bulgaria
-- Detailed fish information
+### 1. Провери средата
 
-### **User Management**
+```powershell
+java -version
+.\gradlew.bat --version
+```
 
-- User registration and profile updates
-- Change password
-- Update user details (email, Facebook, Twitter, etc.)
+### 2. Подготви отделна база за разработка
 
-### **Blog and Contact**
+И двата профила използват `ddl-auto: none`. За първо стартиране е необходима съвместима MySQL схема. Възстанови структурата от доверено копие и използвай тестови или анонимизирани данни.
 
-- Create and manage blog posts
-- Contact form for inquiries
+Скриптовете в [database/migrations](database/migrations/) и файловете `*-schema.sql` в [src/main/resources](src/main/resources/) покриват отделни промени. Провери кои вече са приложени към базата. Само тези файлове не изграждат цялата схема.
 
-### **Admin Panel**
+### 3. Настрой връзката
 
-- Manage users and roles (USER, MODERATOR, ADMIN)
-- IP management for access control:
-    - View visitor statistics (daily, monthly, etc.)
-    - Ban/unban IPs
-- Edit user details (email, social links, etc.)
+Профилът `dev` се избира по подразбиране. Той зарежда незадължителния файл `application-local.yaml` от работната папка. Създай го до `build.gradle`, за да насочиш приложението към своята локална база. Файлът е изключен от Git.
 
-### **Mail System**
+```yaml
+spring:
+  datasource:
+    url: "jdbc:mysql://localhost:3306/carpmap?serverTimezone=Europe/Sofia"
+server:
+  address: 127.0.0.1
+```
 
-- Receive and delete messages
-- View message details
-- send message from info@carpmap.bg
+Задай променливите в средата на процеса или в локалната конфигурация за стартиране на IDE.
 
-### **Scheduler**
+| Променлива | Предназначение |
+| --- | --- |
+| `CARPMAP2_DB_USERNAME` | MySQL потребител |
+| `CARPMAP2_DB_PASSWORD` | Парола за MySQL |
+| `CARPMAP2_REMEMBER_ME_KEY` | Таен ключ за запомняне на входа. Използвай различна стойност за всяка среда и я запазвай между рестартиранията. |
+| `CARPMAP2_MAILJET_API_KEY` | API ключ за изпращане през Mailjet |
+| `CARPMAP2_MAILJET_SECRET_KEY` | Секретен ключ към същия Mailjet API ключ |
+| `CARPMAP2_SMTP_USERNAME`, `CARPMAP2_SMTP_PASSWORD` | Допълнителни SMTP настройки в профила `dev` |
 
-- Check for duplicate IP addresses
-- Add new pages to `sitemap.xml`
+За изпращане през Mailjet провери и подателя в `mailjet.from-email` и `mailjet.from-name`. За тестове използвай отделни ключове и контролиран получател.
 
-### **Server Monitoring**
+> Пази паролите, ключовете и скриптовете с реални стойности извън хранилището. Ако ключ е бил публикуван, отмени го при доставчика и го замени във всички приложения, които го използват.
 
-- View system information:
-    - Memory usage (used, free, total)
-    - Application version
-    - CPU information and load
-    - Uptime
-    - Registered reservoir and user counters
-    - SSD usage and free space
-    - Network details
+### 4. Стартирай сайта
 
-### **SEO & Analytics**
+```powershell
+.\gradlew.bat bootRun
+```
 
-- Google Analytics – tracking traffic and user behavior
-- Google Search Console – page indexing, SEO error detection, and visibility optimization
-      
----
+Отвори [localhost:8080](http://localhost:8080). С примерната настройка сайтът е достъпен само от този компютър. За тест от телефон в същата мрежа използвай локалния LAN адрес на компютъра вместо `127.0.0.1` и разреши достъп само от доверената мрежа. За такъв тест не е нужно пренасочване на портове от рутера.
 
-## **Technologies Used**
+## Тестове
 
-- **Java 21**
-- **Spring Boot**
-- **Spring Security**
-- **Thymeleaf**
-- **MySQL**
-- **HTML, CSS, Bootstrap, JavaScript**
-- **Actuator**
-- **Oshi** (for system monitoring)
-- **Responsive Design**
-- **ReservoirAPI (for real-time water level and volume data) -> [ReservoirAPI](https://github.com/niki-evgeniev/reservoirAPI)**
+Изпълни тестовете с JUnit Platform без генериране на JAR файлове.
 
----
+```powershell
+.\gradlew.bat test -x jar -x bootJar
+```
 
-## **Future Improvements**
+HTML отчетът се намира в `build/reports/tests/test/index.html`. За проверка само на контролера за входяща поща използвай следната команда.
 
-- Enhance the UI/UX design
-- Add advanced search filters for reservoirs
-- Introduce user subscription plans for premium features
+```powershell
+.\gradlew.bat test --tests "*MailControllerTest" -x jar -x bootJar
+```
 
----
+## Стартиране на сървър
 
-## **Contributing**
+Преди обновяване архивирай базата и качените медийни файлове. Провери настройките в [application-prod.yaml](src/main/resources/application-prod.yaml) и задай променливите в средата на потребителя, който стартира Java.
 
-We welcome contributions! Feel free to fork the repository and submit pull requests.
+За вече подготвен JAR изпълни командата от папката на приложението, като замениш `X.Y.Z` с версията на файла.
 
----
+```powershell
+java "-Dspring.profiles.active=prod" "-Dspring.main.lazy-initialization=false" -jar .\carpmap2-X.Y.Z.jar
+```
 
-## **Contact**
+След рестарт провери началната страница, каталога, зареждането на снимки и входа в профил. При промяна на настройките за поща изпрати тестово писмо до собствен адрес и провери доставката в Mailjet.
 
-For any questions, feel free to reach out via the [contact form](https://carpmap.bg/contact).  
+## Ориентир в кода
+
+| Път | Съдържание |
+| --- | --- |
+| [src/main/java/nevg/carpmap2](src/main/java/nevg/carpmap2/) | Контролери, услуги, модели, хранилища и конфигурация |
+| [templates](src/main/resources/templates/) | Thymeleaf страници и споделени фрагменти |
+| [static](src/main/resources/static/) | Стилове, JavaScript и статични ресурси |
+| [src/test](src/test/) | Автоматизирани тестове |
+| [build.gradle](build.gradle) | Версия на приложението, Java toolchain и зависимости |
