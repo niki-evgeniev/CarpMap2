@@ -1,80 +1,81 @@
 <!DOCTYPE html>
-<html lang="bg"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="bg" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <th:block th:replace="~{fragments/head}"></th:block>
-    <title>Mail - Carpmap.bg</title>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta name="keywords" content="website">
-    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Входяща поща | CarpMap.bg</title>
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <link href="/css/reservoirsDetailsNew.css" rel="stylesheet">
+    <link href="/css/reservoir-list.css" rel="stylesheet">
+    <link href="/css/admin-pages.css" rel="stylesheet">
+    <link href="/css/mail-sent.css?v=inbox1" rel="stylesheet">
 </head>
-<body>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<main>
-    <section class="section table-users">
-        <div class="container contactMail">
-            <div class="row justify-content-center">
-                <div class="col-md-6 text-center mb-5">
-                    <h2 class="heading-section">Поща</h2>
-                </div>
+<body class="rd-page cm-admin-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
+</div>
+<main class="admin-page-background">
+    <div class="rd-main rl-main admin-page-main">
+        <header class="admin-heading d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h1><i class="fas fa-inbox" aria-hidden="true"></i> Входяща поща</h1>
+                <p class="rl-intro d-flex flex-wrap gap-3 align-items-center">
+                    <span th:text="|Общо писма: ${countAllMail}|"></span>
+                    <strong class="inbox-count" th:text="|Непрочетени: ${countNewMail}|"></strong>
+                </p>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <h4 class="text-center mb-4"
-                        th:text="'Получените запитвания: ' + *{countAllMail}"></h4>
-                    <h4 class="text-center mb-4"
-                        th:text="'Нови запитвания: ' + *{countNewMail}"></h4>
-
-                    <div class="table-wrap">
-                        <table class="table">
-                            <thead class="thead-primary">
-                            <tr>
-                                <th>ID</th>
-                                <th>Име</th>
-                                <th>Емайл</th>
-                                <th>Тема</th>
-                                <th>Съобщение</th>
-                                <th>Детаили</th>
-                                <th>Изтриване</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr th:each=" mail : ${allContact.getContent()}"
-                                th:object="${mail}">
-                                <th scope="row" class="scope"
-                                    th:text="*{isRead} ? *{id} : 'new'"></th>
-                                <td th:text="*{name}">1 Year</td>
-                                <td th:text="*{email}">$70000000.00</td>
-                                <td th:text="*{subject}">$5.00</td>
-                                <td th:text="*{message}">Role</td>
-                                <td><a href="#" class="btn btn-primary"
-                                       th:href="@{/mail/details/{id}(id = *{id})}">Details</a></td>
-                                <td>
-                                    <form sec:authorize="hasRole('ADMIN')"
-                                          th:method="DELETE"
-                                          th:action="@{/contact/delete/{id}(id = *{id})}">
-
-                                        <button class="btn btn btn-danger"
-                                                type="submit">Delete
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+            <a sec:authorize="hasRole('ADMIN')" class="rl-button" th:href="@{/sendMail}">
+                <i class="fas fa-plus" aria-hidden="true"></i> Ново писмо
+            </a>
+        </header>
+        <p class="rd-card text-center" th:if="${allContact.empty}">Няма получени писма.</p>
+        <div class="sent-list" th:unless="${allContact.empty}">
+            <table class="sent-table inbox-table" aria-label="Получени писма">
+                <thead>
+                <tr>
+                    <th scope="col">ID и дата</th>
+                    <th scope="col">Подател</th>
+                    <th scope="col">Тема и съобщение</th>
+                    <th scope="col">Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="mail : ${allContact.content}" th:classappend="${!mail.read} ? 'inbox-unread'"
+                    th:with="detailsUrl=@{/mail/details/{id}(id=${mail.id})}">
+                    <td>
+                        <span class="inbox-badge" th:unless="${mail.read}"><i class="fas fa-envelope" aria-hidden="true"></i> НОВО</span>
+                        <span th:if="${mail.read}" th:text="|№ ${mail.id}|"></span>
+                        <span class="inbox-date" th:text="${mail.addedDate == null ? '—' : #temporals.format(mail.addedDate, 'dd.MM.yyyy HH:mm')}"></span>
+                    </td>
+                    <td>
+                        <span class="sent-label">От </span><span class="inbox-name" th:text="${mail.name}"></span>
+                        <span class="inbox-email" th:text="${mail.email}"></span>
+                    </td>
+                    <td>
+                        <a class="inbox-subject" th:href="${detailsUrl}" th:text="${#strings.isEmpty(mail.subject) ? '(Без тема)' : mail.subject}"></a>
+                        <div class="inbox-preview" th:text="${mail.message}"></div>
+                    </td>
+                    <td>
+                        <div class="inbox-actions">
+                            <a class="inbox-open" th:href="${detailsUrl}">Преглед</a>
+                            <form sec:authorize="hasRole('ADMIN')" th:method="DELETE" th:action="@{/contact/delete/{id}(id=${mail.id})}"
+                                  onsubmit="return confirm('Да изтрия ли това писмо?')">
+                                <button type="submit" title="Изтриване" th:attr="aria-label=|Изтриване на писмо № ${mail.id}|">
+                                    <i class="far fa-trash-alt" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
         </div>
-    </section>
-    <nav th:replace="~{fragments/mail-pagination :: pager(${allContact}, '/mail')}"></nav>
-
-</main><!-- End #main -->
-<th:block th:replace="~{fragments/footer}"></th:block>
+        <nav th:replace="~{fragments/mail-pagination :: pager(${allContact}, '/mail')}"></nav>
+    </div>
+</main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
 <th:block th:replace="~{fragments/js}"></th:block>
-<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
 </body>
 </html>
