@@ -156,7 +156,7 @@ public class SecurityConfiguration {
                         "/sendMail"
                 ).hasAnyRole(RoleType.ADMIN.name())
 
-                .requestMatchers("/admin/profiles").hasAnyRole(RoleType.ADMIN.name(), RoleType.MODERATOR.name())
+                .requestMatchers("/admin/profiles", "/admin/server-info").hasAnyRole(RoleType.ADMIN.name(), RoleType.MODERATOR.name())
 
                 // Moderator - admin panel
                 .requestMatchers(

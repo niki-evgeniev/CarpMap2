@@ -6,6 +6,7 @@ import nevg.carpmap2.Service.IpAddressService;
 import nevg.carpmap2.Service.ProfileService;
 import nevg.carpmap2.Service.ServerInfoService;
 import nevg.carpmap2.Utility.AppInfo;
+import nevg.carpmap2.Utility.RuntimeVersions;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -163,6 +164,7 @@ public class AdminController {
         modelAndView.addObject("counter", counterAllUser);
         modelAndView.addObject("newUserForToday", newUserForToday);
         modelAndView.addObject("versionApp", versionApp);
+        modelAndView.addObject("dependencies", RuntimeVersions.GROUPS);
         modelAndView.addObject("allReservoir", allReservoir);
         modelAndView.addObject("allUsers", allUsers);
         modelAndView.addObject("allPictureCloudinary", allPictureCloudinary);

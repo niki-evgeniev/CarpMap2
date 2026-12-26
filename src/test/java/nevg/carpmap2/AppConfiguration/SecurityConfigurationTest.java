@@ -127,6 +127,18 @@ class SecurityConfigurationTest {
 
     @Test
     @WithMockUser(roles = "MODERATOR")
+    void moderatorCanReadServerInfo() throws Exception {
+        mockMvc.perform(get("/admin/server-info")).andExpect(status().isOk());
+    }
+
+    @Test
+    @WithMockUser(roles = "USER")
+    void memberCannotReadServerInfo() throws Exception {
+        mockMvc.perform(get("/admin/server-info")).andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "MODERATOR")
     void adminEndpoint_ShouldRejectModerator() throws Exception {
         mockMvc.perform(get("/profile/profiles"))
                 .andExpect(status().isForbidden());
@@ -201,6 +213,7 @@ class SecurityConfigurationTest {
                 "/users/login",
                 "/profile/details",
                 "/admin/profiles",
+                "/admin/server-info",
                 "/fish/add/adding-fish",
                 "/profile/profiles",
                 "/reservoirs/gallery/1"

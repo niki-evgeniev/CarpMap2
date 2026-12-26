@@ -80,7 +80,21 @@
                         
                         <div class="admin-server-metric"><span>bytes Received</span><strong th:text="${bytesReceived}"></strong></div>
                     </div>
-                </div></div></main><footer>
+                </div>
+                <section aria-labelledby="dependency-heading">
+                    <h2 class="h4 mb-3" id="dependency-heading"><i class="fas fa-cubes me-2" aria-hidden="true"></i>Dependencies</h2>
+                    <div class="admin-server-grid">
+                        <div class="rd-card admin-server-stat" th:each="group : ${dependencies}">
+                            <h4 class="text-uppercase" th:text="${group.title()}"></h4>
+                            <div class="admin-server-metric" th:each="entry : ${group.components()}">
+                                <span th:text="${entry.name()}"></span>
+                                <strong th:text="${entry.version()}"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+</main><footer>
     <th:block th:replace="~{fragments/footer}"></th:block>
 </footer>
 <th:block th:replace="~{fragments/js}"></th:block>

@@ -177,6 +177,11 @@ class AdminControllerTest {
         assertTrue(result.getModel().containsKey("totalDisk"));
         assertEquals("01:02:03:04", result.getModel().get("uptime"));
         assertEquals("1.2.3", result.getModel().get("versionApp"));
+        var groups = nevg.carpmap2.Utility.RuntimeVersions.GROUPS;
+        assertEquals(groups, result.getModel().get("dependencies"));
+        assertEquals(System.getProperty("java.version"), groups.getFirst().components().getFirst().version());
+        groups.forEach(group -> group.components().forEach(entry ->
+                assertTrue(entry.version().matches("[0-9].*"), entry.name() + " " + entry.version())));
         assertEquals(100L, result.getModel().get("counter"));
         assertEquals(20L, result.getModel().get("countLastDayVisitor"));
         assertEquals(5L, result.getModel().get("newUserForToday"));
