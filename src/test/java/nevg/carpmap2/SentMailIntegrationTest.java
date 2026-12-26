@@ -34,6 +34,16 @@ class SentMailIntegrationTest {
     }
 
     @Test
+    void composeFormIsAdminOnlyAndIncludesMailFields() throws Exception {
+        mvc.perform(get("/sendMail").with(user("mod").roles("MODERATOR"))).andExpect(status().isForbidden());
+        mvc.perform(get("/sendMail").with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(stringContainsInOrder("Ново писмо", "action=\"/sendMail\"",
+                        "name=\"toEmail\"", "name=\"subject\"", "name=\"htmlContent\"", "Изпрати писмото")))
+                .andExpect(content().string(containsString("name=\"_csrf\"")));
+    }
+
+    @Test
     void onlyAdminsCanReadSentMail() throws Exception {
         mvc.perform(get("/mail/sent").with(user("mod").roles("MODERATOR"))).andExpect(status().isForbidden());
         mvc.perform(get("/mail/sent").with(user("member"))).andExpect(status().isForbidden());

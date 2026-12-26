@@ -1,91 +1,70 @@
 <!DOCTYPE html>
-<html lang="bg"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Контакти - Carpmap.bg</title>
     <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta name="keywords" content="website">
-    <meta name="author" content="Nikolay">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Ново писмо | CarpMap.bg</title>
     <th:block th:replace="~{fragments/head}"></th:block>
+    <link href="/css/reservoirsDetailsNew.css" rel="stylesheet">
+    <link href="/css/reservoir-list.css" rel="stylesheet">
+    <link href="/css/admin-pages.css" rel="stylesheet">
+    <link href="/css/mail-compose.css" rel="stylesheet">
 </head>
-
-<body>
-<th:block th:replace="~{fragments/topbar}"></th:block>
-<th:block th:replace="~{fragments/navbar}"></th:block>
-<!-- Contact Start -->
-<div class="container-fluid contact bg-light py-5">
-    <div class="container py-5">
-        <div class="mx-auto text-center py-5" style="max-width: 900px;">
-            <h5 class="section-title px-3">Изпрати Съобщение</h5>
-            <h1 class="mb-0 ">Изпрати съобщение от : info@carpmap.bg</h1>
-        </div>
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-12">
-                <h3 class="mb-2 text-center">Съобщение</h3>
-                <form th:method="POST"
-                      th:action="@{/sendMail}">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="form-floating">
-                                <input
-                                        name="toEmail"
-                                        type="text"
-                                        class="form-control border-0"
-                                        id="toEmail"
-                                        placeholder="Email"
-                                        maxlength="50">
-                                <label for="toEmail">Email</label>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="form-floating">
-                                <input
-                                        name="subject"
-                                        type="text"
-                                        class="form-control border-0"
-                                        id="subject"
-                                        placeholder="Subject">
-                                <label for="subject">Тема</label>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-floating">
-                                <textarea
-                                        class="form-control border-0"
-                                        placeholder="Leave a message here"
-                                        name="htmlContent"
-                                        id="htmlContent"
-                                        style="height: 300px"
-                                        maxlength="1000"></textarea>
-                                <label for="htmlContent">Съобщение</label>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <a class="btn btn-primary w-100 py-3"
-                               type="submit"
-                               th:href="@{/mail}">Back
-                            </a>
-                        </div>
-                        <div class="col-8">
-                            <button class="btn btn-warning w-100 py-3"
-                                    type="submit">Send
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+<body class="rd-page cm-admin-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
 </div>
-<!-- Contact End -->
-<!-- Footer Start -->
-<th:block th:replace="~{fragments/footer}"></th:block>
-<!-- Footer End -->
-<!-- Back to Top -->
-<a href="#" class="btn btn-primary btn-primary-outline-0 btn-md-square back-to-top"><i class="fa fa-arrow-up"></i></a>
-<!-- JavaScript Libraries -->
+<main class="admin-page-background">
+    <div class="rd-main rl-main admin-page-main compose-page">
+        <header class="admin-heading d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h1><i class="far fa-edit" aria-hidden="true"></i> Ново писмо</h1>
+                <p class="rl-intro">От <strong>info@carpmap.bg</strong></p>
+            </div>
+            <nav class="rl-filters" aria-label="Папки">
+                <a th:href="@{/mail}"><i class="fas fa-inbox" aria-hidden="true"></i> Входящи</a>
+                <a th:href="@{/mail/sent}"><i class="far fa-paper-plane" aria-hidden="true"></i> Изпратени</a>
+            </nav>
+        </header>
+        <form class="rd-card compose-form" method="post" th:action="@{/sendMail}">
+            <div class="compose-line">
+                <label for="toEmail">До</label>
+                <input type="email" name="toEmail" id="toEmail" maxlength="50" required
+                       placeholder="Имейл на получателя" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="compose-line">
+                <label for="subject">Тема</label>
+                <input type="text" name="subject" id="subject" required placeholder="Тема на писмото">
+            </div>
+            <div class="compose-body">
+                <label for="htmlContent">Съобщение</label>
+                <textarea name="htmlContent" id="htmlContent" maxlength="1000" required
+                          rows="10" placeholder="Напишете съобщението си тук…" aria-describedby="compose-count"></textarea>
+            </div>
+            <div class="compose-footer">
+                <small id="compose-count">До 1000 знака</small>
+                <button class="rl-button" type="submit">
+                    <i class="far fa-paper-plane" aria-hidden="true"></i> Изпрати писмото
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
 <th:block th:replace="~{fragments/js}"></th:block>
+<script>
+    (() => {
+        const message = document.getElementById('htmlContent');
+        const counter = document.getElementById('compose-count');
+        const update = () => {
+            counter.textContent = message.value.length + ' / ' + message.maxLength + ' знака';
+        };
+        message.addEventListener('input', update);
+        window.addEventListener('pageshow', update);
+        update();
+    })();
+</script>
 </body>
 </html>

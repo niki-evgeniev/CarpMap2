@@ -1,0 +1,49 @@
+.rd-main.compose-page { max-width: 960px; }
+.compose-form.rd-card {
+    --spacing: clamp(16px, 3vw, 28px);
+    padding: 0;
+    background: white;
+    border: 1px solid var(--rd-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px #13357b0a;
+}
+.compose-form label { font-weight: 600; color: var(--rd-blue); }
+.compose-line {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    padding: 8px var(--spacing);
+    border-bottom: 1px solid var(--rd-border);
+}
+.compose-body { padding: 18px var(--spacing) 12px; }
+.compose-form input, .compose-form textarea {
+    display: block;
+    width: 100%;
+    padding: 10px 8px;
+    border: 0;
+    border-radius: 6px;
+    color: var(--rd-ink);
+    background: white;
+    font: inherit;
+    font-size: 16px;
+}
+.compose-form textarea { margin-top: 10px; min-height: 180px; resize: vertical; line-height: 1.65; }
+.compose-form input:focus, .compose-form textarea:focus { outline: 2px solid var(--rd-blue); }
+.compose-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px var(--spacing);
+    color: var(--rd-muted);
+    background: #f7faff;
+    border-top: 1px solid var(--rd-border);
+}
+.compose-footer button:hover { background: #244b8a; }
+@media (max-width: 575px) {
+    .compose-line { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 14px; }
+    .compose-form textarea { height: 220px; }
+    .compose-footer { flex-direction: column; align-items: stretch; text-align: right; }
+    .compose-footer button { justify-content: center; }
+}
