@@ -1,0 +1,47 @@
+.login-page {
+    display: grid;
+    justify-items: center;
+    padding: clamp(24px, 5vw, 64px) 16px;
+    background: #f3f7fa;
+    color: #17283e;
+    --login-blue: var(--bs-primary, #13357b);
+}
+.login-card {
+    width: min(100%, 460px);
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #d7e2eb;
+    border-radius: 16px;
+    box-shadow: 0 12px 36px #13357b12;
+    --gutter: clamp(20px, 5vw, 36px);
+}
+.login-cover {
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(108px, 22vw, 150px);
+    padding: 22px var(--gutter);
+    background: linear-gradient(transparent, #071e43ed), url("../images/cover/reservoirPicCover.jpg") center / cover, #13357b;
+}
+.login-cover h1 { margin: 0; color: white; font-size: clamp(1.6rem, 5vw, 2rem); }
+.login-card form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px var(--gutter); }
+.login-card label { font-weight: 600; }
+.login-field {
+    display: flex;
+    align-items: center;
+    margin-top: 6px;
+    border: 1px solid #aebfd2;
+    border-radius: 8px;
+    color: #52657a;
+}
+.login-field:focus-within { border-color: var(--login-blue); box-shadow: 0 0 0 3px #2468ad22; }
+.login-field > i { width: 42px; text-align: center; }
+.login-field input { flex: 1; min-width: 0; padding: 11px 6px; border: 0; outline: none; background: transparent; color: inherit; font-size: 16px; }
+#login-toggle { width: 46px; height: 46px; color: var(--login-blue); border: 0; background: transparent; }
+.login-card .login-remember { display: flex; align-items: center; gap: 9px; width: fit-content; cursor: pointer; font-weight: 400; }
+.login-remember input { width: 18px; height: 18px; accent-color: var(--login-blue); }
+.login-submit { padding: 12px; border: 0; border-radius: 8px; background: var(--login-blue); color: white; font-weight: 600; }
+.login-submit:hover { background: #244b8a; }
+.login-submit i { margin-left: 8px; }
+.login-contact { margin: 0; text-align: center; font-size: .94rem; color: #52657a; }
+.login-contact a { color: var(--login-blue); text-decoration: underline; text-underline-offset: 3px; }
