@@ -3,11 +3,11 @@
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:if="${pageSeo == null}">Язовири и водоеми в България - Carpmap.bg</title>
+    <title th:if="${pageSeo == null}" th:text="|Язовири и водоеми · ${countryName}|">Язовири и водоеми в България - Carpmap.bg</title>
     <meta name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical"
-          th:href="@{https://carpmap.bg/reservoirs/reservoirsByType/{type}(type=${type})}"/>
+          th:href="${countryCode == 'BG'} ? @{https://carpmap.bg/reservoirs/reservoirsByType/{type}(type=${type})} : @{https://carpmap.bg/reservoirs/reservoirsByType/{type}(type=${type},country=${countryCode})}"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta th:if="${pageSeo == null}" name="keywords" content="website"
           th:content="'язовири, информация за язовири, срещани язовири в българия, частни и държавни язовири, '">
@@ -36,26 +36,26 @@
     <th:block th:replace="~{fragments/facebook}"></th:block>
     <th:block th:replace="~{fragments/analytics}"></th:block>
     <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
-    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css(v=country1)}" rel="stylesheet">
     <script type="application/ld+json" th:inline="javascript">
         {
             "@context": "https://schema.org",
             "@graph": [
                 {
                     "@type": "CollectionPage",
-                    "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + '#webpage'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#webpage",
-                    "url": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs",
+                    "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + (countryCode == 'BG' ? '' : '?country=' + countryCode) + '#webpage'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#webpage",
+                    "url": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + (countryCode == 'BG' ? '' : '?country=' + countryCode)}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs",
                     "name": /*[[${pageSeo != null ? pageSeo.title() : 'Язовири и водоеми в България - ' + type + ' | CarpMap.bg'}]]*/ "Язовири и водоеми в България - CarpMap.bg",
                     "description": /*[[${pageSeo != null ? pageSeo.description() : 'Каталог на язовири и водоеми в България със снимки, видове риба, местоположение и условия за риболов.'}]]*/ "Каталог на язовири и водоеми в България със снимки, видове риба, местоположение и условия за риболов.",
                     "inLanguage": "bg-BG",
                     "isPartOf": { "@id": "https://carpmap.bg/#website" },
-                    "mainEntity": { "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + '#itemlist'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#itemlist" },
+                    "mainEntity": { "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + (countryCode == 'BG' ? '' : '?country=' + countryCode) + '#itemlist'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#itemlist" },
                     "primaryImageOfPage": { "@id": "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#primaryimage" },
-                    "breadcrumb": { "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + '#breadcrumb'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#breadcrumb" }
+                    "breadcrumb": { "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + (countryCode == 'BG' ? '' : '?country=' + countryCode) + '#breadcrumb'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#breadcrumb" }
                 },
                 {
                     "@type": "ItemList",
-                    "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + '#itemlist'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#itemlist",
+                    "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + (countryCode == 'BG' ? '' : '?country=' + countryCode) + '#itemlist'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#itemlist",
                     "name": /*[[${'Язовири и водоеми – ' + type}]]*/ "Язовири и водоеми",
                     "numberOfItems": /*[[${allReservoir.numberOfElements}]]*/ 0,
                     "itemListElement": [
@@ -69,7 +69,7 @@
                                 "url": /*[[${'https://carpmap.bg/reservoirs/' + reservoir.urlName}]]*/ "https://carpmap.bg/reservoirs/example",
                                 "name": /*[[${'Язовир ' + reservoir.name}]]*/ "Язовир",
                                 "description": /*[[${reservoir.description != null ? reservoir.description : reservoir.information}]]*/ "Информация за язовира",
-                                "image": /*[[${#strings.startsWith(reservoir.urlImage, 'http') ? reservoir.urlImage : 'https://carpmap.bg' + reservoir.urlImage}]]*/ "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
+                                "image": /*[[${#strings.isEmpty(reservoir.urlImage) ? null : #strings.startsWith(reservoir.urlImage, 'http') ? reservoir.urlImage : 'https://carpmap.bg' + reservoir.urlImage}]]*/ "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
                                 "address": {
                                     "@type": "PostalAddress",
                                     "addressLocality": /*[[${reservoir.city}]]*/ "България",
@@ -89,18 +89,18 @@
                     "@id": "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#primaryimage",
                     "url": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg'}]]*/ "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
                     "contentUrl": /*[[${pageSeo != null ? pageSeo.imageUrl() : 'https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg'}]]*/ "https://carpmap.bg/images/seo/p39fszwndstrcyovmpxk.jpg",
-                    "caption": "Язовири и водоеми в България"
+                    "caption": /*[[${countryName}]]*/ "Язовири и водоеми"
                 },
                 {
                     "@type": "BreadcrumbList",
-                    "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + '#breadcrumb'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#breadcrumb",
+                    "@id": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + (countryCode == 'BG' ? '' : '?country=' + countryCode) + '#breadcrumb'}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs#breadcrumb",
                     "itemListElement": [
                         { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://carpmap.bg/" },
                         {
                             "@type": "ListItem",
                             "position": 2,
                             "name": /*[[${'Язовири – ' + type}]]*/ "Язовири",
-                            "item": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs"
+                            "item": /*[[${'https://carpmap.bg/reservoirs/reservoirsByType/' + type + (countryCode == 'BG' ? '' : '?country=' + countryCode)}]]*/ "https://carpmap.bg/reservoirs/reservoirsByType/reservoirs"
                         }
                     ]
                 },
@@ -129,38 +129,49 @@
         <a th:href="@{/}"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">Начало</span></a>
         <span aria-hidden="true">/</span><span aria-current="page">Язовири</span>
     </nav>
-    <h1 th:switch="${type}">
+    <h1><span th:switch="${type}">
         <th:block th:case="'private_reservoir'">Частни язовири</th:block>
         <th:block th:case="'free_reservoir'">Държавни язовири</th:block>
         <th:block th:case="'countVisitors'">Най-посещавани язовири</th:block>
-        <th:block th:case="*">Язовири и водоеми в България</th:block>
-    </h1>
+        <th:block th:case="*">Язовири и водоеми</th:block>
+    </span><span th:if="${countryCode != 'ALL'}" th:text="| · ${countryName}|"></span></h1>
     <p class="rl-intro">Открийте места за риболов, снимки, карти и информация за водоемите.</p>
         </div>
     </header>
     <div class="rd-main rl-main">
-<form class="rd-card rl-search" method="get" th:action="@{/searchReservoir}" th:object="${searchDTO}">
+<form class="rd-card rl-search" method="get" th:action="@{/reservoirs/reservoirsByType/{type}(type=${type})}">
     <label class="visually-hidden" for="reservoir">Търси язовир</label>
     <div class="rl-search-row">
         <i class="fas fa-search" aria-hidden="true"></i>
-        <input id="reservoir" th:field="*{reservoir}" type="search" placeholder="Търси язовир по име">
+        <input id="reservoir" name="reservoir" th:value="${term}" maxlength="100" type="search" placeholder="Търси язовир по име">
         <button type="submit" class="rl-button">Търси</button>
     </div>
-    <p class="rl-error" th:if="${#fields.hasErrors('reservoir')}" th:errors="*{reservoir}"></p>
+    <input type="hidden" name="country" th:value="${countryCode}">
 </form><div class="rl-filter-row">
     <nav class="rl-filters" aria-label="Вид водоем">
-        <a th:href="@{/reservoirs/reservoirsByType/reservoirs}" th:classappend="${type == 'reservoirs' ? 'rl-selected' : ''}" th:attr="aria-current=${type == 'reservoirs' ? 'page' : null}">Всички</a>
-        <a th:href="@{/reservoirs/reservoirsByType/private_reservoir}" th:classappend="${type == 'private_reservoir' ? 'rl-selected' : ''}" th:attr="aria-current=${type == 'private_reservoir' ? 'page' : null}">Частни</a>
-        <a th:href="@{/reservoirs/reservoirsByType/free_reservoir}" th:classappend="${type == 'free_reservoir' ? 'rl-selected' : ''}" th:attr="aria-current=${type == 'free_reservoir' ? 'page' : null}">Държавни</a>
-        <a th:href="@{/reservoirs/reservoirsByType/countVisitors}" th:classappend="${type == 'countVisitors' ? 'rl-selected' : ''}" th:attr="aria-current=${type == 'countVisitors' ? 'page' : null}">Най-посещавани</a>
+        <a th:href="@{/reservoirs/reservoirsByType/reservoirs(country=${countryCode},reservoir=${term})}" th:classappend="${type == 'reservoirs' ? 'rl-selected' : ''}" th:attr="aria-current=${type == 'reservoirs' ? 'page' : null}">Всички</a>
+        <a th:href="@{/reservoirs/reservoirsByType/private_reservoir(country=${countryCode},reservoir=${term})}" th:classappend="${type == 'private_reservoir' ? 'rl-selected' : ''}" th:attr="aria-current=${type == 'private_reservoir' ? 'page' : null}">Частни</a>
+        <a th:href="@{/reservoirs/reservoirsByType/free_reservoir(country=${countryCode},reservoir=${term})}" th:classappend="${type == 'free_reservoir' ? 'rl-selected' : ''}" th:attr="aria-current=${type == 'free_reservoir' ? 'page' : null}">Държавни</a>
+        <a th:href="@{/reservoirs/reservoirsByType/countVisitors(country=${countryCode},reservoir=${term})}" th:classappend="${type == 'countVisitors' ? 'rl-selected' : ''}" th:attr="aria-current=${type == 'countVisitors' ? 'page' : null}">Най-посещавани</a>
     </nav>
+    <form method="get" class="country-choice d-flex align-items-center gap-2"
+          th:action="@{/reservoirs/reservoirsByType/{type}(type=${type})}">
+        <input type="hidden" name="reservoir" th:if="${!#strings.isEmpty(term)}" th:value="${term}">
+        <label for="country" class="fw-bold">Държава</label>
+        <select id="country" name="country" class="form-select" onchange="this.form.requestSubmit()">
+            <option value="ALL" th:selected="${countryCode == 'ALL'}">Всички държави</option>
+            <option th:each="option : ${countries}" th:value="${option.key}" th:text="${option.value}"
+                    th:selected="${option.key == countryCode}"></option>
+        </select>
+        <noscript><button class="rl-button" type="submit">Избери</button></noscript>
+    </form>
     <span class="rd-muted" th:text="${allReservoir.totalElements + ' водоема'}"></span>
 </div>
 <p class="rd-card rl-empty" th:if="${allReservoir.isEmpty()}">Не са открити резултати.</p>
 <section class="rl-grid" aria-label="Списък с водоеми" th:unless="${allReservoir.isEmpty()}">
     <article class="rd-card rl-reservoir" th:each="res : ${allReservoir.content}" th:object="${res}">
         <a class="rl-photo" th:href="@{/reservoirs/{urlName}(urlName=*{urlName})}">
-            <img th:src="*{mainUrlFromDisk}" th:alt="'Язовир ' + *{name}" loading="lazy">
+            <img th:src="${#strings.isEmpty(res.mainUrlFromDisk) ? '/images/cover/reservoirPicCover.jpg' : res.mainUrlFromDisk}" th:alt="'Язовир ' + *{name}" loading="lazy">
         </a>
         <div class="rl-card-body">
             <div class="rl-card-meta">
@@ -168,7 +179,7 @@
                 <span class="rd-muted"><i class="far fa-eye" aria-hidden="true"></i> <span th:text="*{countVisitors != null ? countVisitors : 0}"></span></span>
             </div>
             <h2><a th:href="@{/reservoirs/{urlName}(urlName=*{urlName})}" th:text="'Язовир ' + *{name}"></a></h2>
-            <div class="rd-location" th:if="*{countryCode == 'BG'}"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> България</div>
+            <div class="rd-location" th:if="${res.countryCode != null}"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span th:text="${countries[res.countryCode]}"></span></div>
             <p class="rl-description" th:text="*{information}"></p>
             <a class="rl-button rl-details" th:href="@{/reservoirs/{urlName}(urlName=*{urlName})}">Информация <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
@@ -181,11 +192,11 @@
 
         <li th:class="${allReservoir.hasPrevious()} ? 'page-item' : 'page-item disabled'">
             <a class="page-link" th:if="${allReservoir.hasPrevious()}"
-               th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},page=${allReservoir.previousPageable().pageNumber})}">←</a>
+               th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},country=${countryCode},reservoir=${term},page=${allReservoir.previousPageable().pageNumber})}">←</a>
         </li>
 
         <li th:class="${allReservoir.number == 0} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},page=0)}" th:text="1"></a>
+            <a class="page-link" th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},country=${countryCode},reservoir=${term},page=0)}" th:text="1"></a>
         </li>
 
         <li th:if="${allReservoir.number > 2}">
@@ -195,7 +206,7 @@
         <li th:each="i : ${#numbers.sequence(allReservoir.number - 1, allReservoir.number + 1)}"
             th:if="${i > 0 && i < allReservoir.totalPages - 1}"
             th:class="${i == allReservoir.number} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},page=${i})}"
+            <a class="page-link" th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},country=${countryCode},reservoir=${term},page=${i})}"
                th:text="${i + 1}"></a>
         </li>
 
@@ -206,13 +217,13 @@
         <li th:if="${allReservoir.totalPages > 1}"
             th:class="${allReservoir.totalPages - 1 == allReservoir.number} ? 'page-item active' : 'page-item'">
             <a class="page-link"
-               th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},page=${allReservoir.totalPages - 1})}"
+               th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},country=${countryCode},reservoir=${term},page=${allReservoir.totalPages - 1})}"
                th:text="${allReservoir.totalPages}"></a>
         </li>
 
         <li th:class="${allReservoir.hasNext()} ? 'page-item' : 'page-item disabled'">
             <a class="page-link" th:if="${allReservoir.hasNext()}"
-               th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},page=${allReservoir.nextPageable().pageNumber})}">→</a>
+               th:href="@{/reservoirs/reservoirsByType/{type}(type=${type},country=${countryCode},reservoir=${term},page=${allReservoir.nextPageable().pageNumber})}">→</a>
         </li>
     </ul>
 </nav>

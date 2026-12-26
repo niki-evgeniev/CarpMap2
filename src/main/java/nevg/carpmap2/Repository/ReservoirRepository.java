@@ -16,6 +16,15 @@ import java.util.Optional;
 @Repository
 public interface ReservoirRepository extends JpaRepository<Reservoir, Long> {
 
+    @Query("""
+            select r from Reservoir r left join r.country c
+            where (:code is null or c.countryCode = :code)
+              and (:kind is null or r.reservoirType = :kind)
+              and (:term = '' or locate(lower(:term), lower(r.name)) > 0
+                   or locate(lower(:term), lower(r.urlName)) > 0)
+            """)
+    Page<Reservoir> catalog(String code, ReservoirType kind, String term, Pageable pageable);
+
     Optional<Reservoir> findByName(String name);
 
     Optional<Reservoir> findByUrlName(String name);

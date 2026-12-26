@@ -113,6 +113,11 @@ public class SearchController {
             }
             ModelAndView modelAndView = new ModelAndView("reservoirs");
             modelAndView.addObject("allReservoir", searchReservoirs);
+            modelAndView.addObject("countries", reservoirsService.catalogCountries());
+            modelAndView.addObject("countryCode", "ALL");
+            modelAndView.addObject("countryName", "Всички държави");
+            modelAndView.addObject("type", "reservoirs");
+            modelAndView.addObject("term", reservoirName);
             modelAndView.addObject("currentUrl", requestURI);
             String navbarTransparent = "navbar";
             modelAndView.addObject("navbar", navbarTransparent);

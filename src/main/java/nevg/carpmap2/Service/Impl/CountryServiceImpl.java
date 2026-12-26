@@ -34,7 +34,7 @@ public class CountryServiceImpl implements CountryService {
                     bulgariaCountry.getCountry(), bulgariaCountry.getCountryCode());
             Country germanyCountry = new Country();
             germanyCountry.setCountry("Germany");
-            germanyCountry.setCountryCode("GN");
+            germanyCountry.setCountryCode("DE");
             countryRepository.save(germanyCountry);
             System.out.printf(SUCCESSFUL_REGISTER_COUNTRY,
                     germanyCountry.getCountry(), germanyCountry.getCountryCode());

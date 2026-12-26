@@ -229,6 +229,33 @@ public class ReservoirsServiceImpl implements ReservoirsService {
     }
 
     @Override
+    public java.util.Map<String, String> catalogCountries() {
+        var options = new java.util.LinkedHashMap<String, String>();
+        for (Country country : countryRepository.withReservoirs()) {
+            options.put(country.getCountryCode(), country.getCountry());
+        }
+        return options;
+    }
+
+    @Override
+    public Page<ReservoirAllDTO> catalog(String type, String code, String term, Pageable pageable) {
+        var kind = switch (type) {
+            case "free_reservoir" -> ReservoirType.СВОБОДЕН;
+            case "private_reservoir" -> ReservoirType.ЧАСТЕН;
+            default -> null;
+        };
+        Sort sort = "countVisitors".equals(type)
+                ? Sort.by(Sort.Direction.DESC, "countVisitors", "id") : Sort.by("name", "id");
+        var page = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), sort);
+        return reservoirRepository.catalog(code, kind, term, page).map(r -> {
+            var dto = modelMapper.map(r, ReservoirAllDTO.class);
+            if (r.getCountry() != null) dto.setCountryCode(r.getCountry().getCountryCode());
+            if (r.isLoadFromDisk()) dto.setUrlImage(r.getMainUrlFromDisk());
+            return dto;
+        });
+    }
+
+    @Override
     public Page<ReservoirAllDTO> getReservoirsByType(String type, Pageable pageable) {
         ReservoirType reservoirType = switch (type) {
             case "free_reservoir" -> ReservoirType.СВОБОДЕН;
@@ -276,7 +303,9 @@ public class ReservoirsServiceImpl implements ReservoirsService {
 
         Page<ReservoirAllDTO> allReservoirByName = allByName
                 .map(reservoirByName -> {
-                    return modelMapper.map(reservoirByName, ReservoirAllDTO.class);
+                    var dto = modelMapper.map(reservoirByName, ReservoirAllDTO.class);
+                    if (reservoirByName.getCountry() != null) dto.setCountryCode(reservoirByName.getCountry().getCountryCode());
+                    return dto;
                 });
         return allReservoirByName;
     }

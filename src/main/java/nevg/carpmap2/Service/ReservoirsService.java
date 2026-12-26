@@ -19,6 +19,10 @@ public interface ReservoirsService {
 
     Page<ReservoirAllDTO> getAllReservoirs(Pageable pageable);
 
+    java.util.Map<String, String> catalogCountries();
+
+    Page<ReservoirAllDTO> catalog(String type, String code, String term, Pageable pageable);
+
     Page<ReservoirAllDTO> getReservoirsByType(String type, Pageable pageable);
 
     Page<ReservoirAllDTO> searchReservoirs(String reservoir, Pageable pageable);

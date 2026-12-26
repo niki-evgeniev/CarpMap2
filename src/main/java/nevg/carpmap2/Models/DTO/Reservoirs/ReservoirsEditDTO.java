@@ -15,7 +15,7 @@ public class ReservoirsEditDTO {
     private Long id;
 
     @NotEmpty(message = "Reservoirs country must not be empty")
-    @Size(min = 3, max = 20, message = "Country for Reservoirs length must be between 3 and 20 character!")
+    @Size(min = 3, max = 80, message = "Country for Reservoirs length must be between 3 and 80 character!")
     private String country;
 
     @NotEmpty(message = "Reservoirs city must not be empty")

@@ -20,7 +20,19 @@ public class GetReservoirView {
 
     public ModelAndView getReservoirs(String type, Pageable pageable, HttpServletRequest request ) {
         ModelAndView modelAndView = new ModelAndView("reservoirs");
-        Page<ReservoirAllDTO> allReservoirByType = reservoirsService.getReservoirsByType(type, pageable);
+        var countries = reservoirsService.catalogCountries();
+        String code = request.getParameter("country");
+        code = code == null ? (countries.containsKey("BG") ? "BG" : "ALL") : code.strip().toUpperCase(java.util.Locale.ROOT);
+        if (!"ALL".equals(code) && !countries.containsKey(code)) code = "ALL";
+        String term = request.getParameter("reservoir");
+        term = term == null ? "" : term.strip();
+        Page<ReservoirAllDTO> allReservoirByType = countries.isEmpty() && term.isEmpty()
+                ? reservoirsService.getReservoirsByType(type, pageable)
+                : reservoirsService.catalog(type, "ALL".equals(code) ? null : code, term, pageable);
+        modelAndView.addObject("countries", countries);
+        modelAndView.addObject("countryCode", code);
+        modelAndView.addObject("countryName", countries.getOrDefault(code, "Всички държави"));
+        modelAndView.addObject("term", term);
         if (allReservoirByType == null) {
             return new ModelAndView("errors/errorFindPage404");
         }

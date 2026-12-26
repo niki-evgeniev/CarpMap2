@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Добавяне на държава | CarpMap.bg</title>
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <link href="/css/reservoirsDetailsNew.css" rel="stylesheet">
+    <link href="/css/reservoir-list.css" rel="stylesheet">
+    <link href="/css/admin-pages.css" rel="stylesheet">
+
+</head>
+<body class="rd-page cm-admin-page">
+<div class="rd-site-header">
+    <th:block th:replace="~{fragments/topbar}"></th:block>
+    <th:block th:replace="~{fragments/navbar}"></th:block>
+</div>
+<main class="admin-page-background">
+    <div class="rd-main rl-main admin-page-main">
+        <header class="admin-heading">
+            <h1>Добавяне на държава</h1>
+            <p class="rl-intro">Държавата ще се появи в каталога след добавяне на първия водоем.</p>
+        </header>
+        <p th:if="${notice != null}" class="alert alert-success" role="status" th:text="${notice}"></p>
+        <p th:if="${errorMessage != null}" class="alert alert-danger" role="alert" th:text="${errorMessage}"></p>
+        <form class="rd-card p-4" method="post" th:action="@{/admin/countries}">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label class="form-label" for="country-name">Име на държавата</label>
+                    <input class="form-control" id="country-name" name="name" th:value="${name}"
+                           placeholder="Румъния" minlength="3" maxlength="80" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="country-code">Код (2 букви)</label>
+                    <input class="form-control text-uppercase" id="country-code" name="code" th:value="${code}"
+                           placeholder="RO" pattern="[a-zA-Z]{2}" maxlength="2" required>
+                </div>
+                <div class="col-md-3"><button class="rl-button w-100 justify-content-center" type="submit">Добави</button></div>
+            </div>
+        </form>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h2 class="h4 mb-0">Добавени държави</h2>
+            <a xmlns:sec="http://www.thymeleaf.org/extras/spring-security" sec:authorize="hasRole('MODERATOR')" class="rl-button" th:href="@{/reservoirs/add/reservoirAdd}">Добави водоем</a>
+        </div>
+        <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between" th:each="item : ${countries}">
+                <span th:text="${item.country}"></span><strong th:text="${item.countryCode}"></strong>
+            </li>
+        </ul>
+    </div>
+</main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
+<th:block th:replace="~{fragments/js}"></th:block>
+</body>
+</html>

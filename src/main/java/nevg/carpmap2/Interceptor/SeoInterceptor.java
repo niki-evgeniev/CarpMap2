@@ -29,8 +29,24 @@ public class SeoInterceptor implements HandlerInterceptor {
             seo.synchronize();
         } else {
             PageSeoCatalog.byPath(path, view.getViewName()).ifPresent(page -> {
-                view.addObject("pageSeo", seo.get(SeoService.Kind.PAGE, page.slug()));
-                view.addObject("seoCanonical", "https://carpmap.bg" + page.path());
+                var metadata = seo.get(SeoService.Kind.PAGE, page.slug());
+                String canonical = "https://carpmap.bg" + page.path();
+                if ("reservoirs".equals(view.getViewName()) && view.getModel().get("countryCode") instanceof String code
+                        && !"BG".equals(code)) {
+                    String heading = switch (String.valueOf(view.getModel().get("type"))) {
+                        case "private_reservoir" -> "Частни язовири";
+                        case "free_reservoir" -> "Държавни язовири";
+                        case "countVisitors" -> "Най-посещавани язовири";
+                        default -> "Язовири и водоеми";
+                    };
+                    String label = heading + " · " + view.getModel().get("countryName");
+                    canonical += "?country=" + code;
+                    if (metadata != null) metadata = new SeoService.Seo(label + " | CarpMap.bg",
+                            label + ". Снимки, видове риба и места за риболов.", "язовири, риболов",
+                            metadata.imageUrl(), false, metadata.updatedAt());
+                }
+                view.addObject("pageSeo", metadata);
+                view.addObject("seoCanonical", canonical);
             });
         }
     }

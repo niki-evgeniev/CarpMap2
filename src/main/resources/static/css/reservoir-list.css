@@ -134,3 +134,9 @@
 @media (prefers-reduced-motion:reduce) {
     .rl-info-body .rd-water-warning .crit { animation:none; }
 }
+.country-choice { min-width: 0; max-width: 100%; color: var(--rd-blue); }
+.country-choice select { min-width: 0; max-width: 240px; border-color: var(--rd-border); color: var(--rd-blue); font-weight: 600; cursor: pointer; }
+@media (max-width: 650px) {
+    .country-choice { width: 100%; }
+    .country-choice select { flex: 1; max-width: none; }
+}

@@ -1,0 +1,89 @@
+package nevg.carpmap2;
+
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.WebApplicationContext;
+
+import static org.hamcrest.Matchers.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:countrycatalog;MODE=MySQL;DB_CLOSE_DELAY=-1",
+        "spring.datasource.driver-class-name=org.h2.Driver", "spring.datasource.username=sa", "spring.datasource.password=",
+        "spring.jpa.hibernate.ddl-auto=create-drop", "carpmap2.database-initialization=false", "carpmap2.scheduling=false"
+})
+@Transactional
+class CountryCatalogIntegrationTest {
+    @Autowired WebApplicationContext context;
+
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    nevg.carpmap2.Service.IpAddressService ip;
+    private MockMvc mvc;
+
+    @BeforeEach
+    void setup() {
+        mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
+    }
+
+    @Autowired nevg.carpmap2.Repository.CountryRepository countries;
+    @Autowired nevg.carpmap2.Repository.ReservoirRepository reservoirs;
+
+    @Test
+    void adminAddsCountryAndCatalogFiltersBeforePaging() throws Exception {
+        String path = "/admin/countries";
+        var admin = user("admin").roles("ADMIN");
+        mvc.perform(get(path).with(user("mod").roles("MODERATOR"))).andExpect(status().isForbidden());
+        mvc.perform(get(path).with(admin)).andExpect(content().string(containsString("Add Country")));
+        mvc.perform(post(path).with(admin).with(csrf()).param("name", "Румъния").param("code", "ro"))
+                .andExpect(redirectedUrl(path));
+        mvc.perform(post(path).with(admin).with(csrf()).param("name", "Romania").param("code", "RO"))
+                .andExpect(model().attributeExists("errorMessage"));
+        mvc.perform(get("/reservoirs/add/reservoirAdd").with(user("mod").roles("MODERATOR")))
+                .andExpect(content().string(containsString("Румъния")));
+        mvc.perform(get("/reservoirs/reservoirsByType/reservoirs"))
+                .andExpect(content().string(not(containsString("value=\"RO\""))));
+        var bg = new nevg.carpmap2.Models.Entity.Country();
+        bg.setCountry("България");
+        bg.setCountryCode("BG");
+        countries.save(bg);
+        var ro = countries.findByCountry("Румъния").orElseThrow();
+        String base = "/reservoirs/reservoirsByType/";
+        for (int i = 0; i < 12; i++) {
+            var lake = new nevg.carpmap2.Models.Entity.Reservoir();
+            lake.setCity("Test");
+            lake.setCountry(i == 0 ? bg : ro);
+            lake.setName("Lake-" + i);
+            lake.setUrlName("lake-" + i);
+            lake.setCountVisitors(i);
+            lake.setReservoirType(i == 11 ? nevg.carpmap2.Models.Enums.ReservoirType.СВОБОДЕН
+                    : nevg.carpmap2.Models.Enums.ReservoirType.ЧАСТЕН);
+            reservoirs.save(lake);
+        }
+        mvc.perform(get(base + "reservoirs")).andExpect(status().isOk())
+                .andExpect(model().attribute("countryCode", "BG"))
+                .andExpect(content().string(containsString("Lake-0")))
+                .andExpect(content().string(not(containsString("Lake-1"))));
+        mvc.perform(get(base + "private_reservoir?country=RO&reservoir=Lake"))
+                .andExpect(content().string(containsString("country=RO&amp;reservoir=Lake&amp;page=1")))
+                .andExpect(content().string(not(containsString("Lake-0"))));
+        mvc.perform(get(base + "private_reservoir?country=RO&reservoir=Lake&page=1"))
+                .andExpect(content().string(containsString("Lake-9")));
+        mvc.perform(get(base + "reservoirs?country=RO&reservoir=Lake-0"))
+                .andExpect(content().string(containsString("Не са открити резултати.")));
+        mvc.perform(get(base + "free_reservoir?country=RO"))
+                .andExpect(content().string(containsString("Lake-11")));
+        mvc.perform(get(base + "countVisitors?country=ALL"))
+                .andExpect(content().string(stringContainsInOrder("Lake-11", "Lake-10")));
+    }
+}

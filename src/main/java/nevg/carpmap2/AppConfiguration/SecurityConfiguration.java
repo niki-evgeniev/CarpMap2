@@ -135,6 +135,7 @@ public class SecurityConfiguration {
                 // Admin - profiles
                 .requestMatchers(
                         "/admin/details/byId/{id}",
+                        "/admin/countries",
                         "/admin/settings/poll",
                         "/admin/settings/poll/status",
                         "/admin/settings/seo",

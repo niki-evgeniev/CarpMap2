@@ -58,7 +58,7 @@ class CountryServiceImplTest {
         assertEquals("Bulgaria", savedCountries.get(0).getCountry());
         assertEquals("BG", savedCountries.get(0).getCountryCode());
         assertEquals("Germany", savedCountries.get(1).getCountry());
-        assertEquals("GN", savedCountries.get(1).getCountryCode());
+        assertEquals("DE", savedCountries.get(1).getCountryCode());
     }
 
     @Test
@@ -78,7 +78,7 @@ class CountryServiceImplTest {
 
         Country country2 = new Country();
         country2.setCountry("Germany");
-        country2.setCountryCode("GN");
+        country2.setCountryCode("DE");
 
         List<Country> countryList = Arrays.asList(country1, country2);
         when(countryRepository.findAll()).thenReturn(countryList);
