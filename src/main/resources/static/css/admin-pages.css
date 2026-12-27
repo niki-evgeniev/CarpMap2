@@ -56,9 +56,9 @@
 .reservoir-add h2 small { font-size: .85rem; font-weight: 400; color: var(--rd-muted); }
 .reservoir-add .form-label { color: var(--rd-ink); font-weight: 600; }
 .reservoir-add .form-control.is-invalid, .reservoir-add .form-select.is-invalid { border-color: #b42332; }
-.reservoir-add .fish-options { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); }
-.reservoir-add .fish-options label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--rd-border); border-radius: 8px; cursor: pointer; overflow-wrap: anywhere; }
-.reservoir-add .fish-options input { margin: 0; flex-shrink: 0; }
+.reservoir-add .fish-options { display: grid; margin-top: 20px; gap: 14px 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
+.reservoir-add .fish-options label { display: flex; align-items: center; gap: 14px; padding: 15px 18px; line-height: 1.5; border: 1px solid var(--rd-border); border-radius: 8px; cursor: pointer; overflow-wrap: anywhere; }
+.reservoir-add .fish-options .form-check-input { margin: 0; flex-shrink: 0; width: 20px; height: 20px; }
 .reservoir-add .fish-options label:has(:checked) { background: #eaf3ff; border-color: var(--rd-blue); color: var(--rd-blue); }
 @media (max-width: 650px) {
     .reservoir-add .rl-button { width: 100%; justify-content: center; }
