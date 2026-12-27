@@ -1,4 +1,6 @@
 spring:
+  application:
+    name: carpmap2
   config:
     import: optional:file:./application-local.yaml
   datasource:
@@ -60,6 +62,8 @@ spring:
         period: 0
 
 carpmap2:
+  database-initialization: false
+  scheduling: true
   remember.me.key: ${CARPMAP2_REMEMBER_ME_KEY:local-carpmap2-development-key}
 logging:
   level:
@@ -74,6 +78,11 @@ logging:
 #    org.apache.catalina: DEBUG
 #    org.apache.catalina.core.ApplicationFilterChain: DEBUG
 server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        name: CARPMAP2SESSION
   tomcat:
     max-http-form-post-size: 25MB
     max-swallow-size: 25MB

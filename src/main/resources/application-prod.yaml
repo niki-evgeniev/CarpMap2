@@ -1,4 +1,6 @@
 spring:
+  application:
+    name: carpmap2
   datasource:
     driverClassName: com.mysql.cj.jdbc.Driver
     url: "jdbc:mysql://localhost:3306/carpmap?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Europe/Sofia"
@@ -32,6 +34,8 @@ spring:
           max-age: 30d
           cache-public: true
 carpmap2:
+  database-initialization: false
+  scheduling: true
   remember.me.key: ${CARPMAP2_REMEMBER_ME_KEY:local-carpmap2-development-key}
 logging:
   level:
@@ -41,6 +45,11 @@ logging:
 #    org.apache.coyote.http11.Http11Processor: DEBUG
 #    org.apache.tomcat.util.net: DEBUG
 server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        name: CARPMAP2SESSION
   tomcat:
     max-http-form-post-size: 25MB
     max-swallow-size: 25MB
