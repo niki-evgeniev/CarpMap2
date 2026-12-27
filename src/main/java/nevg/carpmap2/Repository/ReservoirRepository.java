@@ -25,6 +25,13 @@ public interface ReservoirRepository extends JpaRepository<Reservoir, Long> {
             """)
     Page<Reservoir> catalog(String code, ReservoirType kind, String term, Pageable pageable);
 
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("select r from Reservoir r where r.id = :id")
+    Optional<Reservoir> findForEdit(Long id);
+
+    @Query("select count(r) from Reservoir r where r.id <> :id and (r.mainUrlFromDisk in :paths or r.mainUrlImage in :paths)")
+    long countOtherImageUses(Long id, List<String> paths);
+
     Optional<Reservoir> findByName(String name);
 
     Optional<Reservoir> findByUrlName(String name);

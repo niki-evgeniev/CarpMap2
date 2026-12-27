@@ -440,7 +440,7 @@ class ReservoirsServiceImplTest {
         ReservoirsEditDTO editDTO = buildEditDto();
         editDTO.setName("Changed Name");
 
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.of(testReservoir));
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(testReservoir));
         when(reservoirRepository.findByName("Changed Name")).thenReturn(Optional.of(new Reservoir()));
 
         String result = reservoirsService.editReservoir(editDTO, mockUserDetails);
@@ -455,15 +455,10 @@ class ReservoirsServiceImplTest {
         editDTO.setName("Changed Name");
         editDTO.setCountry("Romania");
         editDTO.setFishName(List.of("Carp"));
-        Reservoir mappedReservoir = new Reservoir();
-        mappedReservoir.setId(1L);
-        mappedReservoir.setName("Changed Name");
-        mappedReservoir.setCountry(testCountry);
-        mappedReservoir.setFish(List.of(testFish1, testFish2));
+        testReservoir.setFish(List.of(testFish2));
 
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.of(testReservoir));
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(testReservoir));
         when(reservoirRepository.findByName("Changed Name")).thenReturn(Optional.empty());
-        when(modelMapper.map(editDTO, Reservoir.class)).thenReturn(mappedReservoir);
         when(convertorBgToEn.convertCyrillicToLatin("changed name")).thenReturn("changed-name");
         when(userRepository.findByUsername("testUser")).thenReturn(Optional.of(testUser));
         when(countryRepository.findByCountry("Romania")).thenReturn(Optional.of(secondCountry));
@@ -473,19 +468,19 @@ class ReservoirsServiceImplTest {
         String result = reservoirsService.editReservoir(editDTO, mockUserDetails);
 
         assertEquals("changed-name", result);
-        verify(reservoirRepository).save(mappedReservoir);
-        assertEquals(secondCountry, mappedReservoir.getCountry());
-        assertEquals(List.of(testFish1), mappedReservoir.getFish());
-        assertEquals(testUser, mappedReservoir.getUser());
-        assertEquals("changed-name", mappedReservoir.getUrlName());
-        assertEquals(testReservoir.getCreateDate(), mappedReservoir.getCreateDate());
-        assertEquals(testReservoir.getMainUrlFromDisk(), mappedReservoir.getMainUrlFromDisk());
+        verify(reservoirRepository).save(testReservoir);
+        assertEquals(secondCountry, testReservoir.getCountry());
+        assertEquals(List.of(testFish1), testReservoir.getFish());
+        assertEquals(testUser, testReservoir.getUser());
+        assertEquals("changed-name", testReservoir.getUrlName());
+        assertEquals(LocalDateTime.of(2024, 1, 10, 12, 0), testReservoir.getCreateDate());
+        assertEquals("imagesApp/reservoirs/test-reservoir/test-reservoir.jpg", testReservoir.getMainUrlFromDisk());
     }
 
     @Test
     void testEditReservoir_WhenReservoirMissing_ReturnsEmptyString() {
         ReservoirsEditDTO editDTO = buildEditDto();
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.empty());
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.empty());
 
         String result = reservoirsService.editReservoir(editDTO, mockUserDetails);
 

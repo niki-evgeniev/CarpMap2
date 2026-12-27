@@ -135,7 +135,9 @@ class ReservoirControllerTest {
         when(bindingResult.hasErrors()).thenReturn(false);
         when(reservoirsService.editReservoir(editDTO, userDetails)).thenReturn("lake");
 
-        ModelAndView result = reservoirController.reservoirsEdit(editDTO, bindingResult, userDetails);
+        givenRole("ROLE_ADMIN");
+        ModelAndView result = reservoirController.reservoirsEdit(1L, editDTO, bindingResult, userDetails,
+                new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
 
         assertEquals("redirect:/reservoirs/lake", result.getViewName());
     }
@@ -146,7 +148,9 @@ class ReservoirControllerTest {
         when(bindingResult.hasErrors()).thenReturn(false);
         when(reservoirsService.editReservoir(editDTO, userDetails)).thenReturn("");
 
-        ModelAndView result = reservoirController.reservoirsEdit(editDTO, bindingResult, userDetails);
+        givenRole("ROLE_ADMIN");
+        ModelAndView result = reservoirController.reservoirsEdit(1L, editDTO, bindingResult, userDetails,
+                new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
 
         assertEquals("errors/errorFindPage", result.getViewName());
     }
@@ -158,13 +162,16 @@ class ReservoirControllerTest {
         List<CountryDTO> countries = List.of(new CountryDTO());
         when(bindingResult.hasErrors()).thenReturn(false);
         when(reservoirsService.editReservoir(editDTO, userDetails)).thenReturn("existing name");
+        when(reservoirsService.findReservoirToEdit(1L)).thenReturn(new ReservoirsEditDTO());
         when(fishService.getAllFishName()).thenReturn(fishNames);
         when(countryService.getAllCountry()).thenReturn(countries);
 
-        ModelAndView result = reservoirController.reservoirsEdit(editDTO, bindingResult, userDetails);
+        givenRole("ROLE_ADMIN");
+        ModelAndView result = reservoirController.reservoirsEdit(1L, editDTO, bindingResult, userDetails,
+                new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
 
         assertEquals("reservoirEdit", result.getViewName());
-        assertEquals(true, result.getModel().get("nameExisting"));
+        verify(bindingResult).rejectValue("name", "duplicate", "Вече има водоем с това име или уеб адрес.");
         assertSame(fishNames, result.getModel().get("fishTypeNonExist"));
         assertSame(countries, result.getModel().get("allCountry"));
     }
@@ -173,11 +180,14 @@ class ReservoirControllerTest {
     void reservoirsEditPost_ShouldReturnEditView_WhenBindingHasErrors() throws UnsupportedEncodingException {
         ReservoirsEditDTO editDTO = new ReservoirsEditDTO();
         when(bindingResult.hasErrors()).thenReturn(true);
+        when(reservoirsService.findReservoirToEdit(1L)).thenReturn(new ReservoirsEditDTO());
 
-        ModelAndView result = reservoirController.reservoirsEdit(editDTO, bindingResult, userDetails);
+        givenRole("ROLE_ADMIN");
+        ModelAndView result = reservoirController.reservoirsEdit(1L, editDTO, bindingResult, userDetails,
+                new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
 
         assertEquals("reservoirEdit", result.getViewName());
-        assertEquals(false, result.getModel().get("nameExisting"));
+        assertEquals(1L, editDTO.getId());
         verify(reservoirsService, never()).editReservoir(editDTO, userDetails);
     }
 

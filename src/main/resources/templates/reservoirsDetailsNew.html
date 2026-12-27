@@ -123,6 +123,7 @@
     <th:block th:replace="~{fragments/navbar}"></th:block>
 </div>
 <main class="rd-main">
+    <p th:if="${editNotice != null}" class="alert alert-success" role="status" th:text="${editNotice}"></p>
     <header class="rd-heading">
         <nav class="rd-breadcrumb" aria-label="Навигация">
             <a th:href="@{/}"><i class="fas fa-home" aria-hidden="true"></i><span class="visually-hidden">Начало</span></a>

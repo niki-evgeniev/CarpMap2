@@ -1,81 +1,84 @@
 package nevg.carpmap2.Models.DTO.Reservoirs;
 
 import nevg.carpmap2.Models.Enums.ReservoirType;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PastOrPresent;
-import jakarta.validation.constraints.Size;
-import org.springframework.format.annotation.DateTimeFormat;
+import jakarta.validation.constraints.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
+import java.net.URI;
 import java.util.List;
 
 public class ReservoirsEditDTO {
-
     private Long id;
 
-    @NotEmpty(message = "Reservoirs country must not be empty")
-    @Size(min = 3, max = 80, message = "Country for Reservoirs length must be between 3 and 80 character!")
+    @NotBlank(message = "Изберете държава.")
+    @Size(min = 3, max = 80, message = "Името на държавата трябва да е между 3 и 80 знака.")
     private String country;
 
-    @NotEmpty(message = "Reservoirs city must not be empty")
-    @Size(min = 3, max = 40, message = "City for Reservoirs length must be between 3 and 20 character!")
+    @NotBlank(message = "Въведете населено място.")
+    @Size(min = 3, max = 40, message = "Населеното място трябва да е между 3 и 40 знака.")
     private String city;
 
-    @NotEmpty(message = "Reservoirs name must not be empty")
-    @Size(min = 3, max = 40, message = "Name for Reservoirs length must be between 3 and 40 character!")
+    @NotBlank(message = "Въведете име на водоема.")
+    @Size(min = 3, max = 40, message = "Името трябва да е между 3 и 40 знака.")
+    @Pattern(regexp = "[\\p{L}\\p{N}][\\p{L}\\p{N} .()’'–-]*", message = "Започнете с буква или цифра и използвайте само букви, цифри, интервали, точки, скоби, тирета и апострофи.")
     private String name;
 
-    @NotEmpty(message = "Reservoirs latitude must not be empty")
-    @Size(min = 3, max = 20, message = "Latitude for Reservoirs length must be between 3 and 20 character!")
+    @Pattern(regexp = "(?:[+-]?(?:[0-8]?\\d(?:\\.\\d+)?|90(?:\\.0+)?))?", message = "Въведете число от −90 до 90.")
+    @Size(max = 32, message = "Съкратете координатата до 32 знака.")
     private String latitude;
 
-    @NotEmpty(message = "Reservoirs longitude must not be empty")
-    @Size(min = 3, max = 20, message = "Longitude for Reservoirs length must be between 3 and 20 character!")
+    @Pattern(regexp = "(?:[+-]?(?:(?:1[0-7]\\d|\\d{1,2})(?:\\.\\d+)?|180(?:\\.0+)?))?", message = "Въведете число от −180 до 180.")
+    @Size(max = 32, message = "Съкратете координатата до 32 знака.")
     private String longitude;
 
-    @NotEmpty(message = "Reservoirs iFrameMap must not be empty")
-    @Size(min = 3, max = 500, message = "iFrameMap for Reservoirs length must be between 3 and 500 character!")
     private String iFrameMap;
 
-    @NotEmpty(message = "Reservoirs URL Image must not be empty")
-    @Size(min = 3, max = 240, message = "URL Image for Reservoirs  length must be between 3 and 20 character!")
-    private String mainUrlImage;
+    public static boolean validLink(String iFrameMap) {
+        if (iFrameMap == null || iFrameMap.isEmpty()) return true;
+        try {
+            URI uri = URI.create(iFrameMap);
+            return ("https".equalsIgnoreCase(uri.getScheme()) || "http".equalsIgnoreCase(uri.getScheme())) && uri.getHost() != null && uri.getUserInfo() == null;
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
+    }
 
-    @NotEmpty(message = "Reservoirs URL Image from disk must not be empty")
-    @Size(min = 3, max = 240, message = "URL Image for Reservoirs  length must be between 3 and 20 character!")
-    private String mainUrlFromDisk;
+    @NotNull(message = "Изберете тип водоем.")
+    private ReservoirType reservoirType;
 
-    private String urlName;
+    @NotBlank(message = "Въведете кратка информация.")
+    @Size(min = 3, max = 240, message = "Кратката информация трябва да е между 3 и 240 знака.")
+    private String information;
 
+    @NotBlank(message = "Въведете описание.")
+    @Size(min = 3, max = 5000, message = "Описанието трябва да е между 3 и 5000 знака.")
+    private String description;
+
+    @NotEmpty(message = "Изберете поне един вид риба.")
+    private List<String> fishName;
+
+    @Size(max = 60, message = "Телефонът може да съдържа до 60 знака.")
+    @Pattern(regexp = "[0-9+() /,.-]*", message = "Въведете телефонен номер с цифри и разделители.")
     private String phone;
 
+    @Size(max = 255, message = "Адресът може да съдържа до 255 знака.")
     private String facebookGroup;
 
     private Integer elevationMeters;
-
-    @NotNull
-    private ReservoirType reservoirType;
-
-    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private MultipartFile mainImage;
+    private String mainUrlImage;
+    private String mainUrlFromDisk;
+    private String urlName;
     private LocalDateTime createDate;
-
-    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime modifiedDate;
 
-    @NotEmpty(message = "Reservoirs information must not be empty")
-    @Size(min = 3, max = 240, message = "information for Reservoirs length must be between 3 and 20 character!")
-    private String information;
+    public MultipartFile getMainImage() {
+        return mainImage;
+    }
 
-    @NotEmpty(message = "Reservoirs description must not be empty")
-    @Size(min = 3, max = 5000, message = "Description for Reservoirs length must be between 3 and 20 character!")
-    private String description;
-
-    @NotEmpty(message = "Select at least 1 type of fish")
-    private List<String> fishName;
-
-
-    public ReservoirsEditDTO() {
+    public void setMainImage(MultipartFile mainImage) {
+        this.mainImage = mainImage;
     }
 
     public Long getId() {
@@ -91,7 +94,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setCountry(String country) {
-        this.country = country;
+        this.country = country == null ? null : country.strip();
     }
 
     public String getCity() {
@@ -99,7 +102,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setCity(String city) {
-        this.city = city;
+        this.city = city == null ? null : city.strip();
     }
 
     public String getName() {
@@ -107,7 +110,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.name = name == null ? null : name.strip();
     }
 
     public String getLatitude() {
@@ -115,7 +118,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setLatitude(String latitude) {
-        this.latitude = latitude;
+        this.latitude = latitude == null ? null : latitude.strip().replace(',', '.');
     }
 
     public String getLongitude() {
@@ -123,7 +126,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setLongitude(String longitude) {
-        this.longitude = longitude;
+        this.longitude = longitude == null ? null : longitude.strip().replace(',', '.');
     }
 
     public String getiFrameMap() {
@@ -131,7 +134,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setiFrameMap(String iFrameMap) {
-        this.iFrameMap = iFrameMap;
+        this.iFrameMap = iFrameMap == null ? null : iFrameMap.strip();
     }
 
     public String getMainUrlImage() {
@@ -179,7 +182,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setInformation(String information) {
-        this.information = information;
+        this.information = information == null ? null : information.strip();
     }
 
     public String getDescription() {
@@ -187,7 +190,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        this.description = description == null ? null : description.strip();
     }
 
     public List<String> getFishName() {
@@ -211,7 +214,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setFacebookGroup(String facebookGroup) {
-        this.facebookGroup = facebookGroup;
+        this.facebookGroup = facebookGroup == null ? null : facebookGroup.strip();
     }
 
     public String getPhone() {
@@ -219,7 +222,7 @@ public class ReservoirsEditDTO {
     }
 
     public void setPhone(String phone) {
-        this.phone = phone;
+        this.phone = phone == null ? null : phone.strip();
     }
 
     public Integer getElevationMeters() {

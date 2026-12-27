@@ -64,3 +64,5 @@
     .reservoir-add .rl-button { width: 100%; justify-content: center; }
     .reservoir-add .admin-form { gap: 12px; grid-template-columns: minmax(0, 1fr); }
 }
+
+.reservoir-add .reservoir-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #edf3fa; border-radius: 9px; }

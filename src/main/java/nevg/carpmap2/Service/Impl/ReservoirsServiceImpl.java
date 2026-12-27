@@ -49,6 +49,7 @@ public class ReservoirsServiceImpl implements ReservoirsService {
     private final UserRepository userRepository;
     private final FishRepository fishRepository;
     private final PictureService pictureService;
+    private final ReservoirMainImage mainImage;
     private final ConvertorBgToEn convertorBgToEn;
     private static final String IMAGE_PATH = "./imagesApp/";
     private static final String RESERVOIRS_FOLDER = "reservoirs/";
@@ -57,7 +58,8 @@ public class ReservoirsServiceImpl implements ReservoirsService {
     public ReservoirsServiceImpl(ModelMapper modelMapper, ReservoirRepository reservoirRepository,
                                  CountryRepository countryRepository, UserRepository userRepository,
                                  FishRepository fishRepository, PictureService pictureService,
-                                 ConvertorBgToEn convertorBgToEn) {
+                                 ConvertorBgToEn convertorBgToEn, ReservoirMainImage mainImage) {
+        this.mainImage = mainImage;
         this.modelMapper = modelMapper;
         this.reservoirRepository = reservoirRepository;
         this.countryRepository = countryRepository;
@@ -416,6 +418,8 @@ public class ReservoirsServiceImpl implements ReservoirsService {
         reservoirDetails.ifPresent(reservoir -> editingReservoir.setCountry(reservoir.getCountry()
                 .getCountry()));
 
+        Reservoir lake = reservoirDetails.get();
+        editingReservoir.setMainUrlFromDisk(lake.isLoadFromDisk() ? lake.getMainUrlFromDisk() : null);
         List<Fish> fishReservoirToEdit = reservoirDetails.get().getFish();
         List<String> fishToAdd = fishReservoirToEdit
                 .stream()
@@ -432,61 +436,49 @@ public class ReservoirsServiceImpl implements ReservoirsService {
     }
 
     @Override
-    public String editReservoir(ReservoirsEditDTO reservoirsEditDTO, UserDetails userDetails) {
-        Optional<Reservoir> findReservoir = reservoirRepository.findById(reservoirsEditDTO.getId());
+    @Transactional
+    public String editReservoir(ReservoirsEditDTO form, UserDetails userDetails) {
+        Reservoir lake = reservoirRepository.findForEdit(form.getId()).orElse(null);
+        if (lake == null) return "";
 
-        if (findReservoir.isPresent()) {
-            if (!reservoirsEditDTO.getName().equals(findReservoir.get().getName())) {
-                boolean isExistNameOfReservoir = checkNameExisting(reservoirsEditDTO.getName());
-                if (isExistNameOfReservoir) {
-                    return "existing name";
-                }
+        String url = lake.getUrlName();
+        if (!form.getName().equals(lake.getName())) {
+            if (reservoirRepository.findByName(form.getName()).filter(r -> !lake.getId().equals(r.getId())).isPresent()) {
+                return "existing name";
             }
-            Reservoir editReservoir = editingReservoir(reservoirsEditDTO, userDetails, findReservoir);
-            reservoirRepository.save(editReservoir);
-            System.out.printf(SUCCESSFUL_EDIT_RESERVOIR, editReservoir.getName(),
-                    editReservoir.getCountry().getCountry(), editReservoir.getCity(),
-                    editReservoir.getReservoirType(), editReservoir.getLatitude(),
-                    editReservoir.getLongitude());
-            return editReservoir.getUrlName();
-        }
-        return "";
-    }
-
-    private Reservoir editingReservoir(ReservoirsEditDTO reservoirsEditDTO, UserDetails userDetails,
-                                       Optional<Reservoir> findReservoir) {
-        Reservoir editReservoir = modelMapper.map(reservoirsEditDTO, Reservoir.class);
-
-        if (findReservoir.isPresent()) {
-            editReservoir.setCountry(findReservoir.get().getCountry());
-            editReservoir.setCountVisitors(findReservoir.get().getCountVisitors());
-            editReservoir.setFish(findReservoir.get().getFish());
-            editReservoir.setPhone(reservoirsEditDTO.getPhone());
-            editReservoir.setFacebookGroup(reservoirsEditDTO.getFacebookGroup());
-            String urlName = convertorBgToEn.convertCyrillicToLatin(reservoirsEditDTO.getName().toLowerCase());
-            editReservoir.setUrlName(urlName);
-            editReservoir.setMainUrlFromDisk(findReservoir.get().getMainUrlFromDisk());
-            LocalDateTime createDate = findReservoir.get().getCreateDate();
-            editReservoir.setCreateDate(createDate);
-        }
-
-        Optional<User> user = userRepository.findByUsername(userDetails.getUsername());
-        user.ifPresent(editReservoir::setUser);
-        editReservoir.setModifiedDate(LocalDateTime.now());
-
-        if (!editReservoir.getCountry().getCountry().equals(reservoirsEditDTO.getCountry())) {
-            Optional<Country> setNewCountry = countryRepository.findByCountry(reservoirsEditDTO.getCountry());
-            setNewCountry.ifPresent(editReservoir::setCountry);
-        }
-
-        if (editReservoir.getFish().size() != (reservoirsEditDTO.getFishName().size())) {
-            List<Fish> listAllFish = new ArrayList<>();
-            for (String fishName : reservoirsEditDTO.getFishName()) {
-                Optional<Fish> byFishName = fishRepository.findByFishName(fishName);
-                byFishName.ifPresent(listAllFish::add);
+            url = reservoirUrl(form.getName());
+            if (url.isBlank() || reservoirRepository.findByUrlName(url).filter(r -> !lake.getId().equals(r.getId())).isPresent()) {
+                return "existing name";
             }
-            editReservoir.setFish(listAllFish);
         }
-        return editReservoir;
+        Country country = countryRepository.findByCountry(form.getCountry()).orElse(null);
+        if (country == null) return "invalid country";
+        List<Fish> fish = new ArrayList<>();
+        for (String name : form.getFishName().stream().distinct().toList()) {
+            Optional<Fish> match = fishRepository.findByFishName(name);
+            if (match.isEmpty()) return "invalid fish";
+            fish.add(match.get());
+        }
+        if (form.getMainImage() != null && !form.getMainImage().isEmpty()) {
+            mainImage.replace(lake, form.getMainImage());
+        }
+        lake.setName(form.getName());
+        lake.setUrlName(url);
+        lake.setCity(form.getCity());
+        lake.setCountry(country);
+        lake.setReservoirType(form.getReservoirType());
+        lake.setLatitude(form.getLatitude());
+        lake.setLongitude(form.getLongitude());
+        lake.setiFrameMap(form.getiFrameMap());
+        lake.setElevationMeters(form.getElevationMeters());
+        lake.setPhone(form.getPhone());
+        lake.setFacebookGroup(form.getFacebookGroup());
+        lake.setInformation(form.getInformation());
+        lake.setDescription(form.getDescription());
+        lake.setFish(fish);
+        userRepository.findByUsername(userDetails.getUsername()).ifPresent(lake::setUser);
+        lake.setModifiedDate(LocalDateTime.now());
+        reservoirRepository.save(lake);
+        return url;
     }
 }

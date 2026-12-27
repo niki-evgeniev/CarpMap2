@@ -19,6 +19,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = {
+        "carpmap2.reservoir-image-dir=${java.io.tmpdir}/carpmap-test-${random.uuid}",
         "spring.datasource.url=jdbc:h2:mem:countrycatalog;MODE=MySQL;DB_CLOSE_DELAY=-1",
         "spring.datasource.driver-class-name=org.h2.Driver", "spring.datasource.username=sa", "spring.datasource.password=",
         "spring.jpa.hibernate.ddl-auto=create-drop", "carpmap2.database-initialization=false", "carpmap2.scheduling=false"
@@ -38,6 +39,56 @@ class CountryCatalogIntegrationTest {
 
     @Autowired nevg.carpmap2.Repository.CountryRepository countries;
     @Autowired nevg.carpmap2.Repository.ReservoirRepository reservoirs;
+
+    @Autowired nevg.carpmap2.Repository.FishRepository fish;
+
+    @Test
+    void editShowsCoverAndReplacesItOnlyWithUpload() throws Exception {
+        var admin = user("admin").roles("ADMIN", "MODERATOR");
+        var country = new nevg.carpmap2.Models.Entity.Country();
+        country.setCountry("България");
+        country.setCountryCode("BG");
+        countries.save(country);
+        var carp = new nevg.carpmap2.Models.Entity.Fish();
+        carp.setFishName("Шаран");
+        fish.save(carp);
+        var lake = new nevg.carpmap2.Models.Entity.Reservoir();
+        lake.setName("Искър");
+        lake.setUrlName("iskar");
+        lake.setCity("София");
+        lake.setCountry(country);
+        lake.setFish(new java.util.ArrayList<>(java.util.List.of(carp)));
+        lake.setMainUrlFromDisk("/imagesApp/reservoirs/iskar/old.jpg");
+        reservoirs.saveAndFlush(lake);
+        String path = "/reservoirs/reservoirsEdit/" + lake.getId();
+        mvc.perform(get(path).with(admin))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Нова главна снимка")))
+                .andExpect(content().string(containsString("iskar/old.jpg")))
+                .andExpect(content().string(containsString("Шаран")));
+        mvc.perform(post(path).with(admin).with(csrf()).param("latitude", "91"))
+                .andExpect(content().string(containsString("Въведете число от −90 до 90.")))
+                .andExpect(content().string(containsString("iskar/old.jpg")));
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart(path)
+                        .with(admin).with(csrf()).param("id", "999999").param("mainUrlFromDisk", "other.jpg")
+                        .param("city", "Самоков").param("name", "Искър").param("country", "България")
+                        .param("latitude", "42,5").param("reservoirType", "СВОБОДЕН").param("fishName", "Шаран")
+                        .param("information", "Информация").param("description", "Описание"))
+                .andExpect(redirectedUrl("/reservoirs/iskar"));
+        org.junit.jupiter.api.Assertions.assertEquals("42.5", lake.getLatitude());
+        org.junit.jupiter.api.Assertions.assertEquals("/imagesApp/reservoirs/iskar/old.jpg", lake.getMainUrlFromDisk());
+
+        var bytes = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(8, 8, java.awt.image.BufferedImage.TYPE_INT_RGB), "jpg", bytes);
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart(path)
+                        .file("mainImage", bytes.toByteArray()).with(admin).with(csrf())
+                        .param("city", "Самоков").param("name", "Искър").param("country", "България")
+                        .param("reservoirType", "СВОБОДЕН").param("fishName", "Шаран")
+                        .param("information", "Информация").param("description", "Описание"))
+                .andExpect(redirectedUrl("/reservoirs/iskar"))
+                .andExpect(flash().attributeExists("editNotice"));
+        org.junit.jupiter.api.Assertions.assertTrue(lake.getMainUrlFromDisk().startsWith("/imagesApp/reservoirs/main-" + lake.getId() + "/cover-"));
+    }
 
     @Test
     void reservoirFormShowsBulgarianErrorsAndPreservesDate() throws Exception {

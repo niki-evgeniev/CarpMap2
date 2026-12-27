@@ -20,7 +20,10 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.io.UnsupportedEncodingException;
+import java.io.UncheckedIOException;
+import nevg.carpmap2.Models.Enums.ReservoirType;
+import org.springframework.dao.DataAccessException;
+import org.springframework.web.bind.WebDataBinder;
 import java.util.List;
 import java.util.Optional;
 
@@ -76,31 +79,58 @@ public class ReservoirController {
         return new ModelAndView("index");
     }
 
+    @InitBinder("reservoirsEditDTO")
+    void editFields(WebDataBinder binder) {
+        binder.setAllowedFields("name", "city", "country", "reservoirType", "latitude", "longitude",
+                "iFrameMap", "phone", "facebookGroup", "elevationMeters", "information", "description",
+                "fishName", "mainImage");
+    }
+
     @PostMapping("reservoirsEdit/{id}")
-    public ModelAndView reservoirsEdit(@Valid ReservoirsEditDTO reservoirsEditDTO, BindingResult bindingResult,
-                                       @AuthenticationPrincipal UserDetails userDetails) throws UnsupportedEncodingException {
-        boolean nameExisting = false;
-
-        if (!bindingResult.hasErrors()) {
-            String urlName = reservoirsService.editReservoir(reservoirsEditDTO, userDetails);
-            if (urlName.isEmpty()) {
-                return new ModelAndView("errors/errorFindPage");
-            } else if (urlName.equals("existing name")) {
-                nameExisting = true;
-            } else {
-                String name = reservoirsEditDTO.getName();
-                return new ModelAndView("redirect:/reservoirs/" + urlName);
-            }
-
+    public ModelAndView reservoirsEdit(@PathVariable("id") Long id, @Valid ReservoirsEditDTO form,
+                                       BindingResult errors, @AuthenticationPrincipal UserDetails userDetails,
+                                       RedirectAttributes redirect) {
+        if (!checkForAdminRole(userDetails)) return new ModelAndView("index");
+        form.setId(id);
+        if (!ReservoirsEditDTO.validLink(form.getiFrameMap())) {
+            errors.rejectValue("iFrameMap", "invalid", "Въведете адрес за вграждане на карта.");
         }
-        List<FishNameDTO> allFishName = fishService.getAllFishName();
-        List<CountryDTO> allCountry = countryService.getAllCountry();
-        ModelAndView modelAndView = new ModelAndView("reservoirEdit");
-        modelAndView.addObject("fishTypeNonExist", allFishName);
-        modelAndView.addObject("nameExisting", nameExisting);
-        modelAndView.addObject("allCountry", allCountry);
+        if (!ReservoirsEditDTO.validLink(form.getFacebookGroup())) {
+            errors.rejectValue("facebookGroup", "invalid", "Въведете пълен адрес на групата.");
+        }
+        if (form.getReservoirType() == ReservoirType.ВСИЧКИ) {
+            errors.rejectValue("reservoirType", "invalid", "Изберете тип водоем.");
+        }
+        if (!errors.hasErrors()) {
+            try {
+                String url = reservoirsService.editReservoir(form, userDetails);
+                switch (url) {
+                    case "" -> { return new ModelAndView("errors/errorFindPage"); }
+                    case "existing name" -> errors.rejectValue("name", "duplicate", "Вече има водоем с това име или уеб адрес.");
+                    case "invalid country" -> errors.rejectValue("country", "invalid", "Изберете държава от списъка.");
+                    case "invalid fish" -> errors.rejectValue("fishName", "invalid", "Изберете риби от списъка.");
+                    default -> {
+                        redirect.addFlashAttribute("editNotice", "Промените са запазени успешно.");
+                        return new ModelAndView("redirect:/reservoirs/" + url);
+                    }
+                }
+            } catch (IllegalArgumentException ex) {
+                errors.rejectValue("mainImage", "invalid", "Изберете валидна снимка във формат JPG или PNG до 40 мегапиксела.");
+            } catch (UncheckedIOException ex) {
+                errors.rejectValue("mainImage", "upload", "Снимката не може да бъде прочетена или записана. Опитайте отново.");
+            } catch (DataAccessException ex) {
+                errors.reject("save", "Възникна грешка при записа. Опитайте отново.");
+            }
+        }
 
-        return modelAndView;
+        ReservoirsEditDTO saved = reservoirsService.findReservoirToEdit(id);
+        if (saved == null) return new ModelAndView("errors/errorFindPage");
+        form.setMainUrlFromDisk(saved.getMainUrlFromDisk());
+        form.setMainUrlImage(saved.getMainUrlImage());
+        form.setUrlName(saved.getUrlName());
+        return new ModelAndView("reservoirEdit")
+                .addObject("fishTypeNonExist", fishService.getAllFishName())
+                .addObject("allCountry", countryService.getAllCountry());
     }
 
     @GetMapping("gallery/{id}")
