@@ -8,6 +8,8 @@ import nevg.carpmap2.Models.Entity.User;
 import nevg.carpmap2.Repository.FishListRepository;
 import nevg.carpmap2.Repository.UserRepository;
 import nevg.carpmap2.Service.FishListService;
+import nevg.carpmap2.Service.LinkStatisticsService;
+import nevg.carpmap2.Service.PublicPageCatalog;
 import nevg.carpmap2.Utility.ConvertorBgToEn;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.Page;
@@ -31,10 +33,13 @@ public class FishListServiceImpl implements FishListService {
     private final UserRepository userRepository;
     private final static String IMAGE_PATH = "./imagesApp/fishList/";
     private final ModelMapper modelMapper;
+    private final LinkStatisticsService statistics;
     private final ConvertorBgToEn convertorBgToEn;
 
     public FishListServiceImpl(FishListRepository fishListRepository, UserRepository userRepository,
-                               ModelMapper modelMapper, ConvertorBgToEn convertorBgToEn) {
+                               ModelMapper modelMapper, ConvertorBgToEn convertorBgToEn,
+                                 LinkStatisticsService statistics) {
+        this.statistics = statistics;
         this.fishListRepository = fishListRepository;
         this.userRepository = userRepository;
         this.modelMapper = modelMapper;
@@ -48,6 +53,7 @@ public class FishListServiceImpl implements FishListService {
     }
 
     @Override
+    @Transactional
     public void addFishList(AddFishDTO addFishDTO, UserDetails userDetails) {
         MultipartFile pictureFile = addFishDTO.getPictureFile();
         String pictureName = getPicturePath(pictureFile, userDetails.getUsername());
@@ -67,8 +73,9 @@ public class FishListServiceImpl implements FishListService {
             Optional<User> user = userRepository.findByUsername(userDetails.getUsername());
             FishList fishList = new FishList();
             mapNewFishList(addFishDTO, fishList, user, engName, imagePath, pictureName);
-            fishListRepository.save(fishList);
             outputStream.close();
+            fishListRepository.save(fishList);
+            statistics.register(PublicPageCatalog.fishPath(engName));
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }
@@ -128,6 +135,7 @@ public class FishListServiceImpl implements FishListService {
     }
 
     @Override
+    @Transactional
     public void deleteFishListDetails(String urlName) {
         Optional<FishList> findFishToDelete = fishListRepository.findByUrlName(urlName);
         FishList fishList = findFishToDelete.get();
@@ -140,6 +148,7 @@ public class FishListServiceImpl implements FishListService {
             if (file.delete()) {
                 System.out.println("Successful delete " + filePath);
                 fishListRepository.delete(fishList);
+                statistics.deactivate(PublicPageCatalog.fishPath(urlName));
             } else {
                 System.out.println("File not found " + filePath);
             }

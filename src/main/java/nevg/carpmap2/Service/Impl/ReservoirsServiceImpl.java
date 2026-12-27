@@ -9,6 +9,8 @@ import nevg.carpmap2.Repository.ReservoirRepository;
 import nevg.carpmap2.Repository.UserRepository;
 import nevg.carpmap2.Service.PictureService;
 import nevg.carpmap2.Service.ReservoirsService;
+import nevg.carpmap2.Service.LinkStatisticsService;
+import nevg.carpmap2.Service.PublicPageCatalog;
 import nevg.carpmap2.Utility.ConvertorBgToEn;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -50,6 +52,7 @@ public class ReservoirsServiceImpl implements ReservoirsService {
     private final FishRepository fishRepository;
     private final PictureService pictureService;
     private final ReservoirMainImage mainImage;
+    private final LinkStatisticsService statistics;
     private final ConvertorBgToEn convertorBgToEn;
     private static final String IMAGE_PATH = "./imagesApp/";
     private static final String RESERVOIRS_FOLDER = "reservoirs/";
@@ -58,7 +61,9 @@ public class ReservoirsServiceImpl implements ReservoirsService {
     public ReservoirsServiceImpl(ModelMapper modelMapper, ReservoirRepository reservoirRepository,
                                  CountryRepository countryRepository, UserRepository userRepository,
                                  FishRepository fishRepository, PictureService pictureService,
-                                 ConvertorBgToEn convertorBgToEn, ReservoirMainImage mainImage) {
+                                 ConvertorBgToEn convertorBgToEn, ReservoirMainImage mainImage,
+                                 LinkStatisticsService statistics) {
+        this.statistics = statistics;
         this.mainImage = mainImage;
         this.modelMapper = modelMapper;
         this.reservoirRepository = reservoirRepository;
@@ -117,6 +122,7 @@ public class ReservoirsServiceImpl implements ReservoirsService {
 //        return false;
 //    }
     @Override
+    @Transactional
     public boolean addReservoirs(ReservoirsAddDTO reservoirsAddDTO, UserDetails userDetails) {
 
         Optional<Country> country = countryRepository.findByCountry(reservoirsAddDTO.getCountry());
@@ -180,6 +186,7 @@ public class ReservoirsServiceImpl implements ReservoirsService {
             addNewReservoir.setMainUrlFromDisk(imagePathForDb + pictureName);
 
             reservoirRepository.save(addNewReservoir);
+            statistics.register(PublicPageCatalog.reservoirPath(engName));
 
             System.out.printf(
                     SUCCESSFUL_ADD_RESERVOIR,
@@ -325,6 +332,7 @@ public class ReservoirsServiceImpl implements ReservoirsService {
 
         if (toDelete.isPresent()) {
             reservoirRepository.deleteById(id);
+            statistics.deactivate(PublicPageCatalog.reservoirPath(toDelete.get().getUrlName()));
             System.out.printf(SUCCESSFUL_DELETE_RESERVOIR, toDelete.get().getName());
         } else {
             System.out.print(NOT_FOUND_TO_DELETE_RESERVOIR);
@@ -463,6 +471,7 @@ public class ReservoirsServiceImpl implements ReservoirsService {
             mainImage.replace(lake, form.getMainImage());
         }
         lake.setName(form.getName());
+        String oldUrl = lake.getUrlName();
         lake.setUrlName(url);
         lake.setCity(form.getCity());
         lake.setCountry(country);
@@ -479,6 +488,7 @@ public class ReservoirsServiceImpl implements ReservoirsService {
         userRepository.findByUsername(userDetails.getUsername()).ifPresent(lake::setUser);
         lake.setModifiedDate(LocalDateTime.now());
         reservoirRepository.save(lake);
+        statistics.rename(PublicPageCatalog.reservoirPath(oldUrl), PublicPageCatalog.reservoirPath(url));
         return url;
     }
 }

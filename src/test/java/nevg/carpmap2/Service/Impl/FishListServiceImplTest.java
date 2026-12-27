@@ -47,6 +47,9 @@ class FishListServiceImplTest {
     @Mock
     private ConvertorBgToEn convertorBgToEn;
 
+    @Mock
+    private nevg.carpmap2.Service.LinkStatisticsService statistics;
+
     @InjectMocks
     private FishListServiceImpl fishListService;
 
@@ -97,6 +100,7 @@ class FishListServiceImplTest {
         // Assert
         ArgumentCaptor<FishList> fishCaptor = ArgumentCaptor.forClass(FishList.class);
         verify(fishListRepository).save(fishCaptor.capture());
+        verify(statistics).register("/fish-list-type/test-fish");
 
         FishList savedFish = fishCaptor.getValue();
         assertEquals("Test Fish", savedFish.getName());
@@ -204,6 +208,7 @@ class FishListServiceImplTest {
 
         assertFalse(Files.exists(testImage));
         verify(fishListRepository).delete(fishToDelete);
+        verify(statistics).deactivate("/fish-list-type/carp");
     }
 
     @Test

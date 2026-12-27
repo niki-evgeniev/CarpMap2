@@ -77,6 +77,9 @@ class ReservoirsServiceImplTest {
     @Mock
     private ConvertorBgToEn convertorBgToEn;
 
+    @Mock
+    private nevg.carpmap2.Service.LinkStatisticsService statistics;
+
     @InjectMocks
     private ReservoirsServiceImpl reservoirsService;
 
@@ -150,6 +153,7 @@ class ReservoirsServiceImplTest {
 
         assertTrue(result);
         verify(reservoirRepository).save(any(Reservoir.class));
+        verify(statistics).register("/reservoirs/test-reservoir");
         verifyNoInteractions(pictureService);
     }
 
@@ -311,6 +315,7 @@ class ReservoirsServiceImplTest {
         reservoirsService.deleteReservoir(1L);
 
         verify(reservoirRepository).deleteById(1L);
+        verify(statistics).deactivate("/reservoirs/test-reservoir");
         verify(pictureService).deleteAllListOfPicture(1L);
     }
 

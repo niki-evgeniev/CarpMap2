@@ -11,10 +11,20 @@ import org.springframework.stereotype.Repository;
 
 
 import java.util.List;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Repository
 public interface ReservoirRepository extends JpaRepository<Reservoir, Long> {
+
+    interface SitemapEntry {
+        String getUrlName();
+        ReservoirType getReservoirType();
+        LocalDateTime getModifiedDate();
+        LocalDateTime getCreateDate();
+    }
+
+    List<SitemapEntry> findAllProjectedBy();
 
     @Query("""
             select r from Reservoir r left join r.country c

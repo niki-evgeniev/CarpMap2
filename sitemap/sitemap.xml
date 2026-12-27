@@ -2,19 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" >
   <url>
     <loc>https://carpmap.bg/</loc>
-    <lastmod>2026-06-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://carpmap.bg/announced</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://carpmap.bg/blog</loc>
-    <lastmod>2026-05-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -31,98 +19,164 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://carpmap.bg/blog</loc>
+    <lastmod>2026-05-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/announced</loc>
+    <lastmod>2026-05-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/info</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
     <loc>https://carpmap.bg/reservoirs/reservoirsByType/reservoirs</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/reservoirsByType/countVisitors</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/reservoirsByType/private_reservoir</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/reservoirsByType/free_reservoir</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://carpmap.bg/fish-list-type/fishing-type</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/cookie-policy</loc>
+    <lastmod>2026-05-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/privacy-policy</loc>
+    <lastmod>2026-05-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/site-map</loc>
+    <lastmod>2026-05-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/terms-and-conditions</loc>
+    <lastmod>2026-05-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/fishing/noshten-ribolov-2026</loc>
+    <lastmod>2026-05-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/fishing/zabrana-za-ribolov-2026</loc>
+    <lastmod>2026-05-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/donate</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
     <loc>https://carpmap.bg/reservoirs/iskar</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/dospat</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/batak</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/kastel</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-06-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/borets</loc>
-    <lastmod>2026-05-22</lastmod>
+    <lastmod>2026-06-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/kardzhali</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/zhrebchevo</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/golyam-beglik</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/yovkovtsi</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/koprinka</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/shiroka-polyana</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/studen-kladenets</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -134,67 +188,67 @@
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/aleksandar-stamboliyski</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/beglika</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/beli-iskar</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/belmeken</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/vacha</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/ivaylovgrad</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/pchelina</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/malko-sharkovo</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/ovcharitsa</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/ognyanovo</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/ogosta</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -206,7 +260,7 @@
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/gorni-dabnik</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -236,7 +290,7 @@
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/karabasha</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -254,67 +308,67 @@
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/pyasachnik</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/Tsankov-Kamak</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/ticha</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/topolnitsa</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/Trakiets</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/Mandra</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/Kamchiya</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/georgi-traykov(tsonevo)</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/luda-yana</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/dyakovo</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/dushantsi</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -326,31 +380,31 @@
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/chelopechenskoto-ezero</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/sopot</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/asenovets</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/aheloy</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/beli-lom</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -362,37 +416,37 @@
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/domlyan</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/krichim</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/kula</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/pancharevo</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/poroy</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/studena</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -404,31 +458,85 @@
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/toshkov-chark</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/chaira</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/yasna-polyana</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://carpmap.bg/reservoirs/yastrebino</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://carpmap.bg/info</loc>
-    <lastmod>2026-06-13</lastmod>
+    <loc>https://carpmap.bg/reservoirs/raduta</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/reservoirs/varlaam</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/reservoirs/iannis</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/reservoirs/tancabesti</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/reservoirs/moara-vlasiei-2</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/reservoirs/orlat</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/reservoirs/horgesti</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/reservoirs/darvari</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/reservoirs/vlahi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://carpmap.bg/reservoirs/corata-1</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -737,41 +845,5 @@
     <lastmod>2026-05-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://carpmap.bg/fishing/zabrana-za-ribolov-2026</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://carpmap.bg/fishing/noshten-ribolov-2026</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://carpmap.bg/cookie-policy</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://carpmap.bg/privacy-policy</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://carpmap.bg/site-map</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://carpmap.bg/cookie-policy</loc>
-    <lastmod>2026-05-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
   </url>
 </urlset>
