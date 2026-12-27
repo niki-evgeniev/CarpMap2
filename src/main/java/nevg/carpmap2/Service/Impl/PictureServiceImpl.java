@@ -114,8 +114,9 @@ public class PictureServiceImpl implements PictureService {
     }
 
     @Override
+    @org.springframework.transaction.annotation.Transactional
     public String uploadImages(Long id, List<MultipartFile> pictures) {
-        Optional<Reservoir> findReservoir = reservoirRepository.findById(id);
+        Optional<Reservoir> findReservoir = reservoirRepository.findForEdit(id);
 
         if (findReservoir.isEmpty()) {
             return "reservoir not exist";
@@ -127,6 +128,9 @@ public class PictureServiceImpl implements PictureService {
 
         if (pictures.size() > 4) {
             return "maximum 4 pictures allowed";
+        }
+        if (pictureRepository.findAllByReservoirId(id).size() + pictures.size() > 12) {
+            return "gallery limit";
         }
         Reservoir reservoir = findReservoir.get();
         String folderName = reservoir.getUrlName();
@@ -168,11 +172,12 @@ public class PictureServiceImpl implements PictureService {
 
                 counter++;
             }
-            return "pictures uploaded successfully";
+            if (counter == 1) return "invalid pictures";
+            return counter - 1 == pictures.size() ? "pictures uploaded successfully" : "partial upload";
 
         } catch (IOException e) {
             System.out.println("Грешка при запис на снимките: " + e.getMessage());
-            return "error upload pictures";
+            return counter == 1 ? "error upload pictures" : "partial upload";
         }
     }
 

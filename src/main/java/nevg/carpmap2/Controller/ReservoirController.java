@@ -141,9 +141,14 @@ public class ReservoirController {
         if (hasRoleAdmin) {
             List<ReservoirEditGalleryDTO> reservoirEditGalleryDTO = reservoirsService.getAllGalleryImage(id);
             int numberPictures = reservoirEditGalleryDTO.size();
-            int remain = 12 - numberPictures;
+            int remain = Math.max(0, 12 - numberPictures);
             ModelAndView modelAndView = new ModelAndView("reservoirEditGallery");
             modelAndView.addObject("idRes", id);
+            reservoirRepository.findById(id).ifPresent(lake -> {
+                modelAndView.addObject("lakeName", lake.getName());
+                modelAndView.addObject("lakeUrl", lake.getUrlName());
+            });
+            modelAndView.addObject("uploadLimit", Math.min(4, remain));
             modelAndView.addObject("numberPictures", numberPictures);
             modelAndView.addObject("remain", remain);
             modelAndView.addObject("reservoirEditGalleryDTO", reservoirEditGalleryDTO);
@@ -156,17 +161,29 @@ public class ReservoirController {
 
     @PostMapping("gallery/upload-pictures/{id}")
     public ModelAndView uploadPicture(@PathVariable("id") Long id,
-                                      @RequestParam("pictures") List<MultipartFile> pictures,
+                                      @RequestParam(value = "pictures", required = false) List<MultipartFile> pictures,
                                       @AuthenticationPrincipal UserDetails userDetails, RedirectAttributes redirectAttributes) {
         boolean hasRoleAdmin = checkForAdminRole(userDetails);
         if (pictures == null || pictures.isEmpty() || pictures.stream().allMatch(MultipartFile::isEmpty)){
             redirectAttributes.addFlashAttribute("fileNotFound", true);
-            System.out.println("/reservoirs/gallery/" + id);
             return new ModelAndView("redirect:/reservoirs/gallery/" + id);
         }
         if (hasRoleAdmin) {
-            String msg = pictureService.uploadImages(id, pictures);
-            System.out.println(msg);
+            String result = pictureService.uploadImages(id, pictures);
+            if ("pictures uploaded successfully".equals(result)) {
+                redirectAttributes.addFlashAttribute("gallerySuccess", "Снимките са качени успешно.");
+            } else {
+                String message = switch (result) {
+                    case "maximum 4 pictures allowed" -> "Можете да качите до 4 снимки наведнъж.";
+                    case "gallery limit" -> "Избраните снимки надвишават свободните места в галерията.";
+                    case "reservoir not exist" -> "Водоемът не е намерен.";
+                    case "no pictures selected" -> "Изберете снимки за качване.";
+                    case "invalid pictures" -> "Изберете непразни файлове с разширение.";
+                    case "partial upload" -> "Качени са само част от снимките. Проверете галерията и изберете отново липсващите снимки.";
+                    default -> "Качването не бе успешно. Изберете снимките отново и опитайте пак.";
+                };
+                redirectAttributes.addFlashAttribute("galleryError", message);
+            }
         }
 
         return new ModelAndView("redirect:/reservoirs/gallery/" + id);

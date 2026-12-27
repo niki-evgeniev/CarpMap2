@@ -91,6 +91,25 @@ class CountryCatalogIntegrationTest {
     }
 
     @Test
+    void galleryRendersUploadLimitAndRedirectsMissingFiles() throws Exception {
+        var admin = user("admin").roles("ADMIN", "MODERATOR");
+        var lake = new nevg.carpmap2.Models.Entity.Reservoir();
+        lake.setName("Галерия");
+        lake.setUrlName("gallery-test");
+        lake.setCity("София");
+        reservoirs.saveAndFlush(lake);
+        String path = "/reservoirs/gallery/" + lake.getId();
+        mvc.perform(get(path).with(admin))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("data-limit=\"4\"")))
+                .andExpect(content().string(containsString("Все още няма качени снимки.")));
+        mvc.perform(post("/reservoirs/gallery/upload-pictures/" + lake.getId()).with(admin).with(csrf()))
+                .andExpect(redirectedUrl(path)).andExpect(flash().attribute("fileNotFound", true));
+        mvc.perform(get(path).with(admin).flashAttr("fileNotFound", true))
+                .andExpect(content().string(containsString("Изберете ги отново")));
+    }
+
+    @Test
     void reservoirFormShowsBulgarianErrorsAndPreservesDate() throws Exception {
         mvc.perform(post("/reservoirs/add/reservoirAdd").with(user("mod").roles("MODERATOR")).with(csrf())
                         .param("city", "   ").param("name", "Тест").param("country", "Липсва")

@@ -173,8 +173,17 @@ class PictureServiceImplTest {
     }
 
     @Test
+    void uploadImages_ShouldRespectRemainingGallerySpace() {
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(reservoir));
+        when(pictureRepository.findAllByReservoirId(1L)).thenReturn(java.util.Collections.nCopies(11, new Picture()));
+        var file = new MockMultipartFile("pictures", "1.jpg", "image/jpeg", new byte[]{1});
+        assertEquals("gallery limit", pictureService.uploadImages(1L, List.of(file, file)));
+        verify(pictureRepository, never()).save(any(Picture.class));
+    }
+
+    @Test
     void uploadImages_ShouldReturnReservoirNotExist_WhenReservoirMissing() {
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.empty());
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.empty());
 
         String result = pictureService.uploadImages(1L, List.of());
 
@@ -184,7 +193,7 @@ class PictureServiceImplTest {
 
     @Test
     void uploadImages_ShouldReturnNoPicturesSelected_WhenPicturesNull() {
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.of(reservoir));
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(reservoir));
 
         String result = pictureService.uploadImages(1L, null);
 
@@ -194,7 +203,7 @@ class PictureServiceImplTest {
 
     @Test
     void uploadImages_ShouldReturnNoPicturesSelected_WhenPicturesEmpty() {
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.of(reservoir));
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(reservoir));
 
         String result = pictureService.uploadImages(1L, List.of());
 
@@ -204,7 +213,7 @@ class PictureServiceImplTest {
 
     @Test
     void uploadImages_ShouldReturnMaximumAllowed_WhenMoreThanFourPictures() {
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.of(reservoir));
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(reservoir));
         List<MultipartFile> pictures = List.of(
                 new MockMultipartFile("p1", "1.jpg", "image/jpeg", "1".getBytes()),
                 new MockMultipartFile("p2", "2.jpg", "image/jpeg", "2".getBytes()),
@@ -221,7 +230,7 @@ class PictureServiceImplTest {
 
     @Test
     void uploadImages_ShouldSkipEmptyAndFilesWithoutExtension_AndSaveOnlyValidOnes() {
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.of(reservoir));
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(reservoir));
         List<MultipartFile> pictures = List.of(
                 new MockMultipartFile("p1", "valid.jpg", "image/jpeg", "img1".getBytes()),
                 new MockMultipartFile("p2", "", "image/jpeg", new byte[0]),
@@ -231,7 +240,7 @@ class PictureServiceImplTest {
         String result = pictureService.uploadImages(1L, pictures);
 
         ArgumentCaptor<Picture> captor = ArgumentCaptor.forClass(Picture.class);
-        assertEquals("pictures uploaded successfully", result);
+        assertEquals("partial upload", result);
         verify(pictureRepository).save(captor.capture());
         assertTrue(captor.getValue().getImageDiskUrl().contains("reservoirs/test-reservoir/test-reservoir-gallery-"));
         assertTrue(captor.getValue().getImageDiskUrl().endsWith(".jpg"));
@@ -240,8 +249,8 @@ class PictureServiceImplTest {
     }
 
     @Test
-    void uploadImages_ShouldReturnSuccessAndNotSave_WhenAllPicturesAreInvalid() {
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.of(reservoir));
+    void uploadImages_ShouldReturnInvalidAndNotSave_WhenAllPicturesAreInvalid() {
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(reservoir));
         List<MultipartFile> pictures = List.of(
                 new MockMultipartFile("p1", "", "image/jpeg", new byte[0]),
                 new MockMultipartFile("p2", "invalid", "image/jpeg", "img".getBytes())
@@ -249,14 +258,14 @@ class PictureServiceImplTest {
 
         String result = pictureService.uploadImages(1L, pictures);
 
-        assertEquals("pictures uploaded successfully", result);
+        assertEquals("invalid pictures", result);
         verify(pictureRepository, never()).save(any(Picture.class));
     }
 
     @Test
     void uploadImages_ShouldSaveAllValidPictures() {
         reservoir.setUrlName("test-reservoir-multi");
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.of(reservoir));
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(reservoir));
         List<MultipartFile> pictures = List.of(
                 new MockMultipartFile("p1", "first.jpg", "image/jpeg", "first".getBytes()),
                 new MockMultipartFile("p2", "second.png", "image/png", "second".getBytes())
@@ -278,7 +287,7 @@ class PictureServiceImplTest {
     @Test
     void uploadImages_ShouldReturnErrorUploadPictures_WhenReadingFileBytesFails() throws Exception {
         reservoir.setUrlName("test-reservoir-error");
-        when(reservoirRepository.findById(1L)).thenReturn(Optional.of(reservoir));
+        when(reservoirRepository.findForEdit(1L)).thenReturn(Optional.of(reservoir));
         MultipartFile picture = org.mockito.Mockito.mock(MultipartFile.class);
         when(picture.isEmpty()).thenReturn(false);
         when(picture.getOriginalFilename()).thenReturn("valid.jpg");

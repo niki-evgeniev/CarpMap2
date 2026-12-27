@@ -232,12 +232,13 @@ class ReservoirControllerTest {
         givenRole("ROLE_ADMIN");
         List<MultipartFile> pictures = List.of(multipartFile);
         when(multipartFile.isEmpty()).thenReturn(false);
-        when(pictureService.uploadImages(1L, pictures)).thenReturn("ok");
+        when(pictureService.uploadImages(1L, pictures)).thenReturn("pictures uploaded successfully");
 
         ModelAndView result = reservoirController.uploadPicture(1L, pictures, userDetails, redirectAttributes);
 
         assertEquals("redirect:/reservoirs/gallery/1", result.getViewName());
         verify(pictureService).uploadImages(1L, pictures);
+        verify(redirectAttributes).addFlashAttribute("gallerySuccess", "Снимките са качени успешно.");
     }
 
     @Test
