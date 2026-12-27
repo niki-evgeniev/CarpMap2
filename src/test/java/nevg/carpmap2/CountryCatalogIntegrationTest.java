@@ -40,6 +40,22 @@ class CountryCatalogIntegrationTest {
     @Autowired nevg.carpmap2.Repository.ReservoirRepository reservoirs;
 
     @Test
+    void reservoirFormShowsBulgarianErrorsAndPreservesDate() throws Exception {
+        mvc.perform(post("/reservoirs/add/reservoirAdd").with(user("mod").roles("MODERATOR")).with(csrf())
+                        .param("city", "   ").param("name", "Тест").param("country", "Липсва")
+                        .param("latitude", "90.1").param("longitude", "текст")
+                        .param("iFrameMap", "невалиден").param("createDate", "2020-05-01T10:12"))
+                .andExpect(status().isOk())
+                .andExpect(model().attributeHasFieldErrors("reservoirsAddDTO", "city", "country", "latitude",
+                        "longitude", "iFrameMap", "reservoirType", "fishName", "information", "description"))
+                .andExpect(content().string(containsString("Водоемът не беше добавен.")))
+                .andExpect(content().string(containsString("Въведете число от −90 до 90.")))
+                .andExpect(content().string(containsString("Изберете тип водоем.")))
+                .andExpect(content().string(containsString("Изберете поне един вид риба.")))
+                .andExpect(content().string(containsString("2020-05-01T10:12")));
+    }
+
+    @Test
     void editKeepsReservoirAndRejectsDuplicateCodes() throws Exception {
         String path = "/admin/countries";
         var admin = user("admin").roles("ADMIN");

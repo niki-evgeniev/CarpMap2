@@ -11,6 +11,8 @@ public interface ReservoirsService {
 
     boolean addReservoirs(ReservoirsAddDTO reservoirsAddDTO, UserDetails userDetails);
 
+    boolean isReservoirUrlTaken(String name);
+
     boolean checkNameExisting(String name);
 
     ReservoirsEditDTO findReservoirToEdit(Long id);

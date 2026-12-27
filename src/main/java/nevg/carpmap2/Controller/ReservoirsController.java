@@ -15,13 +15,14 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.ObjectError;
+import org.springframework.dao.DataAccessException;
+import nevg.carpmap2.Models.Enums.ReservoirType;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.time.format.DateTimeFormatter;
-import java.util.Comparator;
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -85,35 +86,46 @@ public class ReservoirsController {
 
     @GetMapping("add/reservoirAdd")
     public ModelAndView reservoirsAdd() {
-        ModelAndView modelAndView = getAllCountry();
-        List<FishNameDTO> fishNamesDTOS = fishService.getAllFishName();
-        modelAndView.addObject("fishNames", fishNamesDTOS);
-        return modelAndView;
+        return addForm(countryService.getAllCountry(), fishService.getAllFishName());
     }
 
     @PostMapping("add/reservoirAdd")
-    public ModelAndView reservoirsAdd(@Valid ReservoirsAddDTO reservoirsAddDTO,
-                                      BindingResult bindingResult,
-                                      @AuthenticationPrincipal UserDetails userDetails) {
+    public ModelAndView reservoirsAdd(@Valid ReservoirsAddDTO form, BindingResult errors,
+                                      @AuthenticationPrincipal UserDetails userDetails,
+                                      RedirectAttributes redirect) {
+        List<CountryDTO> countries = countryService.getAllCountry();
+        List<FishNameDTO> fish = fishService.getAllFishName();
 
-        boolean isExistNameOfReservoir = reservoirsService.checkNameExisting(reservoirsAddDTO.getName());
-
-        if (!bindingResult.hasErrors() && !isExistNameOfReservoir) {
-            boolean isAddedReservoirs = reservoirsService.addReservoirs(reservoirsAddDTO, userDetails);
-            if (isAddedReservoirs) {
-                return new ModelAndView("redirect:/");
-            }
-        } else {
-            for (ObjectError allError : bindingResult.getAllErrors()) {
-                System.out.println(allError.getDefaultMessage());
-            }
+        if (!errors.hasFieldErrors("country") && countries.stream().noneMatch(c -> c.getCountry().equals(form.getCountry()))) {
+            errors.rejectValue("country", "unknown", "Изберете държава от списъка.");
+        }
+        if (!errors.hasFieldErrors("fishName") && Arrays.stream(form.getFishName())
+                .anyMatch(name -> fish.stream().noneMatch(f -> f.getFishName().equals(name)))) {
+            errors.rejectValue("fishName", "unknown", "Изберете само видове риби от списъка.");
+        }
+        if (form.getReservoirType() == ReservoirType.ВСИЧКИ) {
+            errors.rejectValue("reservoirType", "invalid", "Изберете тип водоем.");
+        }
+        if (!form.hasValidMapUrl()) {
+            errors.rejectValue("iFrameMap", "invalid", "Въведете валиден HTTPS адрес за вграждане на карта.");
+        }
+        if (!errors.hasFieldErrors("name") && (reservoirsService.checkNameExisting(form.getName())
+                || reservoirsService.isReservoirUrlTaken(form.getName()))) {
+            errors.rejectValue("name", "duplicate", "Вече има водоем с това име или уеб адрес. Изберете друго име.");
         }
 
-        ModelAndView modelAndView = getAllCountry();
-        modelAndView.addObject("isExistNameOfReservoir", isExistNameOfReservoir);
-        List<FishNameDTO> fishNamesDTOS = fishService.getAllFishName();
-        modelAndView.addObject("fishNames", fishNamesDTOS);
-        return modelAndView;
+        if (!errors.hasErrors()) {
+            try {
+                if (reservoirsService.addReservoirs(form, userDetails)) {
+                    redirect.addFlashAttribute("reservoirNotice", "Водоемът „" + form.getName() + "“ е добавен успешно.");
+                    return new ModelAndView("redirect:/");
+                }
+            } catch (DataAccessException ex) {
+                org.slf4j.LoggerFactory.getLogger(ReservoirsController.class).error("Грешка при добавяне на водоем", ex);
+            }
+            errors.reject("save", "Записът не беше успешен. Опитайте отново.");
+        }
+        return addForm(countries, fish);
     }
 
     @GetMapping("{urlName}")
@@ -215,11 +227,10 @@ public class ReservoirsController {
     }
 
 
-    private ModelAndView getAllCountry() {
-        ModelAndView modelAndView = new ModelAndView("reservoirsAdd");
-        List<CountryDTO> allCountry = countryService.getAllCountry();
-        modelAndView.addObject("allCountry", allCountry);
-        return modelAndView;
+    private ModelAndView addForm(List<CountryDTO> countries, List<FishNameDTO> fish) {
+        return new ModelAndView("reservoirsAdd")
+                .addObject("allCountry", countries)
+                .addObject("fishNames", fish);
     }
 
     @ModelAttribute

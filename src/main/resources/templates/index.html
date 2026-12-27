@@ -80,6 +80,7 @@
     <th:block th:replace="~{fragments/navbar}"></th:block>
 </div>
 <main class="rd-main rl-main home-main">
+    <p th:if="${reservoirNotice != null}" class="alert alert-success" role="status" th:text="${reservoirNotice}"></p>
     <section class="home-hero" aria-label="Язовирите в България">
         <div class="home-hero-media">
 

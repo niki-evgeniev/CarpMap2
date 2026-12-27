@@ -28,7 +28,8 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockServletContext;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.validation.BindingResult;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap;
 import org.springframework.web.servlet.ModelAndView;
 import org.thymeleaf.context.WebContext;
 import org.thymeleaf.spring6.SpringTemplateEngine;
@@ -74,9 +75,6 @@ class ReservoirsControllerTest {
 
     @Mock
     private HttpServletRequest request;
-
-    @Mock
-    private BindingResult bindingResult;
 
     @Mock
     private UserDetails userDetails;
@@ -128,12 +126,22 @@ class ReservoirsControllerTest {
         ReservoirsAddDTO addDTO = new ReservoirsAddDTO();
         addDTO.setName("Test Reservoir");
         when(reservoirsService.checkNameExisting("Test Reservoir")).thenReturn(false);
-        when(bindingResult.hasErrors()).thenReturn(false);
+        var bindingResult = new BeanPropertyBindingResult(addDTO, "reservoirsAddDTO");
+        addDTO.setCountry("България");
+        addDTO.setFishName(new String[]{"Шаран"});
+        CountryDTO country = new CountryDTO();
+        country.setCountry("България");
+        FishNameDTO carp = new FishNameDTO();
+        carp.setFishName("Шаран");
+        when(countryService.getAllCountry()).thenReturn(List.of(country));
+        when(fishService.getAllFishName()).thenReturn(List.of(carp));
         when(reservoirsService.addReservoirs(addDTO, userDetails)).thenReturn(true);
 
-        ModelAndView result = reservoirsController.reservoirsAdd(addDTO, bindingResult, userDetails);
+        var redirect = new RedirectAttributesModelMap();
+        ModelAndView result = reservoirsController.reservoirsAdd(addDTO, bindingResult, userDetails, redirect);
 
         assertEquals("redirect:/", result.getViewName());
+        assertEquals("Водоемът „Test Reservoir“ е добавен успешно.", redirect.getFlashAttributes().get("reservoirNotice"));
         verify(reservoirsService).addReservoirs(addDTO, userDetails);
     }
 
@@ -141,17 +149,24 @@ class ReservoirsControllerTest {
     void reservoirsAddPost_ShouldReturnForm_WhenReservoirNameExists() {
         ReservoirsAddDTO addDTO = new ReservoirsAddDTO();
         addDTO.setName("Existing Reservoir");
-        List<CountryDTO> countries = List.of(new CountryDTO());
-        List<FishNameDTO> fishNames = List.of(new FishNameDTO());
+        CountryDTO country = new CountryDTO();
+        country.setCountry("България");
+        List<CountryDTO> countries = List.of(country);
+        FishNameDTO carp = new FishNameDTO();
+        carp.setFishName("Шаран");
+        List<FishNameDTO> fishNames = List.of(carp);
         when(reservoirsService.checkNameExisting("Existing Reservoir")).thenReturn(true);
-        when(bindingResult.hasErrors()).thenReturn(false);
+        var bindingResult = new BeanPropertyBindingResult(addDTO, "reservoirsAddDTO");
+        addDTO.setCountry("България");
+        addDTO.setFishName(new String[]{"Шаран"});
         when(countryService.getAllCountry()).thenReturn(countries);
         when(fishService.getAllFishName()).thenReturn(fishNames);
 
-        ModelAndView result = reservoirsController.reservoirsAdd(addDTO, bindingResult, userDetails);
+        var redirect = new RedirectAttributesModelMap();
+        ModelAndView result = reservoirsController.reservoirsAdd(addDTO, bindingResult, userDetails, redirect);
 
         assertEquals("reservoirsAdd", result.getViewName());
-        assertEquals(true, result.getModel().get("isExistNameOfReservoir"));
+        assertEquals("duplicate", bindingResult.getFieldError("name").getCode());
         assertSame(countries, result.getModel().get("allCountry"));
         assertSame(fishNames, result.getModel().get("fishNames"));
         verify(reservoirsService, never()).addReservoirs(addDTO, userDetails);

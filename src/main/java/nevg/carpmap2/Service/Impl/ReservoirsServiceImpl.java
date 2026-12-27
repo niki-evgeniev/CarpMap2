@@ -140,13 +140,7 @@ public class ReservoirsServiceImpl implements ReservoirsService {
 
         Reservoir addNewReservoir = modelMapper.map(reservoirsAddDTO, Reservoir.class);
 
-        String reservoirName = reservoirsAddDTO.getName().toLowerCase().trim();
-
-        String engName = convertorBgToEn
-                .convertCyrillicToLatin(reservoirName)
-                .toLowerCase()
-                .trim()
-                .replaceAll("\\s+", "-");
+        String engName = reservoirUrl(reservoirsAddDTO.getName());
 
         String originalFileName = pictureFile.getOriginalFilename();
 
@@ -209,6 +203,17 @@ public class ReservoirsServiceImpl implements ReservoirsService {
                     fishName, reservoirsAddDTO.getName());
         }
         return fish;
+    }
+
+    private String reservoirUrl(String name) {
+        return convertorBgToEn.convertCyrillicToLatin(name.strip().toLowerCase(java.util.Locale.ROOT))
+                .toLowerCase(java.util.Locale.ROOT).strip().replaceAll("\\s+", "-");
+    }
+
+    @Override
+    public boolean isReservoirUrlTaken(String name) {
+        String url = reservoirUrl(name);
+        return url.isBlank() || reservoirRepository.findByUrlName(url).isPresent();
     }
 
     @Override
