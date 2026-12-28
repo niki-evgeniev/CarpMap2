@@ -101,6 +101,15 @@ public class SeoService {
         jdbc.update("UPDATE " + kind.table + " SET title=?, description=?, keywords=?, image_url=?, manually_edited=?, updated_at=CURRENT_TIMESTAMP WHERE entity_id=?", seo.title(), seo.description(), seo.keywords(), seo.imageUrl(), manual, source.id());
     }
 
+    public void refreshFishDefaults(String slug) {
+        Source fish = source(Kind.FISH, slug);
+        Seo data = defaults(Kind.FISH, fish);
+        jdbc.update("""
+                UPDATE carpmap2_fish_seo SET title=?, description=?, keywords=?, image_url=?, updated_at=CURRENT_TIMESTAMP
+                WHERE entity_id=? AND manually_edited=FALSE
+                """, data.title(), data.description(), data.keywords(), data.imageUrl(), fish.id());
+    }
+
     public void reset(Kind kind, String slug) { save(kind, slug, kind == Kind.PAGE ? PageSeoCatalog.bySlug(slug).defaults() : defaults(kind, source(kind, slug)), false); }
     public String name(Kind kind, String slug) { return kind == Kind.PAGE ? PageSeoCatalog.bySlug(slug).name() : source(kind, slug).name(); }
     public String path(Kind kind, String slug) { return kind == Kind.PAGE ? PageSeoCatalog.bySlug(slug).path() : kind.path + slug; }

@@ -21,6 +21,12 @@ public interface FishListRepository extends JpaRepository<FishList, Long> {
 
     List<SitemapEntry> findAllProjectedBy();
 
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @Query("select f from FishList f where f.urlName = :slug")
+    Optional<FishList> findForEdit(@Param("slug") String slug);
+
+    boolean existsByNameAndIdNot(String name, Long id);
+
     Optional<FishList> findByName(String name);
 
     Optional<FishList> findByUrlName(String urlName);

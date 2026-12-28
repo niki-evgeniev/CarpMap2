@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bg"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="robots" content="noindex">
+    <th:block th:replace="~{fragments/head}"></th:block>
+    <title>Редактиране на вид риба - Carpmap.bg</title>
+    <link th:href="@{/css/reservoirsDetailsNew.css}" rel="stylesheet">
+    <link th:href="@{/css/reservoir-list.css}" rel="stylesheet">
+    <link th:href="@{/css/admin-pages.css}" rel="stylesheet">
+</head>
+<body class="rd-page cm-admin-page">
+<div class="rd-site-header"><th:block th:replace="~{fragments/topbar}"></th:block>
+<th:block th:replace="~{fragments/navbar}"></th:block></div>
+<main class="admin-page-background">
+<div class="rd-main rl-main admin-page-main reservoir-add">
+    <header class="admin-heading">
+        <h1><i class="fas fa-fish" aria-hidden="true"></i>Редактиране на вид риба</h1>
+        <p class="rl-intro">При промяна на името адресът на страницата ще остане същият.</p>
+    </header>
+    <form class="admin-form" method="post" th:action="@{/admin/fish/{slug}/edit(slug=${slug})}"
+          th:object="${fishForm}" enctype="multipart/form-data" novalidate>
+        <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger mb-0" role="alert">
+            <strong>Промените не са запазени.</strong>
+            <div th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></div>
+            <div th:unless="${#fields.hasGlobalErrors()}">Поправете отбелязаните полета.</div>
+            <span th:if="*{mainImage != null and !mainImage.empty}">Изберете новата снимка отново.</span>
+        </div>
+        <section class="rd-card">
+            <h2><i class="fas fa-fish" aria-hidden="true"></i> Информация за вида</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="name">Име на рибата</label>
+                    <input class="form-control" th:field="*{name}" th:errorclass="is-invalid" maxlength="50" required>
+                    <div class="invalid-feedback" th:errors="*{name}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="latinName">Латинско име (по избор)</label>
+                    <input class="form-control" th:field="*{latinName}" th:errorclass="is-invalid" maxlength="255">
+                    <div class="invalid-feedback" th:errors="*{latinName}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="description">Описание (3–3000 знака)</label>
+                    <textarea class="form-control" th:field="*{description}" th:errorclass="is-invalid" rows="10" maxlength="3000" required></textarea>
+                    <div class="invalid-feedback" th:errors="*{description}"></div>
+                </div>
+            </div>
+        </section>
+        <section class="rd-card">
+            <h2><i class="fas fa-camera" aria-hidden="true"></i>Главна снимка</h2>
+            <div class="row g-3 align-items-center">
+                <figure class="col-md-5 mb-0">
+                    <img id="cover-preview" class="reservoir-cover" alt="Главна снимка на рибата"
+                         th:src="${cover}" th:hidden="${#strings.isEmpty(cover)}">
+                    <figcaption class="rd-muted mt-1" id="cover-status" aria-live="polite"
+                                th:text="${#strings.isEmpty(cover)} ? 'Няма главна снимка' : 'Текуща снимка'"></figcaption>
+                </figure>
+                <div class="col-md-7">
+                    <label class="form-label" for="mainImage">Нова главна снимка (по избор)</label>
+                    <input class="form-control" type="file" id="mainImage" name="mainImage" accept="image/jpeg,image/png"
+                           th:classappend="${#fields.hasErrors('mainImage')} ? 'is-invalid'" aria-describedby="cover-hint">
+                    <div class="invalid-feedback" th:errors="*{mainImage}"></div>
+                    <p class="form-text mb-0" id="cover-hint">Изберете JPG или PNG до 40 мегапиксела. Ако не изберете нова снимка, текущата ще се запази.</p>
+                    <button class="btn btn-outline-secondary mt-2" type="button" id="reset-cover" hidden>Отмени избора</button>
+                </div>
+            </div>
+        </section>
+        <div class="d-flex flex-wrap gap-3 justify-content-end align-items-center">
+            <a th:href="@{/fish-list-type/{slug}(slug=${slug})}">Отказ</a>
+            <button type="submit" class="rl-button"><i class="fas fa-save" aria-hidden="true"></i> Запази промените</button>
+        </div>
+    </form>
+</div>
+</main>
+<footer><th:block th:replace="~{fragments/footer}"></th:block></footer>
+<th:block th:replace="~{fragments/js}"></th:block>
+<script>
+    (() => {
+        const input = document.getElementById('mainImage');
+        const preview = document.getElementById('cover-preview');
+        const caption = document.getElementById('cover-status');
+        const reset = document.getElementById('reset-cover');
+        const original = preview.getAttribute('src');
+        const label = caption.textContent;
+        let temporary;
+        function updateCover() {
+            if (temporary) URL.revokeObjectURL(temporary);
+            const file = input.files[0];
+            temporary = file ? URL.createObjectURL(file) : null;
+            if (temporary || original) preview.src = temporary || original;
+            else preview.removeAttribute('src');
+            preview.hidden = !(temporary || original);
+            caption.textContent = file ? 'Преглед на новата снимка' : label;
+            reset.hidden = !file;
+        }
+        input.addEventListener('change', updateCover);
+        reset.addEventListener('click', () => {
+            input.value = '';
+            updateCover();
+            input.focus();
+        });
+    })();
+</script>
+</body>
+</html>

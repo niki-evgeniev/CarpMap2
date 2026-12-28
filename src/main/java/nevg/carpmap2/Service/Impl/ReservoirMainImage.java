@@ -11,8 +11,6 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.imageio.ImageIO;
-import javax.imageio.stream.MemoryCacheImageInputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -37,7 +35,7 @@ public class ReservoirMainImage {
     public void replace(Reservoir lake, MultipartFile upload) {
         if (upload == null || upload.isEmpty()) return;
         try {
-            String suffix = imageSuffix(upload);
+            String suffix = ImageUpload.imageSuffix(upload);
             Path old = removableImage(lake);
             Path directory = root.resolve("main-" + lake.getId());
             Files.createDirectories(directory);
@@ -62,29 +60,6 @@ public class ReservoirMainImage {
             lake.setLoadFromDisk(true);
         } catch (IOException ex) {
             throw new UncheckedIOException(ex);
-        }
-    }
-
-    private String imageSuffix(MultipartFile upload) throws IOException {
-        try (var stream = upload.getInputStream(); var input = new MemoryCacheImageInputStream(stream)) {
-            var readers = ImageIO.getImageReaders(input);
-            if (!readers.hasNext()) throw new IllegalArgumentException("Невалидна снимка.");
-            var reader = readers.next();
-            try {
-                String suffix = switch (reader.getFormatName().toLowerCase(java.util.Locale.ROOT)) {
-                    case "jpeg", "jpg" -> ".jpg";
-                    case "png" -> ".png";
-                    default -> throw new IllegalArgumentException("Неподдържан формат.");
-                };
-                reader.setInput(input);
-                if ((long) reader.getWidth(0) * reader.getHeight(0) > 40_000_000) {
-                    throw new IllegalArgumentException("Снимката е твърде голяма.");
-                }
-                reader.read(0);
-                return suffix;
-            } finally {
-                reader.dispose();
-            }
         }
     }
 

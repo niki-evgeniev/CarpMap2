@@ -72,6 +72,8 @@ public class SecurityConfiguration {
                         "/fishing/zabrana-za-ribolov-2026"
                 ).permitAll()
 
+                .requestMatchers("/admin/fish/**").hasRole("ADMIN")
+
                 // Fish public pages
                 .requestMatchers(
                         "/fish-list-type/fishing-type",

@@ -122,6 +122,7 @@
         <h1 th:text="${fishDetailsDTO.name}"></h1>
         <p class="fish-latin fish-latin-heading" th:if="${fishDetailsDTO.latinName != null}" th:text="${fishDetailsDTO.latinName}"></p>
     </header>
+    <p th:if="${editNotice != null}" class="alert alert-success" role="status" th:text="${editNotice}"></p>
     <div class="rd-hero fish-hero" th:object="${fishDetailsDTO}">
         <a class="rd-hero-photo fish-hero-photo" th:href="*{imageUrl}" data-lightbox="fish-main" th:attr="aria-label='Увеличи снимката на ' + *{name}">
             <img th:src="*{imageUrl}" th:alt="'Риба ' + *{name}" fetchpriority="high">
@@ -146,6 +147,7 @@
     <section class="rd-card rd-admin-panel" sec:authorize="hasRole('ADMIN')">
         <h2><i class="fas fa-cog" aria-hidden="true"></i> Admin Panel</h2>
         <div class="rd-admin-actions">
+            <a class="rd-admin-button rd-admin-primary" th:href="@{/admin/fish/{slug}/edit(slug=${fishDetailsDTO.urlName})}"><i class="fas fa-edit" aria-hidden="true"></i> Редактирай</a>
             <a class="rd-admin-button rd-admin-primary" th:href="@{/admin/settings/seo/fish/{slug}(slug=${fishDetailsDTO.urlName})}"><i class="fas fa-search" aria-hidden="true"></i> SEO настройки</a>
             <form th:method="DELETE" th:action="@{/fish-list-type/delete/{urlName}(urlName=${fishDetailsDTO.urlName})}"
                   onsubmit="return confirm('Сигурни ли сте, че искате да изтриете тази риба?')">
