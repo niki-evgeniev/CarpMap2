@@ -30,6 +30,8 @@ class CountryCatalogIntegrationTest {
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean
     nevg.carpmap2.Service.IpAddressService ip;
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    nevg.carpmap2.Service.InformationService information;
     private MockMvc mvc;
 
     @BeforeEach
@@ -69,14 +71,44 @@ class CountryCatalogIntegrationTest {
         mvc.perform(post(path).with(admin).with(csrf()).param("latitude", "91"))
                 .andExpect(content().string(containsString("Въведете число от −90 до 90.")))
                 .andExpect(content().string(containsString("iskar/old.jpg")));
-        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart(path)
+        String facebook = "https://www.facebook.com/example.lake";
+        var saved = mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart(path)
+                        .param("facebookGroup", facebook)
                         .with(admin).with(csrf()).param("id", "999999").param("mainUrlFromDisk", "other.jpg")
                         .param("city", "Самоков").param("name", "Искър").param("country", "България")
                         .param("latitude", "42,5").param("reservoirType", "СВОБОДЕН").param("fishName", "Шаран")
                         .param("information", "Информация").param("description", "Описание"))
-                .andExpect(redirectedUrl("/reservoirs/iskar"));
+                .andExpect(redirectedUrl("/reservoirs/iskar"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(flash().attributeExists("editNotice")).andReturn();
+        org.junit.jupiter.api.Assertions.assertEquals(facebook, lake.getFacebookGroup());
+        mvc.perform(get(saved.getResponse().getRedirectedUrl()).with(admin).flashAttrs(saved.getFlashMap()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(facebook)))
+                .andExpect(content().string(containsString("Промените са запазени успешно.")));
         org.junit.jupiter.api.Assertions.assertEquals("42.5", lake.getLatitude());
         org.junit.jupiter.api.Assertions.assertEquals("/imagesApp/reservoirs/iskar/old.jpg", lake.getMainUrlFromDisk());
+
+        lake.setUrlName("hermes-periș");
+        lake.setName("Hermes Periș");
+        reservoirs.saveAndFlush(lake);
+        String encoded = "/reservoirs/hermes-peri%C8%99";
+        mvc.perform(get("/reservoirs/" + lake.getId()).with(admin))
+                .andExpect(status().isMovedPermanently())
+                .andExpect(redirectedUrl(encoded));
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart(path)
+                        .with(admin).with(csrf()).param("facebookGroup", facebook + "/new")
+                        .param("city", "Самоков").param("name", "Hermes Periș").param("country", "България")
+                        .param("reservoirType", "СВОБОДЕН").param("fishName", "Шаран")
+                        .param("information", "Информация").param("description", "Описание"))
+                .andExpect(status().isSeeOther())
+                .andExpect(redirectedUrl(encoded))
+                .andExpect(flash().attributeExists("editNotice"));
+        mvc.perform(get(java.net.URI.create(encoded)).with(admin))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(facebook + "/new")));
+        lake.setUrlName("iskar");
+        lake.setName("Искър");
 
         var bytes = new java.io.ByteArrayOutputStream();
         javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(8, 8, java.awt.image.BufferedImage.TYPE_INT_RGB), "jpg", bytes);

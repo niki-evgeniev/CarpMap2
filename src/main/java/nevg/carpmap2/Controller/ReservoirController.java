@@ -9,6 +9,7 @@ import nevg.carpmap2.Service.FishService;
 import nevg.carpmap2.Service.PictureService;
 import nevg.carpmap2.Service.ReservoirsService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -111,7 +112,7 @@ public class ReservoirController {
                     case "invalid fish" -> errors.rejectValue("fishName", "invalid", "Изберете риби от списъка.");
                     default -> {
                         redirect.addFlashAttribute("editNotice", "Промените са запазени успешно.");
-                        return new ModelAndView("redirect:/reservoirs/" + url);
+                        return ReservoirRedirect.details(url, HttpStatus.SEE_OTHER);
                     }
                 }
             } catch (IllegalArgumentException ex) {

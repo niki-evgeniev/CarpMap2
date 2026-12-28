@@ -149,11 +149,7 @@ public class ReservoirsController {
             }
             ReservoirIDDTO reservoirByID = reservoirsService.isReservoirId(urlName);
             if (reservoirByID != null) {
-                ModelAndView modelAndView1 = new ModelAndView("redirect:/reservoirs/" + reservoirByID
-                        .getUrlName());
-                modelAndView1.setStatus(HttpStatus.MOVED_PERMANENTLY);
-                System.out.println("CONTROLLER : USED ID FOR RESERVOIR: " + reservoirByID.getUrlName());
-                return modelAndView1;
+                return ReservoirRedirect.details(reservoirByID.getUrlName(), HttpStatus.MOVED_PERMANENTLY);
             }
             ModelAndView modelAndView1 = new ModelAndView("errors/errorFindPage");
             modelAndView1.setStatus(HttpStatus.NOT_FOUND);
