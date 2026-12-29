@@ -173,9 +173,34 @@ class ReservoirsControllerTest {
     }
 
     @Test
+    void skipsWaterRequestsForUnlistedReservoirsEvenWhenChangingPeriod() {
+        var details = new ReservoirsDetailsDTO();
+        details.setName("Hermes Periș");
+        when(reservoirsService.getDetailsByUrlName("hermes")).thenReturn(details);
+
+        var page = reservoirsController.details("hermes", request, 3, false);
+        assertSame(details, page.getModel().get("details"));
+        verify(pictureService).getAllReservoirPictureByName("Hermes Periș");
+        reservoirsController.details("hermes", request, 12, true);
+        org.mockito.Mockito.verifyNoInteractions(informationService);
+    }
+
+    @Test
+    void usesOriginalApiSpellingOnlyForWaterRequests() {
+        var details = new ReservoirsDetailsDTO();
+        details.setName("Цанков Камък");
+        when(reservoirsService.getDetailsByUrlName("tsankov")).thenReturn(details);
+
+        reservoirsController.details("tsankov", request, 6, false);
+        verify(informationService).getDiagramInformation("Цанков камък", 6);
+        verify(informationService).getInfoReservoir("Цанков камък");
+        verify(pictureService).getAllReservoirPictureByName("Цанков Камък");
+    }
+
+    @Test
     void details_ShouldReturnDetailsViewWithPicturesInfoAndDiagramModel_WhenReservoirExists() {
         ReservoirsDetailsDTO detailsDTO = new ReservoirsDetailsDTO();
-        detailsDTO.setName("Test Reservoir");
+        detailsDTO.setName("Искър");
         List<ReservoirPicturesDTO> pictures = List.of(new ReservoirPicturesDTO());
         InfoReservoirDTO info = new InfoReservoirDTO();
         DiagramInfoDTO firstDiagram = createDiagram(LocalDate.of(2026, 6, 1), 10.0, 20.0);
@@ -184,9 +209,9 @@ class ReservoirsControllerTest {
 
         when(request.getRemoteAddr()).thenReturn("127.0.0.1");
         when(reservoirsService.getDetailsByUrlName("test-reservoir")).thenReturn(detailsDTO);
-        when(pictureService.getAllReservoirPictureByName("Test Reservoir")).thenReturn(pictures);
-        when(informationService.getInfoReservoir("Test Reservoir")).thenReturn(info);
-        when(informationService.getDiagramInformation("Test Reservoir", 3)).thenReturn(diagram);
+        when(pictureService.getAllReservoirPictureByName("Искър")).thenReturn(pictures);
+        when(informationService.getInfoReservoir("Искър")).thenReturn(info);
+        when(informationService.getDiagramInformation("Искър", 3)).thenReturn(diagram);
 
         ModelAndView result = reservoirsController.details("test-reservoir", request, 3, false);
 
@@ -196,7 +221,7 @@ class ReservoirsControllerTest {
         assertSame(info, result.getModel().get("info"));
         assertSame(diagram, result.getModel().get("diagramInfo"));
         assertEquals(List.of("01.06.26", "02.06.26"), result.getModel().get("labels"));
-        assertEquals("Test Reservoir", result.getModel().get("name"));
+        assertEquals("Искър", result.getModel().get("name"));
         assertTrue(result.getModel().containsKey("pointsTotal"));
         assertTrue(result.getModel().containsKey("pointsUseful"));
         verify(ipAddressService).checkIpAddressAndAddToDB("127.0.0.1");
@@ -205,16 +230,16 @@ class ReservoirsControllerTest {
     @Test
     void details_ShouldRenderTheSelectedPeriodAndItsPointsInTheDiagramFragment() {
         ReservoirsDetailsDTO details = new ReservoirsDetailsDTO();
-        details.setName("Test Reservoir");
+        details.setName("Искър");
         when(reservoirsService.getDetailsByUrlName("test-reservoir")).thenReturn(details);
-        when(informationService.getDiagramInformation("Test Reservoir", 16)).thenReturn(List.of(
+        when(informationService.getDiagramInformation("Искър", 16)).thenReturn(List.of(
                 createDiagram(LocalDate.of(2026, 1, 13), 50.0, 60.0),
                 createDiagram(LocalDate.of(2026, 12, 14), 70.0, 80.0)));
 
         ModelAndView result = reservoirsController.details("test-reservoir", request, 16, true);
         assertEquals("reservoirsDetailsNew :: waterLevelDiagram", result.getViewName());
-        verify(pictureService, never()).getAllReservoirPictureByName("Test Reservoir");
-        verify(informationService, never()).getInfoReservoir("Test Reservoir");
+        verify(pictureService, never()).getAllReservoirPictureByName("Искър");
+        verify(informationService, never()).getInfoReservoir("Искър");
 
         ClassLoaderTemplateResolver resolver = new ClassLoaderTemplateResolver();
         resolver.setPrefix("templates/");
@@ -240,7 +265,7 @@ class ReservoirsControllerTest {
     @Test
     void details_ShouldRenderNewTemplateWithAndWithoutWaterData() {
         ReservoirsDetailsDTO details = new ReservoirsDetailsDTO();
-        details.setName("Test Reservoir");
+        details.setName("Искър");
         details.setUrlName("test-reservoir");
         details.setReservoirType(nevg.carpmap2.Models.Enums.ReservoirType.СВОБОДЕН);
         details.setFishNames("Шаран, Амур");
@@ -259,9 +284,9 @@ class ReservoirsControllerTest {
 
         when(request.getRemoteAddr()).thenReturn("127.0.0.1");
         when(reservoirsService.getDetailsByUrlName("test-reservoir")).thenReturn(details);
-        when(pictureService.getAllReservoirPictureByName("Test Reservoir")).thenReturn(List.of());
-        when(informationService.getInfoReservoir("Test Reservoir")).thenReturn(info, (InfoReservoirDTO) null);
-        when(informationService.getDiagramInformation("Test Reservoir", 3)).thenReturn(List.of());
+        when(pictureService.getAllReservoirPictureByName("Искър")).thenReturn(List.of());
+        when(informationService.getInfoReservoir("Искър")).thenReturn(info, (InfoReservoirDTO) null);
+        when(informationService.getDiagramInformation("Искър", 3)).thenReturn(List.of());
 
         ClassLoaderTemplateResolver resolver = new ClassLoaderTemplateResolver();
         resolver.setPrefix("templates/");

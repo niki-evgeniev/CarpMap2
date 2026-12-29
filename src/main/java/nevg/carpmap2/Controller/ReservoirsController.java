@@ -6,6 +6,7 @@ import nevg.carpmap2.Models.DTO.Reservoirs.*;
 import nevg.carpmap2.Models.DTO.SearchDTO;
 import nevg.carpmap2.Service.*;
 import nevg.carpmap2.Utility.GetReservoirView;
+import nevg.carpmap2.Utility.ReservoirApiCatalog;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
@@ -162,7 +163,10 @@ public class ReservoirsController {
         modelAndView.addObject("diagramMonths", diagramMonths);
         modelAndView.addObject("diagramPeriods", DIAGRAM_PERIODS);
         modelAndView.addObject("diagramUrlName", urlName);
-        List<DiagramInfoDTO> diagramInfo = informationService.getDiagramInformation(name, diagramMonths);
+        var apiName = ReservoirApiCatalog.findName(name);
+        List<DiagramInfoDTO> diagramInfo = apiName
+                .map(value -> informationService.getDiagramInformation(value, diagramMonths))
+                .orElse(null);
 
         if (diagramInfo != null) {
             int W = 720, H = 280, padL = 40, padR = 50, padT = 20, padB = 36;
@@ -197,7 +201,7 @@ public class ReservoirsController {
         modelAndView.addObject("details", reservoirsDetailsDTO);
         modelAndView.addObject("currentUrl", request.getRequestURI());
         modelAndView.addObject("pictures", pictureService.getAllReservoirPictureByName(name));
-        modelAndView.addObject("info", informationService.getInfoReservoir(name));
+        modelAndView.addObject("info", apiName.map(informationService::getInfoReservoir).orElse(null));
         return modelAndView;
 
     }
