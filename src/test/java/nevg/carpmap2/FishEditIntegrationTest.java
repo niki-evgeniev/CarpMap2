@@ -56,6 +56,34 @@ class FishEditIntegrationTest {
     }
 
     @Test
+    void catalogueRanksOnlyTheFirstThreeAndKeepsSearchOrder() throws Exception {
+        String path = "/fish-list-type/fishing-type";
+        for (int i = 1; i <= 4; i++) {
+            var item = new nevg.carpmap2.Models.Entity.FishList();
+            item.setName("Тест " + i);
+            item.setUrlName("test-" + i);
+            item.setDescription("Описание");
+            item.setCountVisitors(i * 10);
+            item.setAddedOnDate(java.time.LocalDateTime.now().plusDays(5 - i));
+            fish.save(item);
+        }
+        fish.flush();
+        mvc.perform(get(path)).andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("TOP 1"))));
+        mvc.perform(get(path).param("order", "popular"))
+                .andExpect(content().string(stringContainsInOrder("TOP 1", "Тест 4", "TOP 2", "Тест 3", "TOP 3", "Тест 2")))
+                .andExpect(content().string(not(containsString("TOP 4"))));
+        mvc.perform(get(path).param("order", "newest"))
+                .andExpect(content().string(not(containsString("TOP 1"))))
+                .andExpect(content().string(stringContainsInOrder("Тест 1", "Тест 2", "Тест 3", "Тест 4")));
+        mvc.perform(get("/searchFishName").param("name", "Тест").param("order", "popular")
+                        .param("page", "1").param("size", "2"))
+                .andExpect(content().string(containsString("TOP 3")))
+                .andExpect(content().string(not(containsString("TOP 1"))))
+                .andExpect(content().string(containsString("/searchFishName?order=popular&amp;name=")));
+    }
+
+    @Test
     void onlyAdminCanEdit() throws Exception {
         var member = user("member").roles("USER");
         mvc.perform(get(DETAILS).with(member)).andExpect(content().string(not(containsString(EDIT))));

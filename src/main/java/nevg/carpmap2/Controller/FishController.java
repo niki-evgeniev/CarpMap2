@@ -43,6 +43,7 @@ public class FishController {
     public ModelAndView getFish(@PageableDefault(size = 12, sort = "name") Pageable pageable,
                                 HttpServletRequest request) {
         ipAddressService.checkIpAddressAndAddToDB(request.getRemoteAddr());
+        pageable = GetFishView.ordered(pageable, request);
         Page<FishListAllDTO> getAllFishList = fishListService.getAll(pageable);
         return getFishView.getFish(pageable, request,getAllFishList);
     }

@@ -70,7 +70,7 @@
                                 "name": /*[[${fish.name}]]*/ "Име на рибата",
                                 "scientificName": /*[[${fish.latinName}]]*/ "Научно име",
                                 "description": /*[[${fish.description}]]*/ "Описание на рибата",
-                                "image": /*[[${#strings.startsWith(fish.imageUrl, 'http') ? fish.imageUrl : 'https://carpmap.bg' + fish.imageUrl}]]*/ "https://carpmap.bg/imagesApp/fishList/niki.evgeniev/064dde06-7607-4dfa-8c78-169a7f2372ae.jpg"
+                                "image": /*[[${fish.imageUrl == null ? '' : #strings.startsWith(fish.imageUrl, 'http') ? fish.imageUrl : 'https://carpmap.bg' + fish.imageUrl}]]*/ "https://carpmap.bg/imagesApp/fishList/niki.evgeniev/064dde06-7607-4dfa-8c78-169a7f2372ae.jpg"
                             }
                         }/*[# th:unless="${stat.last}"]*/,/*[/]*/
                         /*[/]*/
@@ -126,6 +126,7 @@
     <div class="rd-main rl-main fish-main">
 
     <form class="rd-card rl-search" method="get" th:action="@{/searchFishName}" th:object="${searchFishDTO}">
+        <input type="hidden" name="order" th:value="${fishOrder}">
         <label class="visually-hidden" for="fish-name">Търси риба</label>
         <div class="rl-search-row">
             <i class="fas fa-search" aria-hidden="true"></i>
@@ -134,14 +135,30 @@
         </div>
         <p class="rl-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
     </form>
+    <nav class="rl-filters fish-filters" aria-label="Подреждане на рибите">
+        <a th:href="@{/fish-list-type/fishing-type}"
+           th:classappend="${fishOrder == 'all'} ? 'rl-selected'" th:attr="aria-current=${fishOrder == 'all'} ? 'true' : null">
+            <i class="fas fa-fish" aria-hidden="true"></i> Всички видове</a>
+        <a th:href="@{${fishPath}(order=popular,name=${fishQuery})}"
+           th:classappend="${fishOrder == 'popular'} ? 'rl-selected'" th:attr="aria-current=${fishOrder == 'popular'} ? 'true' : null">
+            <i class="fas fa-fire" aria-hidden="true"></i> Най-посещавани</a>
+        <a th:href="@{${fishPath}(order=newest,name=${fishQuery})}"
+           th:classappend="${fishOrder == 'newest'} ? 'rl-selected'" th:attr="aria-current=${fishOrder == 'newest'} ? 'true' : null">
+            <i class="fas fa-clock" aria-hidden="true"></i> Последно добавени</a>
+    </nav>
     <div class="rl-filter-row" th:unless="${allFishList.isEmpty()}">
-        <h2>Видове риби</h2><span class="rd-muted" th:text="${allFishList.totalElements + ' вида'}"></span>
+        <h2 th:text="${fishOrder == 'popular' ? 'Най-посещавани' : (fishOrder == 'newest' ? 'Последно добавени' : 'Видове риби')}">Видове риби</h2><span class="rd-muted" th:text="${allFishList.totalElements + ' вида'}"></span>
     </div>
     <p class="rd-card rl-empty" th:if="${allFishList.isEmpty()}">Не са открити резултати.</p>
     <section class="rl-grid fish-grid" aria-label="Видове риби" th:unless="${allFishList.isEmpty()}">
-        <article class="rd-card rl-reservoir fish-card" th:each="fish : ${allFishList.content}" th:object="${fish}">
+        <article class="rd-card rl-reservoir fish-card" th:each="fish, stat : ${allFishList.content}" th:with="rank=${allFishList.number * allFishList.size + stat.count}" th:object="${fish}">
             <a class="rl-photo fish-card-photo" th:href="@{/fish-list-type/{urlName}(urlName=*{urlName})}">
-                <img th:src="*{imageUrl}" th:alt="'Риба ' + *{name}" loading="lazy">
+                <span th:if="${fishOrder == 'popular' and rank <= 3}" class="fish-rank"
+                      th:classappend="|fish-rank-${rank}|" th:title="${fishQuery == null ? 'По посещения' : 'По посещения сред резултатите'}">
+                    <i class="fas fa-trophy" aria-hidden="true"></i><span th:text="|TOP ${rank}|"></span>
+                </span>
+                <img th:if="*{!#strings.isEmpty(imageUrl)}" th:src="*{imageUrl}" th:alt="'Риба ' + *{name}" loading="lazy">
+                <span class="fish-placeholder" th:if="*{#strings.isEmpty(imageUrl)}"><i class="fas fa-fish" aria-hidden="true"></i>Без снимка</span>
             </a>
             <div class="rl-card-body">
                 <h2><a th:href="@{/fish-list-type/{urlName}(urlName=*{urlName})}" th:text="*{name}"></a></h2>
@@ -160,11 +177,11 @@
     <ul th:fragment="ALL" class="pagination text-center">
         <li th:class="${allFishList.hasPrevious()} ? 'page-item' : 'page-item disabled'">
             <a class="page-link" th:if="${allFishList.hasPrevious()}"
-               th:href="@{/fish-list-type/fishing-type(page=${allFishList.previousPageable().pageNumber})}">←</a>
+               th:href="@{${fishPath}(order=${fishOrder},name=${fishQuery},size=${allFishList.size},page=${allFishList.previousPageable().pageNumber})}">←</a>
         </li>
 
         <li th:class="${allFishList.number == 0} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/fish-list-type/fishing-type(page=0)}" th:text="1"></a>
+            <a class="page-link" th:href="@{${fishPath}(order=${fishOrder},name=${fishQuery},size=${allFishList.size},page=0)}" th:text="1"></a>
         </li>
 
         <li th:if="${allFishList.number > 2}">
@@ -174,7 +191,7 @@
         <li th:each="i : ${#numbers.sequence(allFishList.number - 1, allFishList.number + 1)}"
             th:if="${i > 0 && i < allFishList.totalPages - 1}"
             th:class="${i == allFishList.number} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/fish-list-type/fishing-type(page=${i})}" th:text="${i + 1}"></a>
+            <a class="page-link" th:href="@{${fishPath}(order=${fishOrder},name=${fishQuery},size=${allFishList.size},page=${i})}" th:text="${i + 1}"></a>
         </li>
 
         <li th:if="${allFishList.number < allFishList.totalPages - 3}">
@@ -183,13 +200,13 @@
 
         <li th:if="${allFishList.totalPages > 1}"
             th:class="${allFishList.totalPages - 1 == allFishList.number} ? 'page-item active' : 'page-item'">
-            <a class="page-link" th:href="@{/fish-list-type/fishing-type(page=${allFishList.totalPages - 1})}"
+            <a class="page-link" th:href="@{${fishPath}(order=${fishOrder},name=${fishQuery},size=${allFishList.size},page=${allFishList.totalPages - 1})}"
                th:text="${allFishList.totalPages}"></a>
         </li>
 
         <li th:class="${allFishList.hasNext()} ? 'page-item' : 'page-item disabled'">
             <a class="page-link" th:if="${allFishList.hasNext()}"
-               th:href="@{/fish-list-type/fishing-type(page=${allFishList.nextPageable().pageNumber})}">→</a>
+               th:href="@{${fishPath}(order=${fishOrder},name=${fishQuery},size=${allFishList.size},page=${allFishList.nextPageable().pageNumber})}">→</a>
         </li>
     </ul>
 </nav>

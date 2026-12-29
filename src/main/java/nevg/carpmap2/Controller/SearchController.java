@@ -90,6 +90,7 @@ public class SearchController {
     public ModelAndView searchFishType(@Valid SearchFishDTO searchFishDTO, BindingResult bindingResult,
                                        @PageableDefault(size = 12, sort = "name") Pageable pageable,
                                        HttpServletRequest request) {
+        pageable = GetFishView.ordered(pageable, request);
         Page<FishListAllDTO> getSearchingFish = fishListService.searchFish(searchFishDTO.getName(), pageable);
         System.out.println("search type opening by search fish name");
         return getFishView.getFish(pageable, request, getSearchingFish);
@@ -101,6 +102,7 @@ public class SearchController {
             String reservoirName = searchDTO.getReservoir().trim();
             Page<ReservoirAllDTO> searchReservoirs = reservoirsService.searchReservoirs(reservoirName, pageable);
             if (searchReservoirs.getContent().isEmpty()) {
+                pageable = GetFishView.ordered(pageable, request);
                 Page<FishListAllDTO> fishListAllDTOS = fishListService.searchFish(reservoirName, pageable);
                 if (fishListAllDTOS.isEmpty()) {
                     return null;
