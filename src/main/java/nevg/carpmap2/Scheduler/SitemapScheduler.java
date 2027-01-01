@@ -1,6 +1,7 @@
 package nevg.carpmap2.Scheduler;
 
 import nevg.carpmap2.Service.LinkStatisticsService;
+import nevg.carpmap2.Service.LlmsService;
 import nevg.carpmap2.Service.PublicPageCatalog;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
@@ -24,7 +25,10 @@ public class SitemapScheduler {
     private final PublicPageCatalog catalog;
     private final LinkStatisticsService statistics;
 
-    public SitemapScheduler(PublicPageCatalog catalog, LinkStatisticsService statistics) {
+    private final LlmsService llms;
+
+    public SitemapScheduler(PublicPageCatalog catalog, LinkStatisticsService statistics, LlmsService llms) {
+        this.llms = llms;
         this.catalog = catalog;
         this.statistics = statistics;
     }
@@ -32,7 +36,7 @@ public class SitemapScheduler {
     @EventListener(ApplicationReadyEvent.class)
     public void initializeLinks() {
         statistics.initialize();
-        catalog.synchronize();
+        llms.refresh(catalog.synchronize());
     }
 
 //                @Scheduled(cron = "0 */1 * * * *")
@@ -43,6 +47,7 @@ public class SitemapScheduler {
 
     public void writeSitemap(Path folder) throws IOException, ParseException {
         var pages = catalog.synchronize();
+        llms.refresh(pages);
         Files.createDirectories(folder);
         var generator = WebSitemapGenerator.builder(PublicPageCatalog.ORIGIN + "/", folder.toFile()).build();
         for (var page : pages) {

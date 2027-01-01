@@ -22,6 +22,7 @@ class CarpMap2ApplicationTests {
     @Autowired SeoService seo;
     @Autowired SiteNoticeService notice;
     @Autowired SitemapScheduler scheduler;
+    @Autowired LlmsService llms;
     @Autowired PublicPageCatalog catalog;
     @Autowired LinkStatisticsService statistics;
 
@@ -37,6 +38,8 @@ class CarpMap2ApplicationTests {
         assertTrue(rows.contains(new LinkStatisticsService.Row("/fish-list-type/test-fish", 0, 0)));
         statistics.record("/reservoirs/test-lake");
         scheduler.writeSitemap(folder);
+        assertTrue(llms.document().contains("**1 водоем**"));
+        assertTrue(llms.document().contains("**1 вид риба**"));
         String xml = Files.readString(folder.resolve("sitemap.xml"));
         assertTrue(xml.contains("https://carpmap.bg/reservoirs/test-lake</loc>"));
         assertTrue(xml.contains("https://carpmap.bg/fish-list-type/test-fish</loc>"));
